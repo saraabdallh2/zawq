@@ -55,7 +55,7 @@
     'sec2.num':{ar:'٠٢', en:'02'},
     'sec2.title':{ar:'هدوم بنات', en:"Girls' clothing"},
     'sec2.desc':{ar:'حاجات حلوة ومريحة، ومقاسات لكل يوم.', en:'Nice, comfortable things, in sizes for every day.'},
-    'sec2.note':{ar:'نفس الفكرة: كروت مساحة، والمنتجات بتتحط عليها واحدة واحدة.', en:'Same idea: placeholder cards, with products added one by one.'},
+    'sec2.note':{ar:'تحت في كارت حقيقي بلينك، والباقي لسه مساحات بتتملي واحدة واحدة.', en:'One real card with a link below, and the rest are still spots being filled one by one.'},
     'sec3.num':{ar:'٠٣', en:'03'},
     'sec3.title':{ar:'بيت ومطبخ', en:'Home & kitchen'},
     'sec3.desc':{ar:'تفاصيل بتخلي البيت أحلى وأسهل.', en:'Details that make the home nicer and easier.'},
@@ -65,7 +65,7 @@
     'ph.aria':{ar:'مكان منتج — للتصميم فقط', en:'Product spot, design placeholder'},
     'card.go':{ar:'شوفيه ←', en:'View →'},
     'test.badge':{ar:'تجربة أولى', en:'First test'},
-    'test.title':{ar:'منتج من أمازون', en:'A product from Amazon'},
+    'sheet.untitled':{ar:'منتج', en:'A product'},
     'test.store':{ar:'أمازون', en:'Amazon'},
     'foot.brand':{ar:'ذوق', en:'Zawq'},
     'foot.p':{ar:'الصفحة تحت التجهيز. لما اللينكات تتضاف، ممكن بعضها يكون لينك أفلييت: السعر بيفضل زي ما هو عليكي، وإحنا بناخد عمولة لو اشتريتي من اللينك.',
@@ -475,6 +475,7 @@
   .chip i{width:5px; height:5px; border-radius:50%; background:currentColor; display:block; opacity:.85}
   /* live product card */
   .card.is-live .title{font-weight:600; font-size:13.5px; margin:0 0 5px; line-height:1.55}
+  .card.is-live .sub{display:block; font-size:11.5px; color:var(--muted); margin:-1px 0 7px; letter-spacing:.01em}
   .card.is-live .meta{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:var(--muted)}
   .card.is-live .price{font-weight:600; color:var(--ink); font-size:13px}
   .card.is-live a.card-hit{position:absolute; inset:0; z-index:2}
@@ -612,7 +613,7 @@
           <div class="head-row"><span class="num" data-i18n="sec2.num">٠٢</span><h2 data-i18n="sec2.title">هدوم بنات</h2></div>
           <p data-i18n="sec2.desc">حاجات حلوة ومريحة، ومقاسات لكل يوم.</p>
         </div>
-        <p class="ph-note reveal" data-i18n="sec2.note">نفس الفكرة: كروت مساحة، والمنتجات بتتحط عليها واحدة واحدة.</p>
+        <p class="ph-note reveal" data-i18n="sec2.note">تحت في كارت حقيقي بلينك، والباقي لسه مساحات بتتملي واحدة واحدة.</p>
         <div class="grid" data-grid="girls"></div>
       </div>
     </div>
@@ -663,13 +664,23 @@
    ============================================================ */
 const PRODUCTS = {
   fashion: [
-    // أول منتج حقيقي — تجربة أولى. الاسم والسعر لسه مش معروفين، فمفيش سعر ولا صورة.
-    { titleKey:'test.title', storeKey:'test.store', link:'https://amzn.eu/d/0emmdQ3a', test:true },
     // { title:'شنطة جلد صغيرة', price:'٤٥٠ ج', store:'شي إن', image:'img/bag.jpg', link:'https://…' },
   ],
-  girls: [],
+  girls: [
+    // أول منتج حقيقي — تجربة أولى. الاسم والمقاس واللون من صفحة المنتج نفسها. مفيش سعر لأنه مش متأكد.
+    { title:'SKECHERS ZINGER STREET', detail:'39EU · Navy Yellow', store:'Amazon.eg', link:'https://amzn.eu/d/0emmdQ3a', test:true },
+  ],
   home: []
 };
+
+/* ============================================================
+   شيت جوجل — المنتجات بتيجي من هنا لو اللينك متحط
+   الشيت لازم يكون Share → Anyone with the link → Viewer
+   الأعمدة: link, name, price, section  (الترتيب مش مهم، الأسماء مهمة)
+   section: fashion / girls / home  (أو: أزياء، هدوم بنات، بيت ومطبخ)
+   سيب اللينك فاضي = الموقع بيستخدم المنتجات المكتوبة فوق.
+   ============================================================ */
+const SHEET_CSV_URL = ''; // مثال: 'https://docs.google.com/spreadsheets/d/…/export?format=csv'
 
 const PLACEHOLDERS = { fashion: 6, girls: 6, home: 6 };
 
@@ -711,33 +722,166 @@ function placeholderCard(section, i){
 }
 
 function liveCard(p, section, i){
-  const title = p.titleKey ? T(p.titleKey) : (p.title || '');
-  const store = p.storeKey ? T(p.storeKey) : (p.store || '');
+  const rawTitle = p.titleKey ? T(p.titleKey) : (p.title || '');
+  const rawStore = p.storeKey ? T(p.storeKey) : (p.store || '');
+  const title = esc(rawTitle);
+  const store = esc(rawStore);
   const icon = (ICONS[section] || ICONS.fashion)[i % (ICONS[section] || ICONS.fashion).length];
   const media = p.image
-    ? `<img src="${p.image}" alt="${title}" loading="lazy">`
+    ? `<img src="${esc(p.image)}" alt="${title}" loading="lazy">`
     : `<div class="crop"><span></span><span></span><span></span><span></span></div><div class="ico">${icon}</div>`;
   const badge = p.test ? `<span class="badge">${T('test.badge')}</span>` : '';
-  const price = p.price ? `<span class="price">${p.price}</span>` : '';
+  const price = p.price ? `<span class="price">${esc(p.price)}</span>` : '';
   return `
     <article class="card is-live reveal">
       <div class="media">${media}${badge}</div>
       <div class="body">
         <h3 class="title">${title}</h3>
+        ${p.detail ? `<span class="sub">${esc(p.detail)}</span>` : ''}
         <div class="meta">
           <span>${store}</span>
           ${price || `<span class="go">${T('card.go')}</span>`}
         </div>
       </div>
-      <a class="card-hit" href="${p.link}" target="_blank" rel="nofollow" aria-label="${title}"></a>
+      <a class="card-hit" href="${esc(p.link)}" target="_blank" rel="nofollow" aria-label="${title}"></a>
     </article>`;
+}
+
+/* ---------- Google Sheet (CSV) ---------- */
+const SECTION_WORDS = {
+  fashion: ['fashion','accessories','fashion & accessories','أزياء','ازياء','أزياء واكسسوارات','اكسسوارات','إكسسوارات'],
+  girls:   ['girls','girl','girls clothing',"girls' clothing",'clothing','kids','هدوم','هدوم بنات','بنات','ملابس'],
+  home:    ['home','home & kitchen','kitchen','بيت','بيت ومطبخ','مطبخ','البيت']
+};
+const STORE_BY_HOST = [
+  ['amazon', {ar:'أمازون', en:'Amazon'}],
+  ['noon',   {ar:'نون', en:'Noon'}],
+  ['jumia',  {ar:'جوميا', en:'Jumia'}],
+  ['aliexpress', {ar:'علي إكسبريس', en:'AliExpress'}],
+  ['shein',  {ar:'شي إن', en:'Shein'}],
+  ['namshi', {ar:'نمشي', en:'Namshi'}],
+  ['ounass', {ar:'أوناس', en:'Ounass'}],
+  ['ikea',   {ar:'إيكيا', en:'IKEA'}]
+];
+
+function esc(str){
+  return String(str == null ? '' : str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function safeLink(url){
+  const u = String(url || '').trim();
+  if(!/^https?:\/\//i.test(u)) return '';
+  try { new URL(u); } catch(e){ return ''; }
+  return u;
+}
+
+function sectionOf(value){
+  const v = String(value || '').trim().toLowerCase();
+  if(!v) return '';
+  const keys = Object.keys(SECTION_WORDS);
+  for(let i=0;i<keys.length;i++){
+    if(SECTION_WORDS[keys[i]].indexOf(v) > -1) return keys[i];
+  }
+  return '';
+}
+
+function storeFromLink(url){
+  let host = '';
+  try { host = new URL(url).hostname.toLowerCase(); } catch(e){ return ''; }
+  for(let i=0;i<STORE_BY_HOST.length;i++){
+    if(host.indexOf(STORE_BY_HOST[i][0]) > -1){
+      const pair = STORE_BY_HOST[i][1];
+      return (window.__lqI18n && window.__lqI18n.current && window.__lqI18n.current()==='en') ? pair.en : pair.ar;
+    }
+  }
+  return host.replace(/^www\./,'');
+}
+
+function parseCSV(text){
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  const src = String(text || '').replace(/^\uFEFF/, '');
+  for(let i=0;i<src.length;i++){
+    const ch = src[i];
+    if(quoted){
+      if(ch === '"'){
+        if(src[i+1] === '"'){ field += '"'; i++; }
+        else { quoted = false; }
+      } else { field += ch; }
+    } else if(ch === '"'){ quoted = true; }
+    else if(ch === ','){ row.push(field); field = ''; }
+    else if(ch === '\n'){ row.push(field); rows.push(row); row = []; field = ''; }
+    else if(ch === '\r'){ /* skip */ }
+    else { field += ch; }
+  }
+  if(field.length || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ''));
+}
+
+function productsFromCSV(text){
+  const out = { fashion: [], girls: [], home: [] };
+  const rows = parseCSV(text);
+  if(!rows.length) return out;
+  const head = rows[0].map(h => String(h).trim().toLowerCase());
+  const pick = (names) => {
+    for(let i=0;i<head.length;i++){ if(names.indexOf(head[i]) > -1) return i; }
+    return -1;
+  };
+  const iLink = pick(['link','url','اللينك','لينك','الرابط','رابط']);
+  const iName = pick(['name','title','الاسم','اسم','المنتج','منتج']);
+  const iPrice = pick(['price','السعر','سعر']);
+  const iSec = pick(['section','القسم','قسم']);
+  const iStore = pick(['store','المتجر','متجر']);
+  const iImage = pick(['image','img','الصورة','صورة']);
+  if(iLink < 0) return out;
+  for(let r=1;r<rows.length;r++){
+    const cells = rows[r];
+    const link = safeLink(cells[iLink]);
+    if(!link) continue;
+    const name = iName > -1 ? String(cells[iName] || '').trim() : '';
+    const price = iPrice > -1 ? String(cells[iPrice] || '').trim() : '';
+    const store = iStore > -1 ? String(cells[iStore] || '').trim() : '';
+    const image = iImage > -1 ? String(cells[iImage] || '').trim() : '';
+    const section = sectionOf(iSec > -1 ? cells[iSec] : '') || 'fashion';
+    out[section].push({
+      title: name || T('sheet.untitled'),
+      price: price,
+      store: store || storeFromLink(link),
+      image: /^https?:\/\//i.test(image) ? image : '',
+      link: link
+    });
+  }
+  return out;
+}
+
+let SHEET_PRODUCTS = null;
+
+function activeProducts(){
+  const source = SHEET_PRODUCTS || PRODUCTS;
+  const any = ['fashion','girls','home'].some(k => (source[k] || []).length);
+  return any ? source : PRODUCTS;
+}
+
+function loadSheet(){
+  if(!SHEET_CSV_URL || typeof fetch !== 'function') return;
+  fetch(SHEET_CSV_URL, { cache: 'no-store' })
+    .then(res => { if(!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+    .then(txt => {
+      const data = productsFromCSV(txt);
+      const any = ['fashion','girls','home'].some(k => data[k].length);
+      if(any){ SHEET_PRODUCTS = data; renderGrids(true); }
+    })
+    .catch(() => { /* الشيت مش متاح — الموقع بيفضل على المنتجات المكتوبة في الكود */ });
 }
 
 function renderGrids(instant){
   Object.keys(PRODUCTS).forEach(section => {
     const grid = document.querySelector(`[data-grid="${section}"]`);
     if(!grid) return;
-    const items = PRODUCTS[section].filter(p => p && p.link);
+    const source = activeProducts();
+    const items = (source[section] || []).filter(p => p && p.link);
     const total = Math.max(PLACEHOLDERS[section] || 4, items.length);
     let html = items.map((p, i) => liveCard(p, section, i)).join('');
     for(let i = items.length; i < total; i++){ html += placeholderCard(section, i); }
@@ -746,6 +890,7 @@ function renderGrids(instant){
   });
 }
 renderGrids(false);
+loadSheet();
 if(window.__lqI18n && window.__lqI18n.onchange){
   window.__lqI18n.onchange(() => renderGrids(true));
 }

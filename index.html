@@ -357,6 +357,8 @@
   }
   .ribbon span::after{content:"✦"; opacity:.8; font-size:11px}
   @keyframes slide{ from{transform:translateX(0)} to{transform:translateX(50%)} }
+  html[dir="ltr"] .ribbon-track{animation-name:slideLtr}
+  @keyframes slideLtr{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
   @media (prefers-reduced-motion:reduce){ .ribbon-track{animation:none} }
 
   /* ---------- category tiles ---------- */
@@ -579,6 +581,8 @@
 
     <div class="ribbon" aria-hidden="true">
       <div class="ribbon-track">
+        <span data-i18n="ribbon.fashion">أزياء واكسسوارات</span><span data-i18n="ribbon.girls">هدوم بنات</span><span data-i18n="ribbon.home">بيت ومطبخ</span><span data-i18n="ribbon.things">حاجات تستاهل</span>
+        <span data-i18n="ribbon.fashion">أزياء واكسسوارات</span><span data-i18n="ribbon.girls">هدوم بنات</span><span data-i18n="ribbon.home">بيت ومطبخ</span><span data-i18n="ribbon.things">حاجات تستاهل</span>
         <span data-i18n="ribbon.fashion">أزياء واكسسوارات</span><span data-i18n="ribbon.girls">هدوم بنات</span><span data-i18n="ribbon.home">بيت ومطبخ</span><span data-i18n="ribbon.things">حاجات تستاهل</span>
         <span data-i18n="ribbon.fashion">أزياء واكسسوارات</span><span data-i18n="ribbon.girls">هدوم بنات</span><span data-i18n="ribbon.home">بيت ومطبخ</span><span data-i18n="ribbon.things">حاجات تستاهل</span>
       </div>

@@ -5,29 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لقطات — حاجات تستاهل</title>
 <meta name="description" content="لقطات: مختارات من الأزياء والاكسسوارات، هدوم البنات، وحاجات البيت والمطبخ — في مكان واحد.">
-<meta name="theme-color" content="#FFFDF7">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('laqatat-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
   :root{
-    --paper:#FFFDF7;
-    --ink:#191225;
-    --ink-soft:#4A3F58;
-    --muted:#8B8098;
-    --line:#F0E7DA;
-    --sun:#FFC53D;
-    --coral:#FF6B57;
-    --pink:#F04E98;
-    --sky:#3EC5F0;
-    --mint:#2FCB8B;
-    --grape:#7B61FF;
+    color-scheme:light;
+    --paper:#FFFFFF;
+    --card:#FFFFFF;
+    --ink:#3A2C56;
+    --ink-soft:#6A5B85;
+    --muted:#8E81A8;
+    --line:#F0E8F7;
+    --bar-bg:rgba(255,255,255,.86);
+    --hover:#FFF1F8;
+    --note-bg:rgba(255,255,255,.8);
+    --badge-bg:rgba(255,255,255,.95);
+    --skel-1:#F3ECFA;
+    --skel-2:#FBF7FE;
+    --notice-bg:#FFF8E4;
+    --notice-line:#EBCB7E;
+    --notice-ink:#6B5220;
+    --sticker-line:#7C5CFF;
+    --sticker-shadow:#FFC01E;
+    --foot-bg:linear-gradient(165deg,#FFF7FC 0%,#F1FBFF 100%);
+    --foot-ink:#5B4C78;
+    --foot-soft:#8E81A8;
+    --sun:#FFC01E;
+    --coral:#FF6A4D;
+    --pink:#FF3E9A;
+    --sky:#22C1F0;
+    --mint:#00C88A;
+    --grape:#7C5CFF;
     --radius:22px;
     --font-body:'IBM Plex Sans Arabic', -apple-system, 'Segoe UI', Tahoma, sans-serif;
     --font-head:'Tajawal', 'IBM Plex Sans Arabic', -apple-system, Tahoma, sans-serif;
     --maxw:1140px;
   }
+
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#171226;
+    --card:#221B36;
+    --ink:#F4EEFF;
+    --ink-soft:#CFC3E8;
+    --muted:#A99BC4;
+    --line:#2E2545;
+    --bar-bg:rgba(23,18,38,.88);
+    --hover:rgba(255,62,154,.16);
+    --note-bg:rgba(34,27,54,.78);
+    --badge-bg:rgba(20,16,34,.78);
+    --skel-1:#2C2444;
+    --skel-2:#3A2F57;
+    --notice-bg:rgba(255,192,30,.12);
+    --notice-line:rgba(255,192,30,.45);
+    --notice-ink:#FFE7A8;
+    --sticker-line:#FF8AC4;
+    --sticker-shadow:#FFC01E;
+    --foot-bg:linear-gradient(165deg,#1E1733 0%,#141026 100%);
+    --foot-ink:#E2D8F5;
+    --foot-soft:#A99BC4;
+  }
+  html[data-theme="dark"] .blob{opacity:.2}
+  html[data-theme="dark"] h1 .hl::after{opacity:.34}
+  html[data-theme="dark"] h1 em{background:linear-gradient(95deg,#FF9A7A 0%,#FF7AB8 48%,#A48BFF 100%); -webkit-background-clip:text; background-clip:text}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
   body{
@@ -45,10 +89,10 @@
   /* ---------- top bar ---------- */
   .topbar{
     position:sticky; top:0; z-index:60;
-    background:rgba(255,253,247,.85);
+    background:var(--bar-bg);
     -webkit-backdrop-filter:saturate(180%) blur(16px);
     backdrop-filter:saturate(180%) blur(16px);
-    border-bottom:1px solid rgba(240,231,218,.9);
+    border-bottom:1px solid var(--line);
     padding-top:env(safe-area-inset-top);
   }
   .bar-inner{
@@ -74,23 +118,42 @@
     transition:all .2s ease; white-space:nowrap; display:inline-flex; align-items:center; gap:6px;
   }
   .nav a b{width:7px; height:7px; border-radius:50%; display:block; background:var(--dot,#ddd)}
-  .nav a:hover{background:#FFF3E0}
-  .nav a.is-active{background:var(--ink); color:#FFFDF7; border-color:var(--ink)}
-  @media (max-width:440px){ .brand-txt i{display:none} .nav a{padding:6px 10px; font-size:12px} .mark{width:32px;height:32px;border-radius:11px} }
+  .nav a:hover{background:var(--hover)}
+  .nav a.is-active{background:color-mix(in srgb, var(--dot) 16%, var(--paper)); color:var(--dot-ink,var(--ink)); border-color:color-mix(in srgb, var(--dot) 42%, transparent)}
+  html[data-theme="dark"] .nav a.is-active{background:color-mix(in srgb, var(--dot) 22%, var(--paper)); color:var(--dot)}
+  @media (max-width:440px){ .brand-txt i{display:none} .nav a{padding:5px 9px; font-size:12px} .mark{width:32px;height:32px;border-radius:11px} }
+  @media (max-width:560px){
+    .bar-inner{flex-wrap:wrap; padding:8px 16px 6px; row-gap:2px}
+    .brand{order:1}
+    .tt{order:2; margin-inline-start:auto}
+    .nav{order:3; flex-basis:100%; justify-content:center; padding-block:1px}
+    .cat{scroll-margin-top:104px}
+  }
+  .tt{
+    flex:none; width:38px; height:38px; padding:0; border-radius:14px; cursor:pointer;
+    display:grid; place-items:center; background:var(--card); color:var(--ink-soft);
+    border:1.5px solid var(--line); transition:transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .tt:hover{transform:translateY(-1px); background:var(--hover)}
+  .tt svg{width:19px; height:19px; display:block}
+  .tt .i-moon{display:none}
+  html[data-theme="dark"] .tt .i-sun{display:none}
+  html[data-theme="dark"] .tt .i-moon{display:block}
+  @media (max-width:440px){ .tt{width:34px; height:34px; border-radius:12px} }
 
   /* ---------- hero ---------- */
   .hero{position:relative; padding:30px 0 0; overflow:hidden}
   @media (min-width:760px){ .hero{padding:52px 0 6px} }
   .blob{position:absolute; border-radius:50%; filter:blur(50px); pointer-events:none; z-index:0}
-  .b1{width:260px; height:260px; background:#FFD166; top:-80px; inset-inline-start:-80px; opacity:.7}
-  .b2{width:230px; height:230px; background:#FF9BC4; top:30px; inset-inline-end:-80px; opacity:.55}
-  .b3{width:190px; height:190px; background:#8AE1FF; top:250px; inset-inline-start:45%; opacity:.4}
+  .b1{width:260px; height:260px; background:#FFD166; top:-80px; inset-inline-start:-80px; opacity:.3}
+  .b2{width:230px; height:230px; background:#FF9BC4; top:30px; inset-inline-end:-80px; opacity:.24}
+  .b3{width:190px; height:190px; background:#8AE1FF; top:250px; inset-inline-start:45%; opacity:.18}
   .hero .wrap{position:relative; z-index:1}
   .sticker{
     display:inline-flex; align-items:center; gap:7px;
-    background:#fff; border:2px solid var(--ink); border-radius:999px;
-    padding:5px 13px 5px 9px; font-size:12px; font-weight:600;
-    box-shadow:4px 4px 0 var(--ink); margin-bottom:22px; transform:rotate(-1.8deg);
+    background:var(--card); border:2px solid var(--sticker-line); border-radius:999px;
+    padding:5px 13px 5px 9px; font-size:12px; font-weight:600; color:var(--ink);
+    box-shadow:4px 4px 0 var(--sticker-shadow); margin-bottom:22px; transform:rotate(-1.8deg);
   }
   .sticker span.spark{color:var(--pink); font-size:13px; line-height:1}
   h1{
@@ -114,7 +177,7 @@
   @media (min-width:760px){ .lead{font-size:19px} }
   .notice{
     display:inline-flex; align-items:flex-start; gap:9px;
-    background:#FFF7E3; border:1.5px dashed #E8C97A; color:#6B5220;
+    background:var(--notice-bg); border:1.5px dashed var(--notice-line); color:var(--notice-ink);
     border-radius:16px; padding:10px 13px; font-size:12.5px; line-height:1.65; max-width:40ch;
   }
   .notice svg{flex:none; width:15px; height:15px; margin-top:4px}
@@ -175,9 +238,14 @@
     top:-120px; inset-inline-end:-70px; background:var(--accent); opacity:.1; filter:blur(10px);
   }
   .band > *{position:relative; z-index:1}
-  .band.fashion{background:linear-gradient(160deg,#FFF0F6 0%,#FFF7EF 100%)}
-  .band.girls{background:linear-gradient(160deg,#FFFAE0 0%,#FFF2F7 100%)}
-  .band.home{background:linear-gradient(160deg,#E9FBF3 0%,#F2FBFF 100%)}
+  .band{background:var(--paper)}
+  .band{background:linear-gradient(160deg, color-mix(in srgb, var(--m1) 13%, var(--paper)) 0%, color-mix(in srgb, var(--m2) 9%, var(--paper)) 100%)}
+  #fashion{--accent:#E0257F; --m1:#F04E98; --m2:#FF8A6B}
+  #girls{--accent:#C77A00; --m1:#FFB020; --m2:#FFD84D}
+  #home{--accent:#0B8F5F; --m1:#12A46E; --m2:#3ED9A4}
+  html[data-theme="dark"] #fashion{--accent:#FF7AB8}
+  html[data-theme="dark"] #girls{--accent:#FFC24D}
+  html[data-theme="dark"] #home{--accent:#3ED9A4}
 
   .cat-head{margin-bottom:2px; text-align:start}
   .head-row{display:flex; align-items:center; gap:10px}
@@ -194,7 +262,7 @@
   .ph-note{
     margin:12px 0 16px; font-size:11.5px; color:var(--muted); line-height:1.6;
     display:inline-flex; align-items:center; gap:7px;
-    background:rgba(255,255,255,.75); border-radius:999px; padding:4px 12px;
+    background:var(--note-bg); border-radius:999px; padding:4px 12px;
   }
   .ph-note::before{content:""; width:11px; height:11px; flex:none; border-radius:3px; border:1.5px dashed var(--accent); opacity:.75}
 
@@ -203,7 +271,7 @@
   @media (min-width:1060px){ .grid{grid-template-columns:repeat(4, minmax(0,1fr))} }
 
   .card{
-    position:relative; background:#fff; border-radius:18px; overflow:hidden;
+    position:relative; background:var(--card); border-radius:18px; overflow:hidden;
     box-shadow:0 1px 2px rgba(25,18,37,.06), 0 16px 28px -22px rgba(25,18,37,.65);
     transition:transform .25s ease, box-shadow .25s ease;
   }
@@ -223,19 +291,19 @@
   .crop span:nth-child(4){bottom:0; inset-inline-end:0; border-width:0 1.5px 1.5px 0}
   .badge{
     position:absolute; top:9px; inset-inline-start:9px; font-size:10px; font-weight:600;
-    background:rgba(255,255,255,.95); color:var(--accent); border-radius:999px; padding:3px 9px;
+    background:var(--badge-bg); color:var(--accent); border-radius:999px; padding:3px 9px;
     box-shadow:0 4px 10px -6px rgba(25,18,37,.55);
   }
   .card .body{padding:10px 11px 12px}
   @media (min-width:700px){ .card .body{padding:13px 14px 15px} }
-  .bar{display:block; height:9px; border-radius:5px; background:linear-gradient(90deg,#F1E9DE,#FAF4EC 55%,#F1E9DE)}
+  .bar{display:block; height:9px; border-radius:5px; background:linear-gradient(90deg,var(--skel-1),var(--skel-2) 55%,var(--skel-1))}
   .bar + .bar{margin-top:7px}
   .bar.w1{width:80%}
   .bar.w2{width:46%; height:7px; opacity:.85}
   .chip{
     display:inline-flex; align-items:center; gap:5px; margin-top:9px;
     font-size:10.5px; font-weight:600; color:var(--accent);
-    background:color-mix(in srgb, var(--accent) 11%, white); border-radius:999px; padding:3px 9px;
+    background:color-mix(in srgb, var(--accent) 12%, var(--card)); border-radius:999px; padding:3px 9px;
   }
   .chip i{width:5px; height:5px; border-radius:50%; background:currentColor; display:block; opacity:.85}
   /* live product card */
@@ -246,11 +314,11 @@
   .go{display:inline-flex; align-items:center; gap:4px; color:var(--accent); font-weight:600}
 
   /* ---------- footer ---------- */
-  footer{position:relative; margin-top:44px; background:var(--ink); color:#FFFDF7; padding:32px 0 calc(34px + env(safe-area-inset-bottom))}
+  footer{position:relative; margin-top:44px; background:var(--foot-bg); color:var(--foot-ink); border-top:1px solid var(--line); padding:32px 0 calc(34px + env(safe-area-inset-bottom))}
   .foot-top{display:flex; align-items:center; gap:9px; margin-bottom:10px}
   .foot-top b{font-family:var(--font-head); font-weight:800; font-size:19px}
-  .foot-p{color:#D7D0E2; font-size:12.5px; max-width:52ch; margin:0 0 8px; line-height:1.8}
-  .foot-small{color:#9A91AA; font-size:11px; max-width:56ch; margin:0; line-height:1.7}
+  .foot-p{color:var(--foot-ink); font-size:12.5px; max-width:52ch; margin:0 0 8px; line-height:1.8}
+  .foot-small{color:var(--foot-soft); font-size:11px; max-width:56ch; margin:0; line-height:1.7}
   .dots{display:flex; gap:6px; margin-bottom:14px}
   .dots i{width:9px; height:9px; border-radius:50%; display:block}
 
@@ -270,10 +338,14 @@
       <span class="brand-txt"><b>لقطات</b><i>حاجات تستاهل</i></span>
     </a>
     <nav class="nav" aria-label="الأقسام">
-      <a href="#fashion" style="--dot:#F04E98"><b></b>أزياء</a>
-      <a href="#girls" style="--dot:#FFB020"><b></b>هدوم بنات</a>
-      <a href="#home" style="--dot:#12A46E"><b></b>بيت ومطبخ</a>
+      <a href="#fashion" style="--dot:#FF3E9A; --dot-ink:#C41E76"><b></b>أزياء</a>
+      <a href="#girls" style="--dot:#FFB020; --dot-ink:#A96A00"><b></b>هدوم بنات</a>
+      <a href="#home" style="--dot:#00C88A; --dot-ink:#00815A"><b></b>بيت ومطبخ</a>
     </nav>
+    <button class="tt" id="themeToggle" type="button" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a8.6 8.6 0 100 17 8.5 8.5 0 0010.7-6.3z"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
+    </button>
   </div>
 </header>
 
@@ -322,7 +394,7 @@
     </div>
   </section>
 
-  <section class="cat" id="fashion" style="--accent:#E23B8B; --m1:#F04E98; --m2:#FF8A6B">
+  <section class="cat" id="fashion">
     <div class="wrap">
       <div class="band fashion">
         <div class="cat-head reveal">
@@ -335,7 +407,7 @@
     </div>
   </section>
 
-  <section class="cat" id="girls" style="--accent:#D98600; --m1:#FFB020; --m2:#FFD84D">
+  <section class="cat" id="girls">
     <div class="wrap">
       <div class="band girls">
         <div class="cat-head reveal">
@@ -348,7 +420,7 @@
     </div>
   </section>
 
-  <section class="cat" id="home" style="--accent:#0E9663; --m1:#12A46E; --m2:#3ED9A4">
+  <section class="cat" id="home">
     <div class="wrap">
       <div class="band home">
         <div class="cat-head reveal">
@@ -478,6 +550,27 @@ const navIO = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-25% 0px -60% 0px' });
 sections.forEach(s => navIO.observe(s));
+
+/* الوضع النهاري والليلي */
+(function(){
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function paint(mode){
+    const dark = mode === 'dark';
+    if(dark){ root.setAttribute('data-theme','dark'); } else { root.removeAttribute('data-theme'); }
+    if(btn){ btn.setAttribute('aria-pressed', dark ? 'true' : 'false'); btn.setAttribute('title', dark ? 'الوضع النهاري' : 'الوضع الليلي'); btn.setAttribute('aria-label', btn.getAttribute('title')); }
+    if(meta){ meta.setAttribute('content', dark ? '#171226' : '#FFFFFF'); }
+  }
+  paint(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  if(btn){
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      paint(next);
+      try{ localStorage.setItem('laqatat-theme', next); }catch(e){}
+    });
+  }
+})();
 
 /* safety net: anything already on screen but never revealed */
 setTimeout(() => {

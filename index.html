@@ -6,6 +6,7 @@
 <title>ذوق — حاجات تستاهل</title>
 <meta name="description" content="ذوق: مختارات من الأزياء والاكسسوارات، هدوم البنات، وحاجات البيت والمطبخ — في مكان واحد.">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -217,9 +218,11 @@
     --foot-ink:#E2D8F5;
     --foot-soft:#A99BC4;
   }
+  html[data-theme="dark"] .band{background:linear-gradient(160deg, color-mix(in srgb, var(--m1) 8%, #1A1429) 0%, color-mix(in srgb, var(--m2) 5%, #141021) 100%)}
+  html[data-theme="dark"] .notice{background:rgba(255,214,102,.09); border-color:rgba(255,214,102,.42); color:#FFE0A3}
   html[data-theme="dark"] .blob{opacity:.2}
   html[data-theme="dark"] h1 .hl::after{opacity:.34}
-  html[data-theme="dark"] h1 em{background:linear-gradient(95deg,#FF9A7A 0%,#FF7AB8 48%,#A48BFF 100%); -webkit-background-clip:text; background-clip:text}
+  html[data-theme="dark"] h1 em{background:none; background-clip:border-box; -webkit-background-clip:border-box; color:#FF93C9; -webkit-text-fill-color:#FF93C9; text-shadow:0 0 24px rgba(255,147,201,.30)}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
   body{
@@ -435,6 +438,17 @@
   .th-coral{--accent:#C8402A; --m1:#FF6A4D; --m2:#FFC01E}
   .th-sun{--accent:#B37C00; --m1:#FFC01E; --m2:#FF6A4D}
   .th-mint{--accent:#00996A; --m1:#00C88A; --m2:#22C1F0}
+  html[data-theme="dark"] .tile.th-fashion{background:linear-gradient(150deg,#B81A64,#D01F76)}
+  html[data-theme="dark"] .tile.th-girls{background:linear-gradient(150deg,#8F5200,#A86000)}
+  html[data-theme="dark"] .tile.th-home{background:linear-gradient(150deg,#066845,#0A7F54)}
+  html[data-theme="dark"] .tile.th-sky{background:linear-gradient(150deg,#0A5F7E,#0B6E92)}
+  html[data-theme="dark"] .tile.th-grape{background:linear-gradient(150deg,#4B2FC4,#5B3BE0)}
+  html[data-theme="dark"] .tile.th-coral{background:linear-gradient(150deg,#A83218,#B8381F)}
+  html[data-theme="dark"] .tile.th-sun{background:linear-gradient(150deg,#8F6200,#9E6C00)}
+  html[data-theme="dark"] .tile.th-mint{background:linear-gradient(150deg,#007A55,#00875E)}
+  html[data-theme="dark"] .tile{box-shadow:0 14px 30px -20px #000, inset 0 0 0 1px rgba(255,255,255,.14)}
+  html[data-theme="dark"] .tile b{color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.28)}
+  html[data-theme="dark"] .tile small{color:rgba(255,255,255,.92)}
   html[data-theme="dark"] .th-fashion{--accent:#FF7AB8}
   html[data-theme="dark"] .th-girls{--accent:#FFC24D}
   html[data-theme="dark"] .th-home{--accent:#3ED9A4}

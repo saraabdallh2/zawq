@@ -64,6 +64,9 @@
     'ph.chip':{ar:'اللينك لسه', en:'Link coming'},
     'ph.aria':{ar:'مكان منتج — للتصميم فقط', en:'Product spot, design placeholder'},
     'card.go':{ar:'شوفيه ←', en:'View →'},
+    'test.badge':{ar:'تجربة أولى', en:'First test'},
+    'test.title':{ar:'منتج من أمازون', en:'A product from Amazon'},
+    'test.store':{ar:'أمازون', en:'Amazon'},
     'foot.brand':{ar:'ذوق', en:'Zawq'},
     'foot.p':{ar:'الصفحة تحت التجهيز. لما اللينكات تتضاف، ممكن بعضها يكون لينك أفلييت: السعر بيفضل زي ما هو عليكي، وإحنا بناخد عمولة لو اشتريتي من اللينك.',
               en:'This page is being prepared. Once the links are added, some of them may be affiliate links: the price stays the same for you, and we earn a commission if you buy through the link.'},
@@ -660,6 +663,8 @@
    ============================================================ */
 const PRODUCTS = {
   fashion: [
+    // أول منتج حقيقي — تجربة أولى. الاسم والسعر لسه مش معروفين، فمفيش سعر ولا صورة.
+    { titleKey:'test.title', storeKey:'test.store', link:'https://amzn.eu/d/0emmdQ3a', test:true },
     // { title:'شنطة جلد صغيرة', price:'٤٥٠ ج', store:'شي إن', image:'img/bag.jpg', link:'https://…' },
   ],
   girls: [],
@@ -705,20 +710,26 @@ function placeholderCard(section, i){
     </article>`;
 }
 
-function liveCard(p){
-  const img = p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy">` : '';
+function liveCard(p, section, i){
+  const title = p.titleKey ? T(p.titleKey) : (p.title || '');
+  const store = p.storeKey ? T(p.storeKey) : (p.store || '');
+  const icon = (ICONS[section] || ICONS.fashion)[i % (ICONS[section] || ICONS.fashion).length];
+  const media = p.image
+    ? `<img src="${p.image}" alt="${title}" loading="lazy">`
+    : `<div class="crop"><span></span><span></span><span></span><span></span></div><div class="ico">${icon}</div>`;
+  const badge = p.test ? `<span class="badge">${T('test.badge')}</span>` : '';
   const price = p.price ? `<span class="price">${p.price}</span>` : '';
   return `
     <article class="card is-live reveal">
-      <div class="media">${img}</div>
+      <div class="media">${media}${badge}</div>
       <div class="body">
-        <h3 class="title">${p.title || ''}</h3>
+        <h3 class="title">${title}</h3>
         <div class="meta">
-          <span>${p.store || ''}</span>
+          <span>${store}</span>
           ${price || `<span class="go">${T('card.go')}</span>`}
         </div>
       </div>
-      <a class="card-hit" href="${p.link}" target="_blank" rel="nofollow sponsored noopener" aria-label="${p.title || 'منتج'}"></a>
+      <a class="card-hit" href="${p.link}" target="_blank" rel="nofollow" aria-label="${title}"></a>
     </article>`;
 }
 
@@ -727,9 +738,10 @@ function renderGrids(instant){
     const grid = document.querySelector(`[data-grid="${section}"]`);
     if(!grid) return;
     const items = PRODUCTS[section].filter(p => p && p.link);
-    grid.innerHTML = items.length
-      ? items.map(liveCard).join('')
-      : Array.from({length: PLACEHOLDERS[section] || 4}, (_, i) => placeholderCard(section, i)).join('');
+    const total = Math.max(PLACEHOLDERS[section] || 4, items.length);
+    let html = items.map((p, i) => liveCard(p, section, i)).join('');
+    for(let i = items.length; i < total; i++){ html += placeholderCard(section, i); }
+    grid.innerHTML = html;
     if(instant){ grid.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); }
   });
 }

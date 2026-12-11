@@ -8,7 +8,112 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+/* ---------- language: defined before everything else, isolated from the rest of the page ---------- */
+(function(){
+  var KEY='laqatat-lang';
+  var DICT={
+    'doc.title':{ar:'لقطات — حاجات تستاهل', en:'Laqatat — things worth having'},
+    'doc.desc':{ar:'لقطات: مختارات من الأزياء والاكسسوارات، هدوم البنات، وحاجات البيت والمطبخ — في مكان واحد.',
+                en:'Laqatat: picks from fashion and accessories, girls clothing, and home and kitchen, all in one place.'},
+    'brand.name':{ar:'لقطات', en:'Laqatat'},
+    'brand.tag':{ar:'حاجات تستاهل', en:'Worth having'},
+    'brand.aria':{ar:'لقطات — الرئيسية', en:'Laqatat — home'},
+    'nav.aria':{ar:'الأقسام', en:'Sections'},
+    'nav.fashion':{ar:'أزياء', en:'Fashion'},
+    'nav.girls':{ar:'هدوم بنات', en:'Girls'},
+    'nav.home':{ar:'بيت ومطبخ', en:'Home'},
+    'theme.night':{ar:'ليلي', en:'Night'},
+    'theme.day':{ar:'نهاري', en:'Day'},
+    'theme.aria.night':{ar:'الوضع الليلي', en:'Switch to dark mode'},
+    'theme.aria.day':{ar:'الوضع النهاري', en:'Switch to light mode'},
+    'lang.label.en':{ar:'EN', en:'EN'},
+    'lang.label.ar':{ar:'ع', en:'ع'},
+    'lang.aria':{ar:'التبديل للإنجليزي', en:'Switch to Arabic'},
+    'sticker':{ar:'مختارات جديدة كل شوية', en:'New picks all the time'},
+    'hero.l1':{ar:'حاجات تستاهل', en:'Things worth'},
+    'hero.l2':{ar:'<span class="hl">تشوفيها</span> <em>وتجيبيها</em>', en:'<span class="hl">finding</span> <em>and keeping</em>'},
+    'hero.lead':{ar:'أزياء واكسسوارات، هدوم بنات، وكل حاجة للبيت والمطبخ — بجمعها واحدة واحدة، وبحط اللينك جانب كل حاجة عشان توصليها في ثانية.',
+                 en:'Fashion and accessories, girls clothing, and everything for the home and kitchen. I collect them one by one, and put the link beside each one so you get there in a second.'},
+    'hero.notice':{ar:'نسخة أولى للتصميم — المنتجات واللينكات بتتجهز. الكروت اللي تحت مساحة للتصميم، مش عروض ولا أسعار.',
+                   en:'A first design version. Products and links are being prepared. The cards below are design placeholders, not offers or prices.'},
+    'tile1':{ar:'أزياء<br>واكسسوارات', en:'Fashion<br>&amp; accessories'},
+    'tile1.small':{ar:'قطع صغيرة', en:'Small pieces'},
+    'tile2':{ar:'هدوم<br>بنات', en:"Girls'<br>clothing"},
+    'tile2.small':{ar:'لكل يوم', en:'Everyday'},
+    'tile3':{ar:'بيت<br>ومطبخ', en:'Home<br>&amp; kitchen'},
+    'tile3.small':{ar:'تفاصيل', en:'Details'},
+    'ribbon.fashion':{ar:'أزياء واكسسوارات', en:'Fashion & accessories'},
+    'ribbon.girls':{ar:'هدوم بنات', en:"Girls' clothing"},
+    'ribbon.home':{ar:'بيت ومطبخ', en:'Home & kitchen'},
+    'ribbon.things':{ar:'حاجات تستاهل', en:'Worth having'},
+    'sec1.num':{ar:'٠١', en:'01'},
+    'sec1.title':{ar:'أزياء واكسسوارات', en:'Fashion & accessories'},
+    'sec1.desc':{ar:'قطع صغيرة بتغيّر شكل اليوم كله.', en:'Small pieces that change the whole day.'},
+    'sec1.note':{ar:'كل كارت هنا مساحة: بيتحول لمنتج حقيقي بصورة واسم وسعر ولينك.', en:'Every card here is a spot: it turns into a real product with a photo, a name, a price and a link.'},
+    'sec2.num':{ar:'٠٢', en:'02'},
+    'sec2.title':{ar:'هدوم بنات', en:"Girls' clothing"},
+    'sec2.desc':{ar:'حاجات حلوة ومريحة، ومقاسات لكل يوم.', en:'Nice, comfortable things, in sizes for every day.'},
+    'sec2.note':{ar:'نفس الفكرة: كروت مساحة، والمنتجات بتتحط عليها واحدة واحدة.', en:'Same idea: placeholder cards, with products added one by one.'},
+    'sec3.num':{ar:'٠٣', en:'03'},
+    'sec3.title':{ar:'بيت ومطبخ', en:'Home & kitchen'},
+    'sec3.desc':{ar:'تفاصيل بتخلي البيت أحلى وأسهل.', en:'Details that make the home nicer and easier.'},
+    'sec3.note':{ar:'كل حاجة هنا لسه مكان فاضي، بيتحول لمنتج بلينكه لما نختار.', en:'Everything here is still an empty spot, turning into a linked product once we pick one.'},
+    'ph.badge':{ar:'مكان منتج', en:'Product spot'},
+    'ph.chip':{ar:'اللينك لسه', en:'Link coming'},
+    'ph.aria':{ar:'مكان منتج — للتصميم فقط', en:'Product spot, design placeholder'},
+    'card.go':{ar:'شوفيه ←', en:'View →'},
+    'foot.brand':{ar:'لقطات', en:'Laqatat'},
+    'foot.p':{ar:'الصفحة تحت التجهيز. لما اللينكات تتضاف، ممكن بعضها يكون لينك أفلييت: السعر بيفضل زي ما هو عليكي، وإحنا بناخد عمولة لو اشتريتي من اللينك.',
+              en:'This page is being prepared. Once the links are added, some of them may be affiliate links: the price stays the same for you, and we earn a commission if you buy through the link.'},
+    'foot.small':{ar:'ديسمبر ٢٠٢٦ · كل الكروت الحالية للتصميم فقط، ومفيش أي منتج أو سعر أو خصم حقيقي فيها.',
+                  en:'December 2026 · Every card here is for design only. No real product, price or discount is in it.'}
+  };
+  function read(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function write(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
+  function current(){ return document.documentElement.getAttribute('lang')==='en' ? 'en' : 'ar'; }
+  function t(key){ var e=DICT[key]; if(!e) return ''; var v=e[current()]; return (v===undefined||v===null)?(e.ar||''):v; }
+  var hooks=[];
+  function apply(lang){
+    var html=document.documentElement;
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', lang==='en' ? 'ltr' : 'rtl');
+    var ti=document.querySelector('title');
+    if(ti && DICT['doc.title']){ ti.textContent=DICT['doc.title'][lang]; }
+    var md=document.querySelector('meta[name="description"]');
+    if(md && DICT['doc.desc']){ md.setAttribute('content', DICT['doc.desc'][lang]); }
+    var a=document.querySelectorAll('[data-i18n]'), i, k;
+    for(i=0;i<a.length;i++){ k=a[i].getAttribute('data-i18n'); if(DICT[k]){ a[i].textContent=DICT[k][lang]; } }
+    a=document.querySelectorAll('[data-i18n-html]');
+    for(i=0;i<a.length;i++){ k=a[i].getAttribute('data-i18n-html'); if(DICT[k]){ a[i].innerHTML=DICT[k][lang]; } }
+    a=document.querySelectorAll('[data-i18n-aria]');
+    for(i=0;i<a.length;i++){ k=a[i].getAttribute('data-i18n-aria'); if(DICT[k]){ a[i].setAttribute('aria-label', DICT[k][lang]); } }
+    var lb=document.querySelectorAll('[data-lang-toggle]');
+    for(i=0;i<lb.length;i++){
+      var lab=lb[i].querySelector('.lang-txt');
+      if(lab){ lab.textContent = (lang==='en') ? DICT['lang.label.ar'][lang] : DICT['lang.label.en'][lang]; }
+      lb[i].setAttribute('aria-label', DICT['lang.aria'][lang]);
+      lb[i].setAttribute('title', DICT['lang.aria'][lang]);
+    }
+    if(window.__lqTheme && window.__lqTheme.sync){ try{ window.__lqTheme.sync(window.__lqTheme.current()); }catch(e){} }
+    for(i=0;i<hooks.length;i++){ try{ hooks[i](lang); }catch(e){} }
+  }
+  window.__lqI18n={
+    current: current,
+    t: t,
+    dict: DICT,
+    apply: function(){ apply(current()); },
+    onchange: function(fn){ hooks.push(fn); },
+    toggle: function(){ var next = current()==='en' ? 'ar' : 'en'; write(next); apply(next); return next; }
+  };
+  var saved = (read()==='en') ? 'en' : 'ar';
+  document.documentElement.setAttribute('lang', saved);
+  document.documentElement.setAttribute('dir', saved==='en' ? 'ltr' : 'rtl');
+  function boot(){ apply(saved); }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+})();
+</script>
 <script>
 /* ---------- theme: applied first, kept isolated from the rest of the page ---------- */
 (function(){
@@ -20,14 +125,16 @@
     var dark = (mode==='dark');
     var root = document.documentElement;
     if(dark){ root.setAttribute('data-theme','dark'); } else { root.removeAttribute('data-theme'); }
-    var label = dark ? 'الوضع النهاري' : 'الوضع الليلي';
+    var I=window.__lqI18n;
+    var label = (I && I.t) ? I.t(dark ? 'theme.aria.day' : 'theme.aria.night') : (dark ? 'الوضع النهاري' : 'الوضع الليلي');
+    var word  = (I && I.t) ? I.t(dark ? 'theme.day' : 'theme.night') : (dark ? 'نهاري' : 'ليلي');
     var btns = document.querySelectorAll('[data-theme-toggle]');
     for(var i=0;i<btns.length;i++){
       btns[i].setAttribute('aria-pressed', dark?'true':'false');
       btns[i].setAttribute('aria-label', label);
       btns[i].setAttribute('title', label);
       var t = btns[i].querySelector('.tt-txt');
-      if(t){ t.textContent = dark ? 'نهاري' : 'ليلي'; }
+      if(t){ t.textContent = word; }
     }
     var m = document.querySelector('meta[name="theme-color"]');
     if(m){ m.setAttribute('content', dark?'#171226':'#FFFFFF'); }
@@ -160,7 +267,7 @@
   @media (max-width:560px){
     .bar-inner{flex-wrap:wrap; padding:8px 16px 6px; row-gap:2px}
     .brand{order:1}
-    .tt{order:2; margin-inline-start:auto}
+    .bar-tools{order:2; margin-inline-start:auto}
     .nav{order:3; flex-basis:100%; justify-content:center; padding-block:1px}
     .cat{scroll-margin-top:104px}
   }
@@ -380,28 +487,56 @@
   .js .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .65s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1; transform:none}
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .js .reveal{opacity:1; transform:none; transition:none} }
+  /* ---------- language switch + english typography ---------- */
+  .bar-tools{display:flex; align-items:center; gap:8px; flex:none; order:2; margin-inline-start:auto}
+  .lang{
+    flex:none; display:inline-flex; align-items:center; justify-content:center;
+    min-height:44px; min-width:52px; padding:0 12px; border-radius:999px; cursor:pointer;
+    background:var(--card); color:var(--ink-soft); border:1.5px solid var(--line);
+    font:800 12.5px/1 var(--font-body); letter-spacing:.06em;
+    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+    transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .lang:hover{background:var(--hover); color:var(--ink)}
+  .lang:active{transform:scale(.97)}
+  .lang:focus-visible{outline:2.5px solid var(--grape); outline-offset:2px}
+  html[data-theme="dark"] .lang{color:var(--ink); border-color:#3B3057}
+  html[dir="ltr"]{
+    --font-body:'Plus Jakarta Sans','IBM Plex Sans Arabic',-apple-system,'Segoe UI',Tahoma,sans-serif;
+    --font-head:'Plus Jakarta Sans','Tajawal',-apple-system,sans-serif;
+  }
+  html[dir="ltr"] h1{line-height:1.14; letter-spacing:-.02em; font-size:clamp(28px,8vw,54px)}
+  html[dir="ltr"] .lead{max-width:50ch}
+  html[dir="ltr"] .notice{max-width:42ch}
+  html[dir="ltr"] .sticker{padding:5px 9px 5px 13px; transform:rotate(1.8deg)}
+  html[dir="ltr"] .foot-p{max-width:58ch}
+  html[dir="ltr"] .foot-small{max-width:62ch}
+  html[dir="ltr"] .tt,html[dir="ltr"] .lang,html[dir="ltr"] .foot-tt{letter-spacing:0}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="bar-inner">
-    <a class="brand" href="#top" aria-label="لقطات — الرئيسية">
+    <a class="brand" href="#top" data-i18n-aria="brand.aria" aria-label="لقطات — الرئيسية">
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.5 5.9 6.4.5-4.9 4.2 1.5 6.3L12 16.1 6.5 19.3l1.5-6.3L3.1 8.8l6.4-.5L12 2.4z"/></svg>
       </span>
-      <span class="brand-txt"><b>لقطات</b><i>حاجات تستاهل</i></span>
+      <span class="brand-txt"><b data-i18n="brand.name">لقطات</b><i data-i18n="brand.tag">حاجات تستاهل</i></span>
     </a>
-    <nav class="nav" aria-label="الأقسام">
-      <a href="#fashion" style="--dot:#FF3E9A; --dot-ink:#C41E76"><b></b>أزياء</a>
-      <a href="#girls" style="--dot:#FFB020; --dot-ink:#A96A00"><b></b>هدوم بنات</a>
-      <a href="#home" style="--dot:#00C88A; --dot-ink:#00815A"><b></b>بيت ومطبخ</a>
+    <nav class="nav" data-i18n-aria="nav.aria" aria-label="الأقسام">
+      <a href="#fashion" style="--dot:#FF3E9A; --dot-ink:#C41E76"><b></b><span data-i18n="nav.fashion">أزياء</span></a>
+      <a href="#girls" style="--dot:#FFB020; --dot-ink:#A96A00"><b></b><span data-i18n="nav.girls">هدوم بنات</span></a>
+      <a href="#home" style="--dot:#00C88A; --dot-ink:#00815A"><b></b><span data-i18n="nav.home">بيت ومطبخ</span></a>
     </nav>
-    <button class="tt" id="themeToggle" type="button" data-theme-toggle onclick="window.__lqTheme&&window.__lqTheme.toggle()" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي">
-      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a8.6 8.6 0 100 17 8.5 8.5 0 0010.7-6.3z"/></svg>
-      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
-      <span class="tt-txt">ليلي</span>
-    </button>
+    <div class="bar-tools">
+      <button class="lang" id="langToggle" type="button" data-lang-toggle onclick="window.__lqI18n&&window.__lqI18n.toggle()" aria-label="التبديل للإنجليزي" title="التبديل للإنجليزي"><span class="lang-txt">EN</span></button>
+      <button class="tt" id="themeToggle" type="button" data-theme-toggle onclick="window.__lqTheme&&window.__lqTheme.toggle()" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a8.6 8.6 0 100 17 8.5 8.5 0 0010.7-6.3z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
+        <span class="tt-txt">ليلي</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -410,42 +545,42 @@
   <section class="hero">
     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
     <div class="wrap">
-      <span class="sticker"><span class="spark">✦</span> مختارات جديدة كل شوية</span>
+      <span class="sticker"><span class="spark">✦</span> <span data-i18n="sticker">مختارات جديدة كل شوية</span></span>
       <h1>
-        <span class="line">حاجات تستاهل</span>
-        <span class="line"><span class="hl">تشوفيها</span> <em>وتجيبيها</em></span>
+        <span class="line" data-i18n="hero.l1">حاجات تستاهل</span>
+        <span class="line" data-i18n-html="hero.l2"><span class="hl">تشوفيها</span> <em>وتجيبيها</em></span>
       </h1>
-      <p class="lead">أزياء واكسسوارات، هدوم بنات، وكل حاجة للبيت والمطبخ — بجمعها واحدة واحدة، وبحط اللينك جانب كل حاجة عشان توصليها في ثانية.</p>
+      <p class="lead" data-i18n="hero.lead">أزياء واكسسوارات، هدوم بنات، وكل حاجة للبيت والمطبخ — بجمعها واحدة واحدة، وبحط اللينك جانب كل حاجة عشان توصليها في ثانية.</p>
       <div class="notice">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16.3v.2"/>
         </svg>
-        <span>نسخة أولى للتصميم — المنتجات واللينكات بتتجهز. الكروت اللي تحت مساحة للتصميم، مش عروض ولا أسعار.</span>
+        <span data-i18n="hero.notice">نسخة أولى للتصميم — المنتجات واللينكات بتتجهز. الكروت اللي تحت مساحة للتصميم، مش عروض ولا أسعار.</span>
       </div>
 
       <div class="tiles reveal">
         <a class="tile t1" href="#fashion">
           <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4z"/><path d="M12 6.8V9"/><path d="M6.6 10.4h10.8L15.8 20a1.6 1.6 0 01-1.6 1.4h-4.4A1.6 1.6 0 018.2 20L6.6 10.4z"/></svg></span>
-          <b>أزياء<br>واكسسوارات</b>
-          <small>قطع صغيرة</small>
+          <b data-i18n-html="tile1">أزياء<br>واكسسوارات</b>
+          <small data-i18n="tile1.small">قطع صغيرة</small>
         </a>
         <a class="tile t2" href="#girls">
           <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 6.2L5 8.4l1.6 3.2 1.8-.9V20h7.2V10.7l1.8.9L19 8.4l-3.4-2.2"/><path d="M8.4 6.2c0 1.1 1.6 2 3.6 2s3.6-.9 3.6-2"/></svg></span>
-          <b>هدوم<br>بنات</b>
-          <small>لكل يوم</small>
+          <b data-i18n-html="tile2">هدوم<br>بنات</b>
+          <small data-i18n="tile2.small">لكل يوم</small>
         </a>
         <a class="tile t3" href="#home">
           <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5h10.5v8a2 2 0 01-2 2h-6.5a2 2 0 01-2-2v-8z"/><path d="M16 11.5h1.8a1.8 1.8 0 010 3.6H16"/><path d="M8 6.6c0-.8.6-1.4 1.4-1.4"/><path d="M11 6.6c0-.8.6-1.4 1.4-1.4"/></svg></span>
-          <b>بيت<br>ومطبخ</b>
-          <small>تفاصيل</small>
+          <b data-i18n-html="tile3">بيت<br>ومطبخ</b>
+          <small data-i18n="tile3.small">تفاصيل</small>
         </a>
       </div>
     </div>
 
     <div class="ribbon" aria-hidden="true">
       <div class="ribbon-track">
-        <span>أزياء واكسسوارات</span><span>هدوم بنات</span><span>بيت ومطبخ</span><span>حاجات تستاهل</span>
-        <span>أزياء واكسسوارات</span><span>هدوم بنات</span><span>بيت ومطبخ</span><span>حاجات تستاهل</span>
+        <span data-i18n="ribbon.fashion">أزياء واكسسوارات</span><span data-i18n="ribbon.girls">هدوم بنات</span><span data-i18n="ribbon.home">بيت ومطبخ</span><span data-i18n="ribbon.things">حاجات تستاهل</span>
+        <span data-i18n="ribbon.fashion">أزياء واكسسوارات</span><span data-i18n="ribbon.girls">هدوم بنات</span><span data-i18n="ribbon.home">بيت ومطبخ</span><span data-i18n="ribbon.things">حاجات تستاهل</span>
       </div>
     </div>
   </section>
@@ -454,10 +589,10 @@
     <div class="wrap">
       <div class="band fashion">
         <div class="cat-head reveal">
-          <div class="head-row"><span class="num">٠١</span><h2>أزياء واكسسوارات</h2></div>
-          <p>قطع صغيرة بتغيّر شكل اليوم كله.</p>
+          <div class="head-row"><span class="num" data-i18n="sec1.num">٠١</span><h2 data-i18n="sec1.title">أزياء واكسسوارات</h2></div>
+          <p data-i18n="sec1.desc">قطع صغيرة بتغيّر شكل اليوم كله.</p>
         </div>
-        <p class="ph-note reveal">كل كارت هنا مساحة: بيتحول لمنتج حقيقي بصورة واسم وسعر ولينك.</p>
+        <p class="ph-note reveal" data-i18n="sec1.note">كل كارت هنا مساحة: بيتحول لمنتج حقيقي بصورة واسم وسعر ولينك.</p>
         <div class="grid" data-grid="fashion"></div>
       </div>
     </div>
@@ -467,10 +602,10 @@
     <div class="wrap">
       <div class="band girls">
         <div class="cat-head reveal">
-          <div class="head-row"><span class="num">٠٢</span><h2>هدوم بنات</h2></div>
-          <p>حاجات حلوة ومريحة، ومقاسات لكل يوم.</p>
+          <div class="head-row"><span class="num" data-i18n="sec2.num">٠٢</span><h2 data-i18n="sec2.title">هدوم بنات</h2></div>
+          <p data-i18n="sec2.desc">حاجات حلوة ومريحة، ومقاسات لكل يوم.</p>
         </div>
-        <p class="ph-note reveal">نفس الفكرة: كروت مساحة، والمنتجات بتتحط عليها واحدة واحدة.</p>
+        <p class="ph-note reveal" data-i18n="sec2.note">نفس الفكرة: كروت مساحة، والمنتجات بتتحط عليها واحدة واحدة.</p>
         <div class="grid" data-grid="girls"></div>
       </div>
     </div>
@@ -480,10 +615,10 @@
     <div class="wrap">
       <div class="band home">
         <div class="cat-head reveal">
-          <div class="head-row"><span class="num">٠٣</span><h2>بيت ومطبخ</h2></div>
-          <p>تفاصيل بتخلي البيت أحلى وأسهل.</p>
+          <div class="head-row"><span class="num" data-i18n="sec3.num">٠٣</span><h2 data-i18n="sec3.title">بيت ومطبخ</h2></div>
+          <p data-i18n="sec3.desc">تفاصيل بتخلي البيت أحلى وأسهل.</p>
         </div>
-        <p class="ph-note reveal">كل حاجة هنا لسه مكان فاضي، بيتحول لمنتج بلينكه لما نختار.</p>
+        <p class="ph-note reveal" data-i18n="sec3.note">كل حاجة هنا لسه مكان فاضي، بيتحول لمنتج بلينكه لما نختار.</p>
         <div class="grid" data-grid="home"></div>
       </div>
     </div>
@@ -500,10 +635,10 @@
       <span class="mark" aria-hidden="true" style="width:26px;height:26px;border-radius:9px">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.5 5.9 6.4.5-4.9 4.2 1.5 6.3L12 16.1 6.5 19.3l1.5-6.3L3.1 8.8l6.4-.5L12 2.4z"/></svg>
       </span>
-      <b>لقطات</b>
+      <b data-i18n="foot.brand">لقطات</b>
     </div>
-    <p class="foot-p">الصفحة تحت التجهيز. لما اللينكات تتضاف، ممكن بعضها يكون لينك أفلييت: السعر بيفضل زي ما هو عليكي، وإحنا بناخد عمولة لو اشتريتي من اللينك.</p>
-    <p class="foot-small">ديسمبر ٢٠٢٦ · كل الكروت الحالية للتصميم فقط، ومفيش أي منتج أو سعر أو خصم حقيقي فيها.</p>
+    <p class="foot-p" data-i18n="foot.p">الصفحة تحت التجهيز. لما اللينكات تتضاف، ممكن بعضها يكون لينك أفلييت: السعر بيفضل زي ما هو عليكي، وإحنا بناخد عمولة لو اشتريتي من اللينك.</p>
+    <p class="foot-small" data-i18n="foot.small">ديسمبر ٢٠٢٦ · كل الكروت الحالية للتصميم فقط، ومفيش أي منتج أو سعر أو خصم حقيقي فيها.</p>
     <button class="foot-tt" id="themeToggleFoot" type="button" data-theme-toggle onclick="window.__lqTheme&&window.__lqTheme.toggle()" aria-pressed="false" aria-label="الوضع الليلي">
       <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a8.6 8.6 0 100 17 8.5 8.5 0 0010.7-6.3z"/></svg>
       <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
@@ -547,19 +682,21 @@ const ICONS = {
   ]
 };
 
+const T = (k) => (window.__lqI18n && window.__lqI18n.t) ? window.__lqI18n.t(k) : '';
+
 function placeholderCard(section, i){
   const icon = ICONS[section][i % ICONS[section].length];
   return `
-    <article class="card is-ph reveal" aria-label="مكان منتج — للتصميم فقط">
+    <article class="card is-ph reveal" aria-label="${T('ph.aria')}">
       <div class="media">
         <div class="crop"><span></span><span></span><span></span><span></span></div>
-        <span class="badge">مكان منتج</span>
+        <span class="badge">${T('ph.badge')}</span>
         <div class="ico">${icon}</div>
       </div>
       <div class="body">
         <span class="bar w1"></span>
         <span class="bar w2"></span>
-        <span class="chip"><i></i>اللينك لسه</span>
+        <span class="chip"><i></i>${T('ph.chip')}</span>
       </div>
     </article>`;
 }
@@ -574,21 +711,28 @@ function liveCard(p){
         <h3 class="title">${p.title || ''}</h3>
         <div class="meta">
           <span>${p.store || ''}</span>
-          ${price || '<span class="go">شوفيه ←</span>'}
+          ${price || `<span class="go">${T('card.go')}</span>`}
         </div>
       </div>
       <a class="card-hit" href="${p.link}" target="_blank" rel="nofollow sponsored noopener" aria-label="${p.title || 'منتج'}"></a>
     </article>`;
 }
 
-Object.keys(PRODUCTS).forEach(section => {
-  const grid = document.querySelector(`[data-grid="${section}"]`);
-  if(!grid) return;
-  const items = PRODUCTS[section].filter(p => p && p.link);
-  grid.innerHTML = items.length
-    ? items.map(liveCard).join('')
-    : Array.from({length: PLACEHOLDERS[section] || 4}, (_, i) => placeholderCard(section, i)).join('');
-});
+function renderGrids(instant){
+  Object.keys(PRODUCTS).forEach(section => {
+    const grid = document.querySelector(`[data-grid="${section}"]`);
+    if(!grid) return;
+    const items = PRODUCTS[section].filter(p => p && p.link);
+    grid.innerHTML = items.length
+      ? items.map(liveCard).join('')
+      : Array.from({length: PLACEHOLDERS[section] || 4}, (_, i) => placeholderCard(section, i)).join('');
+    if(instant){ grid.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); }
+  });
+}
+renderGrids(false);
+if(window.__lqI18n && window.__lqI18n.onchange){
+  window.__lqI18n.onchange(() => renderGrids(true));
+}
 
 if(!('IntersectionObserver' in window)){
   document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));

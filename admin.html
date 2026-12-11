@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#FFFFFF">
+<title>لوحة ذوق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF; --ink:#3A2C56; --ink-soft:#6A5B85; --muted:#8E81A8;
+    --line:#EFEAF7; --tint:#FBF8FF;
+    --sun:#FFC01E; --coral:#FF6A4D; --pink:#FF3E9A; --sky:#22C1F0; --mint:#00C88A; --grape:#7C5CFF;
+    --r:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;
+    background:var(--paper); color:var(--ink);
+    -webkit-text-size-adjust:100%;
+    padding-bottom:120px;
+  }
+  h1,h2,h3,button,input,select,textarea{font-family:inherit}
+  h1,h2,h3{margin:0; font-family:'Tajawal',system-ui,sans-serif}
+  a{color:inherit}
+  .wrap{max-width:760px; margin:0 auto; padding:0 16px}
+
+  header.bar{
+    position:sticky; top:0; z-index:20;
+    background:rgba(255,255,255,.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar .wrap{display:flex; align-items:center; gap:10px; height:64px}
+  .mark{
+    width:38px; height:38px; border-radius:11px; flex:none; position:relative;
+    background:conic-gradient(from 210deg,#FFC53D,#FF6B57,#F04E98,#7B61FF,#3EC5F0,#2FCB8B,#FFC53D);
+    box-shadow:0 4px 12px rgba(240,78,152,.22), inset 0 0 0 2px rgba(255,255,255,.85);
+    display:grid; place-items:center;
+  }
+  .mark svg{width:20px;height:20px;display:block}
+  .brand{font-family:'Tajawal'; font-weight:800; font-size:19px; line-height:1.1}
+  .brand small{display:block; font-family:'IBM Plex Sans Arabic'; font-weight:500; font-size:11.5px; color:var(--muted)}
+  .bar .spacer{flex:1}
+  .bar a.site{
+    font-size:12.5px; font-weight:600; color:var(--ink-soft); text-decoration:none;
+    border:1px solid var(--line); border-radius:999px; padding:8px 13px; white-space:nowrap;
+  }
+
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:16px}
+  .stack{display:grid; gap:12px}
+  section{margin-top:16px}
+
+  .gate{background:linear-gradient(180deg,#FFF9F1,#FFF); border:1px solid #FBE7D2}
+  .gate h2{font-size:17px; margin-bottom:6px}
+  .gate p{margin:0 0 12px; font-size:13.5px; line-height:1.7; color:var(--ink-soft)}
+  .steps{margin:0 0 14px; padding-inline-start:18px; font-size:13.5px; line-height:1.9; color:var(--ink-soft)}
+  .steps b{color:var(--ink); font-weight:600}
+  .steps a{color:#C0247A; font-weight:600; text-decoration:underline; word-break:break-all}
+
+  label.field{display:grid; gap:6px; font-size:12.5px; font-weight:600; color:var(--ink-soft)}
+  input[type=text],input[type=password],input[type=url],select{
+    width:100%; font-size:15px; padding:12px 13px; border-radius:13px;
+    border:1px solid #E3DBF0; background:#FDFCFF; color:var(--ink);
+  }
+  input:focus,select:focus{outline:2px solid #FFD9EC; outline-offset:1px; border-color:#FFB9DC}
+  .row{display:grid; gap:10px}
+  @media(min-width:560px){ .row.two{grid-template-columns:1fr 1fr} }
+
+  button{
+    border:0; border-radius:13px; padding:12px 16px; font-size:14px; font-weight:700;
+    cursor:pointer; background:#F3EEFB; color:var(--ink);
+  }
+  button:disabled{opacity:.45; cursor:default}
+  button.primary{background:linear-gradient(135deg,#FF6A4D,#FF3E9A); color:#fff; box-shadow:0 6px 18px rgba(255,62,154,.24)}
+  button.ghost{background:#fff; border:1px solid var(--line)}
+  button.danger{background:#FFF1F4; color:#C0244E}
+  button.mini{padding:8px 11px; font-size:12.5px; border-radius:10px}
+  .btns{display:flex; gap:8px; flex-wrap:wrap}
+
+  .status{font-size:12.5px; color:var(--muted); min-height:18px}
+  .status.ok{color:#0B8F5F}
+  .status.bad{color:#C0244E}
+
+  .sec-title{display:flex; align-items:center; gap:8px; margin:18px 0 10px; font-family:'Tajawal'; font-weight:800; font-size:16px}
+  .dot{width:10px; height:10px; border-radius:50%; flex:none}
+
+  .item{display:flex; gap:12px; align-items:flex-start; padding:12px; border:1px solid var(--line); border-radius:16px; background:#fff}
+  .item + .item{margin-top:10px}
+  .thumb{
+    width:64px; height:64px; border-radius:12px; flex:none; overflow:hidden; background:#F6F1FD;
+    display:grid; place-items:center; color:#fff; font-size:11px; text-align:center;
+  }
+  .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .item .body{min-width:0; flex:1}
+  .item h3{font-size:14.5px; line-height:1.35; word-break:break-word}
+  .item .meta{font-size:12px; color:var(--muted); margin-top:3px; line-height:1.6; word-break:break-word}
+  .item .acts{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px}
+  .empty{font-size:13px; color:var(--muted); padding:10px 2px}
+
+  .savebar{
+    position:fixed; inset-inline:0; bottom:0; z-index:30;
+    background:rgba(255,255,255,.95); backdrop-filter:blur(10px);
+    border-top:1px solid var(--line); padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+  }
+  .savebar .wrap{display:flex; align-items:center; gap:10px}
+  .savebar .msg{flex:1; font-size:12.5px; color:var(--muted); line-height:1.5}
+
+  .toast{
+    position:fixed; inset-inline:16px; bottom:96px; z-index:40;
+    background:#3A2C56; color:#fff; border-radius:14px; padding:12px 14px;
+    font-size:13px; line-height:1.6; box-shadow:0 10px 30px rgba(58,44,86,.28);
+    opacity:0; transform:translateY(8px); transition:opacity .18s, transform .18s; pointer-events:none;
+  }
+  .toast.show{opacity:1; transform:none}
+  .toast.bad{background:#C0244E}
+  .toast.ok{background:#0B8F5F}
+
+  .note{font-size:12px; line-height:1.8; color:var(--muted)}
+  .hide{display:none !important}
+  .editor{background:var(--tint); border:1px solid #EDE6F9}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.6l2.5 6.1 6.5.5-5 4.3 1.5 6.4L12 16.4 6.5 19.9 8 13.5 3 9.2l6.5-.5z"/></svg>
+    </div>
+    <div class="brand">ذوق<small>لوحة التحكم</small></div>
+    <div class="spacer"></div>
+    <a class="site" href="./">الموقع ←</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- التوكن -->
+  <section id="gate" class="card gate stack">
+    <div>
+      <h2>خطوة واحدة قبل ما تبدأي</h2>
+      <p>الصفحة دي بتعدّل الكروت على الموقع مباشرة. عشان كده محتاجة توكن من جيت هاب بتاعك، وهو بيفضل في المتصفح ده بس ومبيتبعتش لأي حد غير جيت هاب.</p>
+      <ol class="steps">
+        <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new?name=Zawq+admin&description=Zawq+site+cards&target_name=saraabdallh2&expires_in=90&contents=write" target="_blank" rel="noopener">اللينك ده</a> (كل حاجة متعبّية: الاسم، ٩٠ يوم، وصلاحية Contents على الكتابة).</li>
+        <li>أكّدي بباسورد جيت هاب بتاعك.</li>
+        <li>تحت <b>Repository access</b> اختاري <b>Only select repositories</b> وبعدين <b>zawq</b>.</li>
+        <li>دوسي <b>Generate token</b>، وانسخي التوكن اللي هيظهر (بيبدأ بـ github_pat_).</li>
+        <li>الصقيه تحت ودوسي «احفظي التوكن».</li>
+      </ol>
+      <p class="note">مش هتشوفيه تاني بعد ما تقفلي الصفحة دي عند جيت هاب، فانسخيه على طول. لو ضاع، اعملي واحد جديد بنفس الخطوات وامسحي القديم من نفس المكان.</p>
+    </div>
+    <label class="field">التوكن
+      <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false" dir="ltr">
+    </label>
+    <div class="btns">
+      <button class="primary" id="saveToken">احفظي التوكن</button>
+      <button class="ghost" id="testToken">اختبري الاتصال</button>
+    </div>
+    <div class="status" id="gateStatus"></div>
+  </section>
+
+  <!-- شريط متوصل -->
+  <section id="connected" class="card hide">
+    <div class="btns" style="align-items:center">
+      <span class="status ok" id="connLabel" style="flex:1">متوصلة بجيت هاب ✓</span>
+      <button class="mini ghost" id="reloadBtn">رجوع للي في جيت هاب</button>
+      <button class="mini danger" id="forgetToken">امسحي التوكن من الجهاز</button>
+    </div>
+  </section>
+
+  <!-- المحرر -->
+  <section id="editor" class="card editor stack hide">
+    <h2 id="editorTitle" style="font-size:16px">كارت جديد</h2>
+    <div class="row two">
+      <label class="field">رابط المنتج (لازم يبدأ بـ https)
+        <input id="fLink" type="url" dir="ltr" placeholder="https://amzn.eu/d/...">
+      </label>
+      <label class="field">القسم
+        <select id="fSection">
+          <option value="fashion">أزياء واكسسوارات</option>
+          <option value="girls">هدوم بنات</option>
+          <option value="home">بيت ومطبخ</option>
+        </select>
+      </label>
+    </div>
+    <label class="field">اسم المنتج
+      <input id="fTitle" type="text" placeholder="SKECHERS ZINGER STREET">
+    </label>
+    <div class="row two">
+      <label class="field">تفاصيل (مقاس / لون)
+        <input id="fDetail" type="text" placeholder="39EU · Navy Yellow">
+      </label>
+      <label class="field">السعر بالجنيه
+        <input id="fPrice" type="text" inputmode="decimal" placeholder="2118">
+      </label>
+    </div>
+    <div class="row two">
+      <label class="field">المتجر
+        <input id="fStore" type="text" placeholder="Amazon.eg">
+      </label>
+      <label class="field">لينك صورة (اختياري)
+        <input id="fImage" type="text" dir="ltr" placeholder="https://... أو اسم ملف في الريبو">
+      </label>
+    </div>
+    <label class="field" style="display:flex; align-items:center; gap:8px; font-weight:500">
+      <input id="fBadge" type="checkbox" style="width:auto"> <span>علّميها «تجربة أولى»</span>
+    </label>
+    <div class="btns">
+      <button class="primary" id="saveCard">احفظي الكارت</button>
+      <button class="ghost" id="cancelCard">إلغاء</button>
+    </div>
+    <div class="status" id="editorStatus"></div>
+  </section>
+
+  <!-- القائمة -->
+  <section id="listSection" class="hide">
+    <div class="btns" style="justify-content:space-between; align-items:center">
+      <h2 style="font-size:17px">الكروت</h2>
+      <button class="primary" id="addBtn">+ كارت جديد</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <p class="note" style="margin-top:18px">التغيير بيظهر على الموقع بعد ما جيت هاب ينشر الصفحة، عادة في أقل من دقيقة. لو مش ظاهر، اعملي تحديث للصفحة بعد شوية.</p>
+</main>
+
+<div class="savebar">
+  <div class="wrap">
+    <div class="msg" id="barMsg">مفيش تغييرات لسه</div>
+    <button class="primary" id="saveAll" disabled>حفظ التغييرات</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var OWNER = 'saraabdallh2';
+  var REPO  = 'zawq';
+  var FILE  = 'products.json';
+  var BRANCH = 'main';
+  var KEY = 'zawq-admin-token';
+
+  var SECTIONS = {
+    fashion: { label:'أزياء واكسسوارات', color:'linear-gradient(135deg,#F04E98,#FF7A6B)' },
+    girls:   { label:'هدوم بنات',        color:'linear-gradient(135deg,#FFB020,#FFD84D)' },
+    home:    { label:'بيت ومطبخ',        color:'linear-gradient(135deg,#12A46E,#3ED9A4)' }
+  };
+  var ORDER = ['fashion','girls','home'];
+
+  var state = { token:'', sha:null, products:[], dirty:false, editIndex:-1 };
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function toast(msg, kind){
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (kind ? ' ' + kind : '');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.className = 'toast' + (kind ? ' ' + kind : ''); }, 4200);
+  }
+
+  function setStatus(el, msg, kind){
+    var e = $(el);
+    e.textContent = msg || '';
+    e.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function b64encode(str){
+    var bytes = new TextEncoder().encode(str), bin = '', i;
+    for(i=0;i<bytes.length;i++){ bin += String.fromCharCode(bytes[i]); }
+    return btoa(bin);
+  }
+  function b64decode(b64){
+    var bin = atob(String(b64).replace(/\s/g,'')), i;
+    var bytes = new Uint8Array(bin.length);
+    for(i=0;i<bin.length;i++){ bytes[i] = bin.charCodeAt(i); }
+    return new TextDecoder().decode(bytes);
+  }
+
+  function api(path, opts){
+    opts = opts || {};
+    var headers = {
+      'Authorization': 'Bearer ' + state.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    if(opts.headers){ for(var k in opts.headers){ headers[k] = opts.headers[k]; } }
+    opts.headers = headers;
+    return fetch('https://api.github.com' + path, opts);
+  }
+
+  function safeLink(u){
+    var s = String(u || '').trim();
+    if(!/^https?:\/\//i.test(s)) return '';
+    try { new URL(s); } catch(e){ return ''; }
+    return s;
+  }
+
+  function storeFromLink(link){
+    try { return new URL(link).hostname.replace(/^www\./,''); } catch(e){ return ''; }
+  }
+
+  /* ---------- loading ---------- */
+
+  function load(){
+    setStatus('barMsg','بقرأ الكروت من جيت هاب…');
+    return api('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE + '?ref=' + BRANCH + '&t=' + Date.now())
+      .then(function(res){
+        if(res.status === 401) throw new Error('التوكن مرفوض. اتأكدي إنك نسختيه كامل، أو اعملي واحد جديد.');
+        if(res.status === 403) throw new Error('جيت هاب رفض الطلب (403). يمكن التوكن مالوش صلاحية الكتابة على المحتوى.');
+        if(res.status === 404){ state.sha = null; state.products = []; return null; }
+        if(!res.ok) throw new Error('جيت هاب رجّع ' + res.status);
+        return res.json().then(function(j){
+          state.sha = j.sha;
+          var data = {};
+          try { data = JSON.parse(b64decode(j.content) || '{}'); } catch(e){ data = {}; }
+          state.products = Array.isArray(data.products) ? data.products : [];
+        });
+      })
+      .then(function(){
+        state.dirty = false;
+        showConnected();
+        render();
+        setStatus('barMsg','مفيش تغييرات لسه');
+      })
+      .catch(function(err){
+        setStatus('barMsg', err.message || 'مش عارف أقرأ من جيت هاب', 'bad');
+        toast(err.message || 'مش عارف أقرأ من جيت هاب', 'bad');
+      });
+  }
+
+  function showConnected(){
+    $('gate').classList.add('hide');
+    $('connected').classList.remove('hide');
+    $('listSection').classList.remove('hide');
+    var t = state.token || '';
+    $('connLabel').textContent = 'متوصلة بجيت هاب ✓  (' + OWNER + '/' + REPO + ' · …' + t.slice(-4) + ')';
+  }
+
+  /* ---------- rendering ---------- */
+
+  function render(){
+    var list = $('list');
+    list.innerHTML = '';
+    ORDER.forEach(function(sec){
+      var items = [];
+      state.products.forEach(function(p, i){ if((p.section || 'fashion') === sec) items.push({ p:p, i:i }); });
+
+      var head = document.createElement('div');
+      head.className = 'sec-title';
+      var dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.background = SECTIONS[sec].color;
+      head.appendChild(dot);
+      head.appendChild(document.createTextNode(SECTIONS[sec].label + ' — ' + items.length));
+      list.appendChild(head);
+
+      if(!items.length){
+        var em = document.createElement('div');
+        em.className = 'empty';
+        em.textContent = 'مفيش كروت في القسم ده.';
+        list.appendChild(em);
+        return;
+      }
+
+      items.forEach(function(it, k){
+        list.appendChild(itemRow(it.p, it.i, sec, k, items.length));
+      });
+    });
+    updateBar();
+  }
+
+  function itemRow(p, index, sec, pos, count){
+    var row = document.createElement('div');
+    row.className = 'item';
+
+    var thumb = document.createElement('div');
+    thumb.className = 'thumb';
+    thumb.style.background = SECTIONS[sec].color;
+    if(p.image){
+      var img = document.createElement('img');
+      img.src = p.image;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.onerror = function(){ thumb.innerHTML = ''; thumb.textContent = 'صورة'; };
+      thumb.appendChild(img);
+    } else {
+      thumb.textContent = 'بدون صورة';
+    }
+
+    var body = document.createElement('div');
+    body.className = 'body';
+
+    var h = document.createElement('h3');
+    h.textContent = p.title || 'منتج';
+    body.appendChild(h);
+
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    var bits = [];
+    if(p.detail) bits.push(p.detail);
+    if(p.price) bits.push(String(p.price) + ' ج.م');
+    if(p.store) bits.push(p.store);
+    bits.forEach(function(b, i){
+      if(i) meta.appendChild(document.createTextNode(' · '));
+      var s = document.createElement('span');
+      s.style.unicodeBidi = 'isolate';
+      s.textContent = b;
+      meta.appendChild(s);
+    });
+    body.appendChild(meta);
+
+    var linkLine = document.createElement('div');
+    linkLine.className = 'meta';
+    linkLine.textContent = p.link || '';
+    linkLine.style.direction = 'ltr';
+    linkLine.style.textAlign = 'right';
+    body.appendChild(linkLine);
+
+    var acts = document.createElement('div');
+    acts.className = 'acts';
+    acts.appendChild(btn('تعديل', 'mini ghost', function(){ openEditor(index); }));
+    if(pos > 0) acts.appendChild(btn('↑', 'mini ghost', function(){ move(index, -1); }));
+    if(pos < count - 1) acts.appendChild(btn('↓', 'mini ghost', function(){ move(index, 1); }));
+    acts.appendChild(btn('حذف', 'mini danger', function(){ removeAt(index); }));
+    body.appendChild(acts);
+
+    row.appendChild(thumb);
+    row.appendChild(body);
+    return row;
+  }
+
+  function btn(label, cls, fn){
+    var b = document.createElement('button');
+    b.className = cls;
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', fn);
+    return b;
+  }
+
+  function updateBar(){
+    $('saveAll').disabled = !state.dirty;
+    if(state.dirty){ setStatus('barMsg','فيه تغييرات مش محفوظة'); }
+  }
+
+  /* ---------- editing ---------- */
+
+  function openEditor(index){
+    state.editIndex = (typeof index === 'number') ? index : -1;
+    var p = state.editIndex >= 0 ? state.products[state.editIndex] : {};
+    $('editorTitle').textContent = state.editIndex >= 0 ? 'تعديل الكارت' : 'كارت جديد';
+    $('fLink').value = p.link || '';
+    $('fTitle').value = p.title || '';
+    $('fDetail').value = p.detail || '';
+    $('fPrice').value = p.price || '';
+    $('fStore').value = p.store || '';
+    $('fImage').value = p.image || '';
+    $('fSection').value = p.section || 'fashion';
+    $('fBadge').checked = p.badge === 'test';
+    setStatus('editorStatus','');
+    $('editor').classList.remove('hide');
+    $('editor').scrollIntoView({ behavior:'smooth', block:'start' });
+    setTimeout(function(){ $('fLink').focus(); }, 250);
+  }
+
+  function closeEditor(){
+    $('editor').classList.add('hide');
+    state.editIndex = -1;
+  }
+
+  function saveCard(){
+    var link = safeLink($('fLink').value);
+    var title = $('fTitle').value.trim();
+    if(!link){ setStatus('editorStatus','اللينك لازم يبدأ بـ http أو https ويكون صح.', 'bad'); $('fLink').focus(); return; }
+    if(!title){ setStatus('editorStatus','اكتبي اسم المنتج.', 'bad'); $('fTitle').focus(); return; }
+
+    var item = {
+      id: (state.editIndex >= 0 && state.products[state.editIndex].id) ? state.products[state.editIndex].id : ('p' + Date.now()),
+      section: $('fSection').value,
+      title: title,
+      detail: $('fDetail').value.trim(),
+      price: $('fPrice').value.trim(),
+      store: $('fStore').value.trim() || storeFromLink(link),
+      image: $('fImage').value.trim(),
+      link: link
+    };
+    if($('fBadge').checked) item.badge = 'test';
+
+    if(state.editIndex >= 0){ state.products[state.editIndex] = item; }
+    else { state.products.push(item); }
+
+    state.dirty = true;
+    closeEditor();
+    render();
+    toast('اتضاف. دوسي «حفظ التغييرات» عشان يطلع على الموقع.', 'ok');
+  }
+
+  function removeAt(index){
+    var p = state.products[index] || {};
+    if(!window.confirm('تحذفي «' + (p.title || 'الكارت') + '»؟')) return;
+    state.products.splice(index, 1);
+    state.dirty = true;
+    render();
+  }
+
+  function move(index, dir){
+    var sec = state.products[index].section || 'fashion';
+    var positions = [];
+    state.products.forEach(function(p, i){ if((p.section || 'fashion') === sec) positions.push(i); });
+    var at = positions.indexOf(index);
+    var target = positions[at + dir];
+    if(target == null) return;
+    var tmp = state.products[target];
+    state.products[target] = state.products[index];
+    state.products[index] = tmp;
+    state.dirty = true;
+    render();
+  }
+
+  /* ---------- saving ---------- */
+
+  function saveAll(){
+    var payload = { version:1, updated:new Date().toISOString(), products: state.products };
+    var body = {
+      message: 'Update products (' + state.products.length + ' cards)',
+      content: b64encode(JSON.stringify(payload, null, 2)),
+      branch: BRANCH
+    };
+    if(state.sha) body.sha = state.sha;
+
+    $('saveAll').disabled = true;
+    setStatus('barMsg','بحفظ على جيت هاب…');
+
+    return api('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE, {
+      method:'PUT',
+      headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify(body)
+    }).then(function(res){
+      if(res.status === 409){
+        return res.text().then(function(){ return resyncThenSave(); });
+      }
+      if(res.status === 401 || res.status === 403){
+        throw new Error('جيت هاب رفض الحفظ (' + res.status + '). اتأكدي إن التوكن فيه صلاحية Contents: Read and write على الريبو ده.');
+      }
+      if(!res.ok){
+        return res.text().then(function(t){ throw new Error('فشل الحفظ (' + res.status + '): ' + t.slice(0,140)); });
+      }
+      return res.json().then(function(j){
+        state.sha = j.content && j.content.sha ? j.content.sha : state.sha;
+        state.dirty = false;
+        updateBar();
+        setStatus('barMsg','اتحفظ ✓ — الموقع بياخد دقيقة تقريبًا يظهر عليه التغيير.');
+        toast('اتحفظ على الموقع ✓', 'ok');
+      });
+    }).catch(function(err){
+      setStatus('barMsg', err.message || 'فشل الحفظ', 'bad');
+      toast(err.message || 'فشل الحفظ', 'bad');
+      updateBar();
+    });
+  }
+
+  function resyncThenSave(){
+    return api('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE + '?ref=' + BRANCH + '&t=' + Date.now())
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if(j && j.sha) state.sha = j.sha;
+        return saveAll();
+      });
+  }
+
+  /* ---------- wiring ---------- */
+
+  $('saveToken').addEventListener('click', function(){
+    var v = $('tokenInput').value.trim();
+    if(!v){ setStatus('gateStatus','الصقي التوكن الأول.', 'bad'); return; }
+    if(!/^(github_pat_|ghp_)/.test(v)){ setStatus('gateStatus','ده مش شكل توكن جيت هاب. بيتكتب github_pat_... ', 'bad'); return; }
+    state.token = v;
+    try { localStorage.setItem(KEY, v); } catch(e){}
+    $('tokenInput').value = '';
+    setStatus('gateStatus','');
+    load();
+  });
+
+  $('testToken').addEventListener('click', function(){
+    var v = $('tokenInput').value.trim() || state.token;
+    if(!v){ setStatus('gateStatus','الصقي التوكن الأول.', 'bad'); return; }
+    setStatus('gateStatus','بختبر…');
+    fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, {
+      headers:{ 'Authorization':'Bearer ' + v, 'Accept':'application/vnd.github+json' }
+    }).then(function(res){
+      if(res.ok){ setStatus('gateStatus','التوكن شغال وبيوصل للريبو ✓', 'ok'); }
+      else if(res.status === 401){ setStatus('gateStatus','التوكن مرفوض. اتأكدي إنك نسختيه كامل.', 'bad'); }
+      else { setStatus('gateStatus','جيت هاب رجّع ' + res.status + '. يمكن التوكن مش متاح للريبو ده.', 'bad'); }
+    }).catch(function(){ setStatus('gateStatus','مش عارف أوصل لجيت هاب من هنا.', 'bad'); });
+  });
+
+  $('forgetToken').addEventListener('click', function(){
+    try { localStorage.removeItem(KEY); } catch(e){}
+    state.token = ''; state.products = []; state.sha = null; state.dirty = false;
+    $('gate').classList.remove('hide');
+    $('connected').classList.add('hide');
+    $('listSection').classList.add('hide');
+    $('editor').classList.add('hide');
+    $('list').innerHTML = '';
+    setStatus('gateStatus','اتمسح من الجهاز. لو حبيتي ترجعي، الصقي توكن تاني.', 'ok');
+  });
+
+  $('reloadBtn').addEventListener('click', function(){
+    if(state.dirty && !window.confirm('فيه تغييرات مش محفوظة هتضيع. أكملي؟')) return;
+    load();
+  });
+
+  $('addBtn').addEventListener('click', function(){ openEditor(-1); });
+  $('saveCard').addEventListener('click', saveCard);
+  $('cancelCard').addEventListener('click', closeEditor);
+  $('saveAll').addEventListener('click', saveAll);
+
+  window.addEventListener('beforeunload', function(e){
+    if(state.dirty){ e.preventDefault(); e.returnValue = ''; }
+  });
+
+  /* start */
+  try { state.token = localStorage.getItem(KEY) || ''; } catch(e){ state.token = ''; }
+  if(state.token){ load(); }
+  else { setStatus('barMsg','محتاجة توكن جيت هاب الأول'); }
+})();
+</script>
+</body>
+</html>

@@ -394,16 +394,21 @@
   .tile .ti svg{width:100%; height:100%; display:block}
   .tile b{font-family:var(--font-head); font-weight:800; font-size:12px; color:#fff; line-height:1.35; text-shadow:0 1px 2px rgba(0,0,0,.12)}
   .tile small{color:rgba(255,255,255,.85); font-size:10.5px; font-weight:500}
-  .t1{background:linear-gradient(150deg,#F04E98,#FF7A6B)}
-  .t1:hover{transform:translateY(-3px)}
-  .t2{background:linear-gradient(150deg,#FFB020,#FFD84D)}
-  .t2:hover{transform:translateY(-3px)}
-  .t3{background:linear-gradient(150deg,#12A46E,#3ED9A4)}
-  .t3:hover{transform:translateY(-3px)}
+  .tile.th-fashion{background:linear-gradient(150deg,#F04E98,#FF7A6B)}
+  .tile.th-girls{background:linear-gradient(150deg,#FFB020,#FFD84D)}
+  .tile.th-home{background:linear-gradient(150deg,#12A46E,#3ED9A4)}
+  .tile.th-sky{background:linear-gradient(150deg,#22C1F0,#7C5CFF)}
+  .tile.th-grape{background:linear-gradient(150deg,#7C5CFF,#FF3E9A)}
+  .tile.th-coral{background:linear-gradient(150deg,#FF6A4D,#FFC01E)}
+  .tile.th-sun{background:linear-gradient(150deg,#FFC01E,#FF6A4D)}
+  .tile.th-mint{background:linear-gradient(150deg,#00C88A,#22C1F0)}
   @media (min-width:700px){ .tile{padding:20px 18px 18px; border-radius:22px} .tile b{font-size:17px} .tile .ti{width:32px;height:32px} .tile small{font-size:12px}
-    .t1{transform:rotate(-1.6deg)} .t1:hover{transform:rotate(-1.6deg) translateY(-3px)}
-    .t2{transform:rotate(.8deg)} .t2:hover{transform:rotate(.8deg) translateY(-3px)}
-    .t3{transform:rotate(-.9deg)} .t3:hover{transform:rotate(-.9deg) translateY(-3px)} }
+    .tiles .tile:nth-child(3n+1){transform:rotate(-1.6deg)}
+    .tiles .tile:nth-child(3n+1):hover{transform:rotate(-1.6deg) translateY(-3px)}
+    .tiles .tile:nth-child(3n+2){transform:rotate(.8deg)}
+    .tiles .tile:nth-child(3n+2):hover{transform:rotate(.8deg) translateY(-3px)}
+    .tiles .tile:nth-child(3n+3){transform:rotate(-.9deg)}
+    .tiles .tile:nth-child(3n+3):hover{transform:rotate(-.9deg) translateY(-3px)} }
 
   /* ---------- sections ---------- */
   .cat{position:relative; padding:38px 0 0; scroll-margin-top:70px}
@@ -422,12 +427,22 @@
   .band > *{position:relative; z-index:1}
   .band{background:var(--paper)}
   .band{background:linear-gradient(160deg, color-mix(in srgb, var(--m1) 13%, var(--paper)) 0%, color-mix(in srgb, var(--m2) 9%, var(--paper)) 100%)}
-  #fashion{--accent:#E0257F; --m1:#F04E98; --m2:#FF8A6B}
-  #girls{--accent:#C77A00; --m1:#FFB020; --m2:#FFD84D}
-  #home{--accent:#0B8F5F; --m1:#12A46E; --m2:#3ED9A4}
-  html[data-theme="dark"] #fashion{--accent:#FF7AB8}
-  html[data-theme="dark"] #girls{--accent:#FFC24D}
-  html[data-theme="dark"] #home{--accent:#3ED9A4}
+  .th-fashion{--accent:#E0257F; --m1:#F04E98; --m2:#FF8A6B}
+  .th-girls{--accent:#C77A00; --m1:#FFB020; --m2:#FFD84D}
+  .th-home{--accent:#0B8F5F; --m1:#12A46E; --m2:#3ED9A4}
+  .th-sky{--accent:#0E8FB8; --m1:#22C1F0; --m2:#7C5CFF}
+  .th-grape{--accent:#5B3BE0; --m1:#7C5CFF; --m2:#FF3E9A}
+  .th-coral{--accent:#C8402A; --m1:#FF6A4D; --m2:#FFC01E}
+  .th-sun{--accent:#B37C00; --m1:#FFC01E; --m2:#FF6A4D}
+  .th-mint{--accent:#00996A; --m1:#00C88A; --m2:#22C1F0}
+  html[data-theme="dark"] .th-fashion{--accent:#FF7AB8}
+  html[data-theme="dark"] .th-girls{--accent:#FFC24D}
+  html[data-theme="dark"] .th-home{--accent:#3ED9A4}
+  html[data-theme="dark"] .th-sky{--accent:#63D6F7}
+  html[data-theme="dark"] .th-grape{--accent:#A08CFF}
+  html[data-theme="dark"] .th-coral{--accent:#FF8E76}
+  html[data-theme="dark"] .th-sun{--accent:#FFD05A}
+  html[data-theme="dark"] .th-mint{--accent:#3EE0AC}
 
   .cat-head{margin-bottom:2px; text-align:start}
   .head-row{display:flex; align-items:center; gap:10px}
@@ -549,11 +564,7 @@
       </span>
       <span class="brand-txt"><b data-i18n="brand.name">ذوق</b><i data-i18n="brand.tag">حاجات تستاهل</i></span>
     </a>
-    <nav class="nav" data-i18n-aria="nav.aria" aria-label="الأقسام">
-      <a href="#fashion" style="--dot:#FF3E9A; --dot-ink:#C41E76"><b></b><span data-i18n="nav.fashion">أزياء</span></a>
-      <a href="#girls" style="--dot:#FFB020; --dot-ink:#A96A00"><b></b><span data-i18n="nav.girls">هدوم بنات</span></a>
-      <a href="#home" style="--dot:#00C88A; --dot-ink:#00815A"><b></b><span data-i18n="nav.home">بيت ومطبخ</span></a>
-    </nav>
+    <nav class="nav" id="navHost" data-i18n-aria="nav.aria" aria-label="الأقسام"></nav>
     <div class="bar-tools">
       <a class="adm" id="adminBtn" href="admin.html" hidden data-i18n-aria="adm.aria" aria-label="لوحة التحكم" title="لوحة التحكم">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4.2l10-10a2.1 2.1 0 00-3-3l-10 10V20z"/><path d="M14.4 6.6l3 3"/></svg>
@@ -586,73 +597,15 @@
         <span data-i18n="hero.notice">نسخة أولى للتصميم — المنتجات واللينكات بتتجهز. الكروت اللي تحت مساحة للتصميم، مش عروض ولا أسعار.</span>
       </div>
 
-      <div class="tiles reveal">
-        <a class="tile t1" href="#fashion">
-          <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4z"/><path d="M12 6.8V9"/><path d="M6.6 10.4h10.8L15.8 20a1.6 1.6 0 01-1.6 1.4h-4.4A1.6 1.6 0 018.2 20L6.6 10.4z"/></svg></span>
-          <b data-i18n-html="tile1">أزياء<br>واكسسوارات</b>
-          <small data-i18n="tile1.small">قطع صغيرة</small>
-        </a>
-        <a class="tile t2" href="#girls">
-          <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 6.2L5 8.4l1.6 3.2 1.8-.9V20h7.2V10.7l1.8.9L19 8.4l-3.4-2.2"/><path d="M8.4 6.2c0 1.1 1.6 2 3.6 2s3.6-.9 3.6-2"/></svg></span>
-          <b data-i18n-html="tile2">هدوم<br>بنات</b>
-          <small data-i18n="tile2.small">لكل يوم</small>
-        </a>
-        <a class="tile t3" href="#home">
-          <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5h10.5v8a2 2 0 01-2 2h-6.5a2 2 0 01-2-2v-8z"/><path d="M16 11.5h1.8a1.8 1.8 0 010 3.6H16"/><path d="M8 6.6c0-.8.6-1.4 1.4-1.4"/><path d="M11 6.6c0-.8.6-1.4 1.4-1.4"/></svg></span>
-          <b data-i18n-html="tile3">بيت<br>ومطبخ</b>
-          <small data-i18n="tile3.small">تفاصيل</small>
-        </a>
-      </div>
+      <div class="tiles reveal" id="tilesHost"></div>
     </div>
 
     <div class="ribbon" aria-hidden="true">
-      <div class="ribbon-track">
-        <span data-i18n="ribbon.fashion">أزياء واكسسوارات</span><span data-i18n="ribbon.girls">هدوم بنات</span><span data-i18n="ribbon.home">بيت ومطبخ</span><span data-i18n="ribbon.things">حاجات تستاهل</span>
-        <span data-i18n="ribbon.fashion">أزياء واكسسوارات</span><span data-i18n="ribbon.girls">هدوم بنات</span><span data-i18n="ribbon.home">بيت ومطبخ</span><span data-i18n="ribbon.things">حاجات تستاهل</span>
-        <span data-i18n="ribbon.fashion">أزياء واكسسوارات</span><span data-i18n="ribbon.girls">هدوم بنات</span><span data-i18n="ribbon.home">بيت ومطبخ</span><span data-i18n="ribbon.things">حاجات تستاهل</span>
-        <span data-i18n="ribbon.fashion">أزياء واكسسوارات</span><span data-i18n="ribbon.girls">هدوم بنات</span><span data-i18n="ribbon.home">بيت ومطبخ</span><span data-i18n="ribbon.things">حاجات تستاهل</span>
-      </div>
+      <div class="ribbon-track" id="ribbonHost"></div>
     </div>
   </section>
 
-  <section class="cat" id="fashion">
-    <div class="wrap">
-      <div class="band fashion">
-        <div class="cat-head reveal">
-          <div class="head-row"><span class="num" data-i18n="sec1.num">٠١</span><h2 data-i18n="sec1.title">أزياء واكسسوارات</h2></div>
-          <p data-i18n="sec1.desc">قطع صغيرة بتغيّر شكل اليوم كله.</p>
-        </div>
-        <p class="ph-note reveal" data-i18n="sec1.note">كل كارت هنا مساحة: بيتحول لمنتج حقيقي بصورة واسم وسعر ولينك.</p>
-        <div class="grid" data-grid="fashion"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cat" id="girls">
-    <div class="wrap">
-      <div class="band girls">
-        <div class="cat-head reveal">
-          <div class="head-row"><span class="num" data-i18n="sec2.num">٠٢</span><h2 data-i18n="sec2.title">هدوم بنات</h2></div>
-          <p data-i18n="sec2.desc">حاجات حلوة ومريحة، ومقاسات لكل يوم.</p>
-        </div>
-        <p class="ph-note reveal" data-i18n="sec2.note">تحت في كارت حقيقي بلينك، والباقي لسه مساحات بتتملي واحدة واحدة.</p>
-        <div class="grid" data-grid="girls"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cat" id="home">
-    <div class="wrap">
-      <div class="band home">
-        <div class="cat-head reveal">
-          <div class="head-row"><span class="num" data-i18n="sec3.num">٠٣</span><h2 data-i18n="sec3.title">بيت ومطبخ</h2></div>
-          <p data-i18n="sec3.desc">تفاصيل بتخلي البيت أحلى وأسهل.</p>
-        </div>
-        <p class="ph-note reveal" data-i18n="sec3.note">كل حاجة هنا لسه مكان فاضي، بيتحول لمنتج بلينكه لما نختار.</p>
-        <div class="grid" data-grid="home"></div>
-      </div>
-    </div>
-  </section>
+  <div id="sectionsHost"></div>
 
 </main>
 
@@ -730,7 +683,8 @@ const ICONS = {
 const T = (k) => (window.__lqI18n && window.__lqI18n.t) ? window.__lqI18n.t(k) : '';
 
 function placeholderCard(section, i){
-  const icon = ICONS[section][i % ICONS[section].length];
+  const set = iconsFor(section);
+  const icon = set[i % set.length];
   return `
     <article class="card is-ph reveal" aria-label="${T('ph.aria')}">
       <div class="media">
@@ -756,12 +710,19 @@ function priceText(p){
   return p.price || '';
 }
 
+function iconsFor(sec){
+  const id = (sec && sec.id) || 'fashion';
+  if(ICONS[id]) return ICONS[id];
+  return [SECTION_ICONS[(sec && sec.icon) || 'star'] || SECTION_ICONS.star];
+}
+
 function liveCard(p, section, i){
   const rawTitle = p.titleKey ? T(p.titleKey) : (p.title || '');
   const rawStore = p.storeKey ? T(p.storeKey) : (p.store || '');
   const title = esc(rawTitle);
   const store = esc(rawStore);
-  const icon = (ICONS[section] || ICONS.fashion)[i % (ICONS[section] || ICONS.fashion).length];
+  const set = iconsFor(section);
+  const icon = set[i % set.length];
   const media = p.image
     ? `<div class="shot"><img src="${esc(p.image)}" alt="${title}" loading="lazy"></div>`
     : `<div class="crop"><span></span><span></span><span></span><span></span></div><div class="ico">${icon}</div>`;
@@ -875,7 +836,8 @@ function parsePriceEGP(raw){
 }
 
 function productsFromCSV(text){
-  const out = { fashion: [], girls: [], home: [] };
+  const out = {};
+  SECTIONS.forEach(function(sec){ out[sec.id] = []; });
   const rows = parseCSV(text);
   if(!rows.length) return out;
   const head = rows[0].map(h => String(h).trim().toLowerCase());
@@ -900,7 +862,8 @@ function productsFromCSV(text){
     const store = iStore > -1 ? String(cells[iStore] || '').trim() : '';
     const image = iImage > -1 ? String(cells[iImage] || '').trim() : '';
     const detail = iDetail > -1 ? String(cells[iDetail] || '').trim() : '';
-    const section = sectionOf(iSec > -1 ? cells[iSec] : '') || 'fashion';
+    const section = resolveSection(iSec > -1 ? cells[iSec] : '');
+    if(!out[section]) out[section] = [];
     out[section].push({
       title: name || T('sheet.untitled'),
       detail: detail,
@@ -920,14 +883,30 @@ let SHEET_PRODUCTS = null;
 /* ---------- products.json — الكروت اللي بتتحرر من لوحة admin.html ---------- */
 let FILE_PRODUCTS = null;
 
+function resolveSection(raw){
+  const v = String(raw == null ? '' : raw).trim();
+  const fallback = (SECTIONS[0] && SECTIONS[0].id) || 'fashion';
+  if(!v) return fallback;
+  const lower = v.toLowerCase();
+  for(let i = 0; i < SECTIONS.length; i++){
+    const sec = SECTIONS[i];
+    if(sec.id === v || sec.id === lower) return sec.id;
+    if(sec.title === v) return sec.id;
+    if(sec.titleEn && sec.titleEn.toLowerCase() === lower) return sec.id;
+  }
+  return sectionOf(v) || fallback;
+}
+
 function productsFromFile(data){
-  const out = { fashion: [], girls: [], home: [] };
+  const out = {};
+  SECTIONS.forEach(function(sec){ out[sec.id] = []; });
   const list = (data && Array.isArray(data.products)) ? data.products : [];
   list.forEach(p => {
     if(!p) return;
     const link = safeLink(p.link);
     if(!link) return;
-    const section = sectionOf(p.section) || 'fashion';
+    const section = resolveSection(p.section);
+    if(!out[section]) out[section] = [];
     out[section].push({
       title: String(p.title || '').trim() || T('sheet.untitled'),
       detail: String(p.detail || '').trim(),
@@ -947,7 +926,15 @@ function loadProducts(){
   if(typeof fetch !== 'function') return;
   fetch('products.json', { cache: 'no-store' })
     .then(res => { if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-    .then(data => { FILE_PRODUCTS = inheritImages(productsFromFile(data)); renderGrids(true); })
+    .then(data => {
+      if(data && Array.isArray(data.sections) && data.sections.length){
+        SECTIONS = data.sections.map(normalizeSection);
+      }
+      FILE_PRODUCTS = inheritImages(productsFromFile(data));
+      renderSections(true);
+      renderGrids(true);
+      setupNavSpy();
+    })
     .catch(() => { /* ملف المنتجات مش موجود — الموقع بيفضل على الكروت المكتوبة في الكود */ });
 }
 
@@ -1003,27 +990,186 @@ function loadSheet(){
     .catch(() => { /* الشيت مش متاح — الموقع بيفضل على المنتجات المكتوبة في الكود */ });
 }
 
-function renderGrids(instant){
-  Object.keys(PRODUCTS).forEach(section => {
-    const grid = document.querySelector(`[data-grid="${section}"]`);
-    if(!grid) return;
-    const source = activeProducts();
-    const items = (source[section] || []).filter(p => p && p.link);
-    const driven = !!(SHEET_PRODUCTS || FILE_PRODUCTS);
-    const total = driven
-      ? (items.length || Math.min(3, PLACEHOLDERS[section] || 3))
-      : Math.max(PLACEHOLDERS[section] || 4, items.length);
-    let html = items.map((p, i) => liveCard(p, section, i)).join('');
-    for(let i = items.length; i < total; i++){ html += placeholderCard(section, i); }
-    grid.innerHTML = html;
-    if(instant){ grid.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); }
+
+/* ============================================================
+   الأقسام: بتيجي من products.json — تقدر تضيفي وتغيّري وترتّبي
+   ============================================================ */
+const SECTION_THEMES = ['fashion','girls','home','sky','grape','coral','sun','mint'];
+const THEME_DOT = { fashion:'#FF3E9A', girls:'#FFB020', home:'#00C88A', sky:'#22C1F0', grape:'#7C5CFF', coral:'#FF6A4D', sun:'#FFC01E', mint:'#00C88A' };
+const THEME_INK = { fashion:'#C41E76', girls:'#A96A00', home:'#00815A', sky:'#0B7EA0', grape:'#5B3BE0', coral:'#C8402A', sun:'#A97A00', mint:'#00815A' };
+
+const SECTION_ICONS = {
+  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4z"/><path d="M12 6.8V9"/><path d="M6.6 10.4h10.8L15.8 20a1.6 1.6 0 01-1.6 1.4h-4.4A1.6 1.6 0 018.2 20L6.6 10.4z"/></svg>',
+  tshirt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 6.2L5 8.4l1.6 3.2 1.8-.9V20h7.2V10.7l1.8.9L19 8.4l-3.4-2.2"/><path d="M8.4 6.2c0 1.1 1.6 2 3.6 2s3.6-.9 3.6-2"/></svg>',
+  mug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5h10.5v8a2 2 0 01-2 2h-6.5a2 2 0 01-2-2v-8z"/><path d="M16 11.5h1.8a1.8 1.8 0 010 3.6H16"/><path d="M8 6.6c0-.8.6-1.4 1.4-1.4"/><path d="M11 6.6c0-.8.6-1.4 1.4-1.4"/></svg>',
+  device:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.2" width="10" height="17.6" rx="2.6"/><path d="M10.6 18.2h2.8"/></svg>',
+  bottle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v2.6h-4z"/><path d="M8.8 8.6a2.6 2.6 0 011.4-2.3h3.6a2.6 2.6 0 011.4 2.3v9a3 3 0 01-3 3h-1.8a3 3 0 01-3-3v-9z"/><path d="M9.6 12.6h4.8"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 5.4A1.6 1.6 0 016.2 3.8h4.3v15.4H6.2a1.6 1.6 0 00-1.6 1.6V5.4z"/><path d="M19.4 5.4a1.6 1.6 0 00-1.6-1.6h-4.3v15.4h4.3a1.6 1.6 0 011.6 1.6V5.4z"/></svg>',
+  toy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="4.2"/><path d="M12 12.6v3.2"/><path d="M9.4 20.6c0-1.4 1.2-2.6 2.6-2.6s2.6 1.2 2.6 2.6"/></svg>',
+  baby:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 3.6h5.2v2.6H9.4z"/><path d="M8.2 8.2h7.6l.9 10.2a2 2 0 01-2 2.2H9.3a2 2 0 01-2-2.2L8.2 8.2z"/><path d="M9.4 12.4h5.2"/></svg>',
+  ball:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v5.2M12 15.4v5.2M3.4 12h5.2M15.4 12h5.2"/></svg>',
+  tool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 4.4a4.4 4.4 0 00-4.2 7.6L4.6 17.8a1.8 1.8 0 002.6 2.6l5.8-5.8a4.4 4.4 0 007.6-4.2l-2.7 2.7-2.4-2.4 2.7-2.7z"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.6 5.4 5.9.7-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.7z"/></svg>'
+};
+
+const DEFAULT_SECTIONS = [
+  { id:'fashion', theme:'fashion', icon:'bag', alwaysShow:true,
+    title:'أزياء واكسسوارات', titleEn:'Fashion & accessories',
+    nav:'أزياء', navEn:'Fashion',
+    tile:'أزياء\nواكسسوارات', tileEn:'Fashion\n& accessories',
+    tileSmall:'قطع صغيرة', tileSmallEn:'Small pieces',
+    desc:'قطع صغيرة بتغيّر شكل اليوم كله.', descEn:'Small pieces that change the whole day.',
+    note:'كل كارت هنا مساحة: بيتحول لمنتج حقيقي بصورة واسم وسعر ولينك.', noteEn:'Every card here is a spot: it turns into a real product with a photo, a name, a price and a link.' },
+  { id:'girls', theme:'girls', icon:'tshirt', alwaysShow:true,
+    title:'هدوم بنات', titleEn:"Girls' clothing",
+    nav:'هدوم بنات', navEn:'Girls',
+    tile:'هدوم\nبنات', tileEn:'Girls\nclothing',
+    tileSmall:'لكل يوم', tileSmallEn:'Everyday',
+    desc:'حاجات حلوة ومريحة، ومقاسات لكل يوم.', descEn:'Nice, comfortable things, in sizes for every day.',
+    note:'تحت في كارت حقيقي بلينك، والباقي لسه مساحات بتتملي واحدة واحدة.', noteEn:'One real card with a link below, and the rest are still spots being filled one by one.' },
+  { id:'home', theme:'home', icon:'mug', alwaysShow:true,
+    title:'بيت ومطبخ', titleEn:'Home & kitchen',
+    nav:'بيت ومطبخ', navEn:'Home',
+    tile:'بيت\nومطبخ', tileEn:'Home\n& kitchen',
+    tileSmall:'تفاصيل', tileSmallEn:'Details',
+    desc:'تفاصيل بتخلي البيت أحلى وأسهل.', descEn:'Details that make the home nicer and easier.',
+    note:'كل حاجة هنا لسه مكان فاضي، بيتحول لمنتج بلينكه لما نختار.', noteEn:'Everything here is still an empty spot, turning into a linked product once we pick one.' },
+  { id:'electronics', theme:'sky', icon:'device', title:'إلكترونيات وموبايل', titleEn:'Electronics & mobile' },
+  { id:'beauty', theme:'grape', icon:'bottle', title:'عطور وتجميل', titleEn:'Perfume & beauty' },
+  { id:'school', theme:'coral', icon:'book', title:'مستلزمات مدرسة ومكتب', titleEn:'School & office' },
+  { id:'toys', theme:'sun', icon:'toy', title:'ألعاب أطفال', titleEn:"Kids' toys" },
+  { id:'baby', theme:'mint', icon:'baby', title:'مستلزمات بيبي', titleEn:'Baby' },
+  { id:'sport', theme:'sky', icon:'ball', title:'رياضة ولياقة', titleEn:'Sport & fitness' },
+  { id:'tools', theme:'coral', icon:'tool', title:'أدوات وأجهزة صغيرة', titleEn:'Small tools & gadgets' }
+];
+
+let SECTIONS = [];
+let revealIO = null;
+
+function isEn(){ return !!(window.__lqI18n && window.__lqI18n.current && window.__lqI18n.current() === 'en'); }
+function L(ar, en){ return (isEn() && en) ? en : ar; }
+
+const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function secNum(i){
+  const two = (i + 1 < 10 ? '0' : '') + (i + 1);
+  if(isEn()) return two;
+  return two.split('').map(c => AR_DIGITS[+c] || c).join('');
+}
+
+function normalizeSection(sec, i){
+  sec = sec || {};
+  const rawId = String(sec.id || '').trim().replace(/[^A-Za-z0-9_-]/g, '');
+  const id = rawId || ('sec' + (i + 1) + '-' + Date.now().toString(36).slice(-4));
+  const theme = SECTION_THEMES.indexOf(sec.theme) > -1 ? sec.theme : SECTION_THEMES[(i + 3) % SECTION_THEMES.length];
+  const icon = SECTION_ICONS[sec.icon] ? sec.icon : 'star';
+  const t = (v) => String(v == null ? '' : v).trim();
+  return {
+    id: id, theme: theme, icon: icon, alwaysShow: !!sec.alwaysShow,
+    title: t(sec.title) || T('sheet.untitled'), titleEn: t(sec.titleEn),
+    nav: t(sec.nav), navEn: t(sec.navEn),
+    tile: t(sec.tile), tileEn: t(sec.tileEn),
+    tileSmall: t(sec.tileSmall), tileSmallEn: t(sec.tileSmallEn),
+    desc: t(sec.desc), descEn: t(sec.descEn),
+    note: t(sec.note), noteEn: t(sec.noteEn)
+  };
+}
+
+function secTitle(sec){ return L(sec.title, sec.titleEn); }
+function secNav(sec){ return L(sec.nav || sec.title, sec.navEn || sec.titleEn); }
+
+/* الأقسام اللي بتظهر على الموقع: الأصلية دايمًا، والجديدة أول ما يبقى فيها كارت */
+function visibleSections(){
+  const src = activeProducts();
+  return SECTIONS.filter(function(sec){
+    if(sec.alwaysShow) return true;
+    return (src[sec.id] || []).filter(function(p){ return p && p.link; }).length > 0;
   });
 }
+
+function observeAllReveals(root){
+  if(!revealIO || !root) return;
+  root.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+    el.style.transitionDelay = '0ms';
+    revealIO.observe(el);
+  });
+}
+
+function renderSections(instant){
+  const list = visibleSections();
+  const navHost = document.getElementById('navHost');
+  const tilesHost = document.getElementById('tilesHost');
+  const ribbonHost = document.getElementById('ribbonHost');
+  const host = document.getElementById('sectionsHost');
+
+  if(navHost){
+    navHost.innerHTML = list.map(function(sec){
+      return '<a href="#' + esc(sec.id) + '" style="--dot:' + (THEME_DOT[sec.theme] || '#ddd') + '; --dot-ink:' + (THEME_INK[sec.theme] || '#3A2C56') + '"><b></b><span>' + esc(secNav(sec)) + '</span></a>';
+    }).join('');
+  }
+
+  if(tilesHost){
+    tilesHost.innerHTML = list.map(function(sec){
+      const label = esc(L(sec.tile || sec.title, sec.tileEn || sec.titleEn)).replace(/&lt;br&gt;/g, '<br>').replace(/\n/g, '<br>');
+      const small = L(sec.tileSmall, sec.tileSmallEn);
+      return '<a class="tile th-' + sec.theme + '" href="#' + esc(sec.id) + '">'
+        + '<span class="ti">' + (SECTION_ICONS[sec.icon] || SECTION_ICONS.star) + '</span>'
+        + '<b>' + label + '</b>'
+        + (small ? '<small>' + esc(small) + '</small>' : '')
+        + '</a>';
+    }).join('');
+  }
+
+  if(ribbonHost){
+    const words = list.map(function(sec){ return esc(secNav(sec)); }).concat([esc(T('ribbon.things'))]);
+    let run = '';
+    for(let k = 0; k < 4; k++){ run += words.map(function(w){ return '<span>' + w + '</span>'; }).join(''); }
+    ribbonHost.innerHTML = run;
+  }
+
+  if(host){
+    host.innerHTML = list.map(function(sec, i){
+      const desc = L(sec.desc, sec.descEn);
+      const note = L(sec.note, sec.noteEn);
+      return '<section class="cat th-' + sec.theme + '" id="' + esc(sec.id) + '">'
+        + '<div class="wrap"><div class="band">'
+        + '<div class="cat-head reveal"><div class="head-row"><span class="num">' + secNum(i) + '</span><h2>' + esc(secTitle(sec)) + '</h2></div>'
+        + (desc ? '<p>' + esc(desc) + '</p>' : '')
+        + '</div>'
+        + (note ? '<p class="ph-note reveal">' + esc(note) + '</p>' : '')
+        + '<div class="grid" data-grid="' + esc(sec.id) + '"></div>'
+        + '</div></div></section>';
+    }).join('');
+  }
+
+  if(instant){
+    document.querySelectorAll('#sectionsHost .reveal').forEach(function(el){ el.classList.add('in'); });
+  } else {
+    observeAllReveals(host);
+  }
+}
+
+function renderGrids(instant){
+  const source = activeProducts();
+  const driven = !!(SHEET_PRODUCTS || FILE_PRODUCTS);
+  SECTIONS.forEach(function(sec){
+    const grid = document.querySelector('[data-grid="' + sec.id + '"]');
+    if(!grid) return;
+    const items = (source[sec.id] || []).filter(function(p){ return p && p.link; });
+    const ph = PLACEHOLDERS[sec.id] || 6;
+    const total = driven ? (items.length || Math.min(3, ph)) : Math.max(ph, items.length);
+    let html = items.map(function(p, i){ return liveCard(p, sec, i); }).join('');
+    for(let i = items.length; i < total; i++){ html += placeholderCard(sec, i); }
+    grid.innerHTML = html;
+    if(instant){ grid.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); }
+  });
+}
+SECTIONS = DEFAULT_SECTIONS.map(normalizeSection);
+renderSections(false);
 renderGrids(false);
 loadProducts();
 loadSheet();
 if(window.__lqI18n && window.__lqI18n.onchange){
-  window.__lqI18n.onchange(() => renderGrids(true));
+  window.__lqI18n.onchange(() => { renderSections(true); renderGrids(true); setupNavSpy(); });
 }
 
 if(!('IntersectionObserver' in window)){
@@ -1032,21 +1178,28 @@ if(!('IntersectionObserver' in window)){
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { rootMargin: '0px 0px -6% 0px', threshold: .06 });
+revealIO = io;
 document.querySelectorAll('.reveal').forEach((el, i) => {
   el.style.transitionDelay = Math.min(i % 6, 5) * 40 + 'ms';
   io.observe(el);
 });
 
-const links = [...document.querySelectorAll('.nav a')];
-const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-const navIO = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
-    }
-  });
-}, { rootMargin: '-25% 0px -60% 0px' });
-sections.forEach(s => navIO.observe(s));
+let navSpy = null;
+function setupNavSpy(){
+  if(navSpy){ navSpy.disconnect(); navSpy = null; }
+  const links = [...document.querySelectorAll('.nav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if(!secs.length) return;
+  navSpy = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px' });
+  secs.forEach(el => navSpy.observe(el));
+}
+setupNavSpy();
 
 /* الوضع النهاري والليلي: التبديل متعرّف في أول الصفحة (window.__lqTheme) — هنا بس تزامن */
 (function(){

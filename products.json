@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-11T19:00:00.000Z",
+  "updated": "2026-12-11T20:10:29.134Z",
   "sections": [
     {
       "id": "fashion",
@@ -106,17 +106,5 @@
       "titleEn": "Small tools & gadgets"
     }
   ],
-  "products": [
-    {
-      "id": "skechers-zinger-street",
-      "section": "girls",
-      "title": "SKECHERS ZINGER STREET",
-      "detail": "39EU · Navy Yellow",
-      "price": "2118",
-      "store": "Amazon.eg",
-      "image": "",
-      "link": "https://amzn.eu/d/0emmdQ3a",
-      "badge": "test"
-    }
-  ]
+  "products": []
 }

@@ -1,6 +1,111 @@
 {
-  "version": 1,
-  "updated": "2026-12-11T18:31:00.000Z",
+  "version": 3,
+  "updated": "2026-12-11T19:00:00.000Z",
+  "sections": [
+    {
+      "id": "fashion",
+      "theme": "fashion",
+      "icon": "bag",
+      "alwaysShow": true,
+      "title": "أزياء واكسسوارات",
+      "titleEn": "Fashion & accessories",
+      "nav": "أزياء",
+      "navEn": "Fashion",
+      "tile": "أزياء\nواكسسوارات",
+      "tileEn": "Fashion\n& accessories",
+      "tileSmall": "قطع صغيرة",
+      "tileSmallEn": "Small pieces",
+      "desc": "قطع صغيرة بتغيّر شكل اليوم كله.",
+      "descEn": "Small pieces that change the whole day.",
+      "note": "كل كارت هنا مساحة: بيتحول لمنتج حقيقي بصورة واسم وسعر ولينك.",
+      "noteEn": "Every card here is a spot: it turns into a real product with a photo, a name, a price and a link."
+    },
+    {
+      "id": "girls",
+      "theme": "girls",
+      "icon": "tshirt",
+      "alwaysShow": true,
+      "title": "هدوم بنات",
+      "titleEn": "Girls' clothing",
+      "nav": "هدوم بنات",
+      "navEn": "Girls",
+      "tile": "هدوم\nبنات",
+      "tileEn": "Girls\nclothing",
+      "tileSmall": "لكل يوم",
+      "tileSmallEn": "Everyday",
+      "desc": "حاجات حلوة ومريحة، ومقاسات لكل يوم.",
+      "descEn": "Nice, comfortable things, in sizes for every day.",
+      "note": "تحت في كارت حقيقي بلينك، والباقي لسه مساحات بتتملي واحدة واحدة.",
+      "noteEn": "One real card with a link below, and the rest are still spots being filled one by one."
+    },
+    {
+      "id": "home",
+      "theme": "home",
+      "icon": "mug",
+      "alwaysShow": true,
+      "title": "بيت ومطبخ",
+      "titleEn": "Home & kitchen",
+      "nav": "بيت ومطبخ",
+      "navEn": "Home",
+      "tile": "بيت\nومطبخ",
+      "tileEn": "Home\n& kitchen",
+      "tileSmall": "تفاصيل",
+      "tileSmallEn": "Details",
+      "desc": "تفاصيل بتخلي البيت أحلى وأسهل.",
+      "descEn": "Details that make the home nicer and easier.",
+      "note": "كل حاجة هنا لسه مكان فاضي، بيتحول لمنتج بلينكه لما نختار.",
+      "noteEn": "Everything here is still an empty spot, turning into a linked product once we pick one."
+    },
+    {
+      "id": "electronics",
+      "theme": "sky",
+      "icon": "device",
+      "title": "إلكترونيات وموبايل",
+      "titleEn": "Electronics & mobile"
+    },
+    {
+      "id": "beauty",
+      "theme": "grape",
+      "icon": "bottle",
+      "title": "عطور وتجميل",
+      "titleEn": "Perfume & beauty"
+    },
+    {
+      "id": "school",
+      "theme": "coral",
+      "icon": "book",
+      "title": "مستلزمات مدرسة ومكتب",
+      "titleEn": "School & office"
+    },
+    {
+      "id": "toys",
+      "theme": "sun",
+      "icon": "toy",
+      "title": "ألعاب أطفال",
+      "titleEn": "Kids' toys"
+    },
+    {
+      "id": "baby",
+      "theme": "mint",
+      "icon": "baby",
+      "title": "مستلزمات بيبي",
+      "titleEn": "Baby"
+    },
+    {
+      "id": "sport",
+      "theme": "sky",
+      "icon": "ball",
+      "title": "رياضة ولياقة",
+      "titleEn": "Sport & fitness"
+    },
+    {
+      "id": "tools",
+      "theme": "coral",
+      "icon": "tool",
+      "title": "أدوات وأجهزة صغيرة",
+      "titleEn": "Small tools & gadgets"
+    }
+  ],
   "products": [
     {
       "id": "skechers-zinger-street",

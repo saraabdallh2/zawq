@@ -50,6 +50,10 @@
     border:1px solid var(--line); border-radius:999px; padding:8px 13px; white-space:nowrap;
   }
 
+  .tabs{display:flex; gap:8px; margin-top:14px}
+  .tabs button{flex:1; background:#F6F2FC; color:var(--ink-soft); font-weight:700; font-size:13.5px; padding:11px 8px; border-radius:14px}
+  .tabs button.on{background:linear-gradient(135deg,#FF6A4D,#FF3E9A); color:#fff; box-shadow:0 6px 18px rgba(255,62,154,.22)}
+
   .card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:16px}
   .stack{display:grid; gap:12px}
   section{margin-top:16px}
@@ -101,6 +105,23 @@
   .item .acts{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px}
   .empty{font-size:13px; color:var(--muted); padding:10px 2px}
 
+  .sec-row{display:flex; gap:12px; align-items:center; padding:12px; border:1px solid var(--line); border-radius:16px; background:#fff}
+  .sec-row + .sec-row{margin-top:10px}
+  .swatch{width:42px; height:42px; border-radius:12px; flex:none; display:grid; place-items:center; color:#fff}
+  .swatch svg{width:20px; height:20px; display:block}
+  .sec-row .body{min-width:0; flex:1}
+  .sec-row h3{font-size:14.5px}
+  .sec-row .meta{font-size:12px; color:var(--muted); margin-top:2px}
+  .pill{display:inline-block; font-size:10.5px; font-weight:700; border-radius:999px; padding:2px 9px; margin-top:6px; white-space:nowrap}
+  .pill.hidden{background:#FFF3E6; color:#A96A00}
+  .pill.live{background:#E9F9F1; color:#0B8F5F}
+
+  .picker{display:flex; gap:8px; flex-wrap:wrap}
+  .picker button{width:42px; height:42px; border-radius:12px; padding:0; display:grid; place-items:center; color:#fff; border:2px solid transparent}
+  .picker button.on{border-color:var(--ink); box-shadow:0 0 0 2px #fff inset}
+  .picker.icons button{background:#F6F2FC; color:var(--ink-soft)}
+  .picker.icons button.on{background:#EFE8FB; color:var(--ink); border-color:#C9B6F0; box-shadow:none}
+
   .savebar{
     position:fixed; inset-inline:0; bottom:0; z-index:30;
     background:rgba(255,255,255,.95); backdrop-filter:blur(10px);
@@ -143,9 +164,9 @@
   <section id="gate" class="card gate stack">
     <div>
       <h2>خطوة واحدة قبل ما تبدأي</h2>
-      <p>الصفحة دي بتعدّل الكروت على الموقع مباشرة. عشان كده محتاجة توكن من جيت هاب بتاعك، وهو بيفضل في المتصفح ده بس ومبيتبعتش لأي حد غير جيت هاب.</p>
+      <p>الصفحة دي بتعدّل الكروت والأقسام على الموقع مباشرة. عشان كده محتاجة توكن من جيت هاب بتاعك، وهو بيفضل في المتصفح ده بس ومبيتبعتش لأي حد غير جيت هاب.</p>
       <ol class="steps">
-        <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new?name=Zawq+admin&description=Zawq+site+cards&target_name=saraabdallh2&expires_in=90&contents=write" target="_blank" rel="noopener">اللينك ده</a> (كل حاجة متعبّية: الاسم، ٩٠ يوم، وصلاحية Contents على الكتابة).</li>
+        <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new?name=Zawq+admin&description=Zawq+site+cards&target_name=saraabdallh2&expires_in=90&contents=write" target="_blank" rel="noopener">اللينك ده</a> (كل حاجة متعبّية: الاسم، ٩٠ يوم، وصلاحية الكتابة على المحتوى).</li>
         <li>أكّدي بباسورد جيت هاب بتاعك.</li>
         <li>تحت <b>Repository access</b> اختاري <b>Only select repositories</b> وبعدين <b>zawq</b>.</li>
         <li>دوسي <b>Generate token</b>، وانسخي التوكن اللي هيظهر (بيبدأ بـ github_pat_).</li>
@@ -163,7 +184,7 @@
     <div class="status" id="gateStatus"></div>
   </section>
 
-  <!-- شريط متوصل -->
+  <!-- متوصلة -->
   <section id="connected" class="card hide">
     <div class="btns" style="align-items:center">
       <span class="status ok" id="connLabel" style="flex:1">متوصلة بجيت هاب ✓</span>
@@ -172,58 +193,104 @@
     </div>
   </section>
 
-  <!-- المحرر -->
-  <section id="editor" class="card editor stack hide">
-    <h2 id="editorTitle" style="font-size:16px">كارت جديد</h2>
-    <div class="row two">
-      <label class="field">رابط المنتج (لازم يبدأ بـ https)
-        <input id="fLink" type="url" dir="ltr" placeholder="https://amzn.eu/d/...">
-      </label>
-      <label class="field">القسم
-        <select id="fSection">
-          <option value="fashion">أزياء واكسسوارات</option>
-          <option value="girls">هدوم بنات</option>
-          <option value="home">بيت ومطبخ</option>
-        </select>
-      </label>
-    </div>
-    <label class="field">اسم المنتج
-      <input id="fTitle" type="text" placeholder="SKECHERS ZINGER STREET">
-    </label>
-    <div class="row two">
-      <label class="field">تفاصيل (مقاس / لون)
-        <input id="fDetail" type="text" placeholder="39EU · Navy Yellow">
-      </label>
-      <label class="field">السعر بالجنيه
-        <input id="fPrice" type="text" inputmode="decimal" placeholder="2118">
-      </label>
-    </div>
-    <div class="row two">
-      <label class="field">المتجر
-        <input id="fStore" type="text" placeholder="Amazon.eg">
-      </label>
-      <label class="field">لينك صورة (اختياري)
-        <input id="fImage" type="text" dir="ltr" placeholder="https://... أو اسم ملف في الريبو">
-      </label>
-    </div>
-    <label class="field" style="display:flex; align-items:center; gap:8px; font-weight:500">
-      <input id="fBadge" type="checkbox" style="width:auto"> <span>علّميها «تجربة أولى»</span>
-    </label>
-    <div class="btns">
-      <button class="primary" id="saveCard">احفظي الكارت</button>
-      <button class="ghost" id="cancelCard">إلغاء</button>
-    </div>
-    <div class="status" id="editorStatus"></div>
-  </section>
+  <!-- التابات -->
+  <div class="tabs hide" id="tabs">
+    <button id="tabCards" class="on" type="button">الكروت</button>
+    <button id="tabSections" type="button">الأقسام</button>
+  </div>
 
-  <!-- القائمة -->
-  <section id="listSection" class="hide">
-    <div class="btns" style="justify-content:space-between; align-items:center">
-      <h2 style="font-size:17px">الكروت</h2>
-      <button class="primary" id="addBtn">+ كارت جديد</button>
-    </div>
-    <div id="list"></div>
-  </section>
+  <!-- ============ الكروت ============ -->
+  <div id="cardsView" class="hide">
+    <section id="editor" class="card editor stack hide">
+      <h2 id="editorTitle" style="font-size:16px">كارت جديد</h2>
+      <div class="row two">
+        <label class="field">رابط المنتج (لازم يبدأ بـ https)
+          <input id="fLink" type="url" dir="ltr" placeholder="https://amzn.eu/d/...">
+        </label>
+        <label class="field">القسم
+          <select id="fSection"></select>
+        </label>
+      </div>
+      <label class="field">اسم المنتج
+        <input id="fTitle" type="text" placeholder="SKECHERS ZINGER STREET">
+      </label>
+      <div class="row two">
+        <label class="field">تفاصيل (مقاس / لون)
+          <input id="fDetail" type="text" placeholder="39EU · Navy Yellow">
+        </label>
+        <label class="field">السعر بالجنيه
+          <input id="fPrice" type="text" inputmode="decimal" placeholder="2118">
+        </label>
+      </div>
+      <div class="row two">
+        <label class="field">المتجر
+          <input id="fStore" type="text" placeholder="Amazon.eg">
+        </label>
+        <label class="field">لينك صورة (اختياري)
+          <input id="fImage" type="text" dir="ltr" placeholder="https://...">
+        </label>
+      </div>
+      <label class="field" style="display:flex; align-items:center; gap:8px; font-weight:500">
+        <input id="fBadge" type="checkbox" style="width:auto"> <span>علّميها «تجربة أولى»</span>
+      </label>
+      <div class="btns">
+        <button class="primary" id="saveCard">احفظي الكارت</button>
+        <button class="ghost" id="cancelCard">إلغاء</button>
+      </div>
+      <div class="status" id="editorStatus"></div>
+    </section>
+
+    <section>
+      <div class="btns" style="justify-content:space-between; align-items:center">
+        <h2 style="font-size:17px">الكروت</h2>
+        <button class="primary" id="addBtn">+ كارت جديد</button>
+      </div>
+      <div id="list"></div>
+    </section>
+  </div>
+
+  <!-- ============ الأقسام ============ -->
+  <div id="sectionsView" class="hide">
+    <section id="secEditor" class="card editor stack hide">
+      <h2 id="secEditorTitle" style="font-size:16px">قسم جديد</h2>
+      <div class="row two">
+        <label class="field">اسم القسم بالعربي
+          <input id="sTitle" type="text" placeholder="إلكترونيات وموبايل">
+        </label>
+        <label class="field">الاسم بالإنجليزي (اختياري)
+          <input id="sTitleEn" type="text" dir="ltr" placeholder="Electronics & mobile">
+        </label>
+      </div>
+      <label class="field">وصف قصير (اختياري)
+        <input id="sDesc" type="text" placeholder="أحسن الحاجات اللي تستاهل">
+      </label>
+      <div>
+        <div class="note" style="margin-bottom:6px">اللون</div>
+        <div class="picker" id="themePicker"></div>
+      </div>
+      <div>
+        <div class="note" style="margin-bottom:6px">الأيقونة</div>
+        <div class="picker icons" id="iconPicker"></div>
+      </div>
+      <label class="field" style="display:flex; align-items:center; gap:8px; font-weight:500">
+        <input id="sAlways" type="checkbox" style="width:auto"> <span>تظهر على الموقع حتى لو لسه مفيش فيها كروت</span>
+      </label>
+      <div class="btns">
+        <button class="primary" id="saveSection">احفظي القسم</button>
+        <button class="ghost" id="cancelSection">إلغاء</button>
+      </div>
+      <div class="status" id="secStatus"></div>
+    </section>
+
+    <section>
+      <div class="btns" style="justify-content:space-between; align-items:center">
+        <h2 style="font-size:17px">الأقسام</h2>
+        <button class="primary" id="addSectionBtn">+ قسم جديد</button>
+      </div>
+      <div id="secList"></div>
+      <p class="note" style="margin-top:10px">القسم اللي لسه فاضي مش بيظهر على الموقع لحد أول كارت، إلا لو فعّلتي الخيار اللي فوق.</p>
+    </section>
+  </div>
 
   <p class="note" style="margin-top:18px">التغيير بيظهر على الموقع بعد ما جيت هاب ينشر الصفحة، عادة في أقل من دقيقة. لو مش ظاهر، اعملي تحديث للصفحة بعد شوية.</p>
 </main>
@@ -247,14 +314,35 @@
   var BRANCH = 'main';
   var KEY = 'zawq-admin-token';
 
-  var SECTIONS = {
-    fashion: { label:'أزياء واكسسوارات', color:'linear-gradient(135deg,#F04E98,#FF7A6B)' },
-    girls:   { label:'هدوم بنات',        color:'linear-gradient(135deg,#FFB020,#FFD84D)' },
-    home:    { label:'بيت ومطبخ',        color:'linear-gradient(135deg,#12A46E,#3ED9A4)' }
+  var THEMES = [
+    { id:'fashion', label:'وردي',   grad:'linear-gradient(135deg,#F04E98,#FF7A6B)' },
+    { id:'girls',   label:'دهبي',   grad:'linear-gradient(135deg,#FFB020,#FFD84D)' },
+    { id:'home',    label:'أخضر',   grad:'linear-gradient(135deg,#12A46E,#3ED9A4)' },
+    { id:'sky',     label:'سماوي',  grad:'linear-gradient(135deg,#22C1F0,#7C5CFF)' },
+    { id:'grape',   label:'بنفسجي', grad:'linear-gradient(135deg,#7C5CFF,#FF3E9A)' },
+    { id:'coral',   label:'كورال',  grad:'linear-gradient(135deg,#FF6A4D,#FFC01E)' },
+    { id:'sun',     label:'شمس',    grad:'linear-gradient(135deg,#FFC01E,#FF6A4D)' },
+    { id:'mint',    label:'نعناعي', grad:'linear-gradient(135deg,#00C88A,#22C1F0)' }
+  ];
+  var ICONS = {
+    bag:'حقيبة', tshirt:'تيشيرت', mug:'كوب', device:'موبايل', bottle:'عطر', book:'كتاب',
+    toy:'لعبة', baby:'بيبي', ball:'كرة', tool:'أداة', star:'نجمة'
   };
-  var ORDER = ['fashion','girls','home'];
+  var SVG = {
+    bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4z"/><path d="M12 6.8V9"/><path d="M6.6 10.4h10.8L15.8 20a1.6 1.6 0 01-1.6 1.4h-4.4A1.6 1.6 0 018.2 20L6.6 10.4z"/></svg>',
+    tshirt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 6.2L5 8.4l1.6 3.2 1.8-.9V20h7.2V10.7l1.8.9L19 8.4l-3.4-2.2"/><path d="M8.4 6.2c0 1.1 1.6 2 3.6 2s3.6-.9 3.6-2"/></svg>',
+    mug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5h10.5v8a2 2 0 01-2 2h-6.5a2 2 0 01-2-2v-8z"/><path d="M16 11.5h1.8a1.8 1.8 0 010 3.6H16"/><path d="M8 6.6c0-.8.6-1.4 1.4-1.4"/><path d="M11 6.6c0-.8.6-1.4 1.4-1.4"/></svg>',
+    device:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.2" width="10" height="17.6" rx="2.6"/><path d="M10.6 18.2h2.8"/></svg>',
+    bottle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v2.6h-4z"/><path d="M8.8 8.6a2.6 2.6 0 011.4-2.3h3.6a2.6 2.6 0 011.4 2.3v9a3 3 0 01-3 3h-1.8a3 3 0 01-3-3v-9z"/><path d="M9.6 12.6h4.8"/></svg>',
+    book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 5.4A1.6 1.6 0 016.2 3.8h4.3v15.4H6.2a1.6 1.6 0 00-1.6 1.6V5.4z"/><path d="M19.4 5.4a1.6 1.6 0 00-1.6-1.6h-4.3v15.4h4.3a1.6 1.6 0 011.6 1.6V5.4z"/></svg>',
+    toy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="4.2"/><path d="M12 12.6v3.2"/><path d="M9.4 20.6c0-1.4 1.2-2.6 2.6-2.6s2.6 1.2 2.6 2.6"/></svg>',
+    baby:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 3.6h5.2v2.6H9.4z"/><path d="M8.2 8.2h7.6l.9 10.2a2 2 0 01-2 2.2H9.3a2 2 0 01-2-2.2L8.2 8.2z"/><path d="M9.4 12.4h5.2"/></svg>',
+    ball:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v5.2M12 15.4v5.2M3.4 12h5.2M15.4 12h5.2"/></svg>',
+    tool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 4.4a4.4 4.4 0 00-4.2 7.6L4.6 17.8a1.8 1.8 0 002.6 2.6l5.8-5.8a4.4 4.4 0 007.6-4.2l-2.7 2.7-2.4-2.4 2.7-2.7z"/></svg>',
+    star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.6 5.4 5.9.7-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.7z"/></svg>'
+  };
 
-  var state = { token:'', sha:null, products:[], dirty:false, editIndex:-1 };
+  var state = { token:'', sha:null, sections:[], products:[], dirty:false, editIndex:-1, secIndex:-1, tab:'cards', theme:'fashion', icon:'star' };
 
   var $ = function(id){ return document.getElementById(id); };
 
@@ -265,7 +353,6 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(function(){ t.className = 'toast' + (kind ? ' ' + kind : ''); }, 4200);
   }
-
   function setStatus(el, msg, kind){
     var e = $(el);
     e.textContent = msg || '';
@@ -283,7 +370,6 @@
     for(i=0;i<bin.length;i++){ bytes[i] = bin.charCodeAt(i); }
     return new TextDecoder().decode(bytes);
   }
-
   function api(path, opts){
     opts = opts || {};
     var headers = {
@@ -295,39 +381,44 @@
     opts.headers = headers;
     return fetch('https://api.github.com' + path, opts);
   }
-
   function safeLink(u){
     var s = String(u || '').trim();
     if(!/^https?:\/\//i.test(s)) return '';
     try { new URL(s); } catch(e){ return ''; }
     return s;
   }
-
   function storeFromLink(link){
     try { return new URL(link).hostname.replace(/^www\./,''); } catch(e){ return ''; }
   }
+  function themeGrad(id){
+    for(var i=0;i<THEMES.length;i++){ if(THEMES[i].id === id) return THEMES[i].grad; }
+    return THEMES[0].grad;
+  }
+  function cardsIn(sectionId){
+    return state.products.filter(function(p){ return (p.section || '') === sectionId; });
+  }
 
-  /* ---------- loading ---------- */
-
+  /* ---------- load ---------- */
   function load(){
-    setStatus('barMsg','بقرأ الكروت من جيت هاب…');
+    setStatus('barMsg','بقرأ من جيت هاب…');
     return api('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE + '?ref=' + BRANCH + '&t=' + Date.now())
       .then(function(res){
         if(res.status === 401) throw new Error('التوكن مرفوض. اتأكدي إنك نسختيه كامل، أو اعملي واحد جديد.');
         if(res.status === 403) throw new Error('جيت هاب رفض الطلب (403). يمكن التوكن مالوش صلاحية الكتابة على المحتوى.');
-        if(res.status === 404){ state.sha = null; state.products = []; return null; }
+        if(res.status === 404){ state.sha = null; state.sections = []; state.products = []; return null; }
         if(!res.ok) throw new Error('جيت هاب رجّع ' + res.status);
         return res.json().then(function(j){
           state.sha = j.sha;
           var data = {};
           try { data = JSON.parse(b64decode(j.content) || '{}'); } catch(e){ data = {}; }
+          state.sections = Array.isArray(data.sections) ? data.sections : [];
           state.products = Array.isArray(data.products) ? data.products : [];
         });
       })
       .then(function(){
         state.dirty = false;
         showConnected();
-        render();
+        renderAll();
         setStatus('barMsg','مفيش تغييرات لسه');
       })
       .catch(function(err){
@@ -339,27 +430,41 @@
   function showConnected(){
     $('gate').classList.add('hide');
     $('connected').classList.remove('hide');
-    $('listSection').classList.remove('hide');
+    $('tabs').classList.remove('hide');
+    setTab(state.tab);
     var t = state.token || '';
     $('connLabel').textContent = 'متوصلة بجيت هاب ✓  (' + OWNER + '/' + REPO + ' · …' + t.slice(-4) + ')';
   }
 
-  /* ---------- rendering ---------- */
+  function setTab(tab){
+    state.tab = tab;
+    $('tabCards').className = tab === 'cards' ? 'on' : '';
+    $('tabSections').className = tab === 'sections' ? 'on' : '';
+    $('cardsView').classList.toggle('hide', tab !== 'cards');
+    $('sectionsView').classList.toggle('hide', tab !== 'sections');
+  }
 
-  function render(){
+  function renderAll(){ renderCards(); renderSections(); fillSectionSelect(); updateBar(); }
+
+  /* ---------- cards ---------- */
+  function renderCards(){
     var list = $('list');
     list.innerHTML = '';
-    ORDER.forEach(function(sec){
+    if(!state.sections.length){
+      list.innerHTML = '<div class="empty">مفيش أقسام. اعملي قسم الأول من تاب «الأقسام».</div>';
+      return;
+    }
+    state.sections.forEach(function(sec){
       var items = [];
-      state.products.forEach(function(p, i){ if((p.section || 'fashion') === sec) items.push({ p:p, i:i }); });
+      state.products.forEach(function(p, i){ if((p.section || '') === sec.id) items.push({ p:p, i:i }); });
 
       var head = document.createElement('div');
       head.className = 'sec-title';
       var dot = document.createElement('span');
       dot.className = 'dot';
-      dot.style.background = SECTIONS[sec].color;
+      dot.style.background = themeGrad(sec.theme);
       head.appendChild(dot);
-      head.appendChild(document.createTextNode(SECTIONS[sec].label + ' — ' + items.length));
+      head.appendChild(document.createTextNode((sec.title || sec.id) + ' — ' + items.length));
       list.appendChild(head);
 
       if(!items.length){
@@ -369,38 +474,27 @@
         list.appendChild(em);
         return;
       }
-
-      items.forEach(function(it, k){
-        list.appendChild(itemRow(it.p, it.i, sec, k, items.length));
-      });
+      items.forEach(function(it, k){ list.appendChild(cardRow(it.p, it.i, sec, k, items.length)); });
     });
-    updateBar();
   }
 
-  function itemRow(p, index, sec, pos, count){
+  function cardRow(p, index, sec, pos, count){
     var row = document.createElement('div');
     row.className = 'item';
 
     var thumb = document.createElement('div');
     thumb.className = 'thumb';
-    thumb.style.background = SECTIONS[sec].color;
+    thumb.style.background = themeGrad(sec.theme);
     if(p.image){
       var img = document.createElement('img');
-      img.src = p.image;
-      img.alt = '';
-      img.loading = 'lazy';
+      img.src = p.image; img.alt = ''; img.loading = 'lazy';
       img.onerror = function(){ thumb.innerHTML = ''; thumb.textContent = 'صورة'; };
       thumb.appendChild(img);
-    } else {
-      thumb.textContent = 'بدون صورة';
-    }
+    } else { thumb.textContent = 'بدون صورة'; }
 
     var body = document.createElement('div');
     body.className = 'body';
-
-    var h = document.createElement('h3');
-    h.textContent = p.title || 'منتج';
-    body.appendChild(h);
+    var h = document.createElement('h3'); h.textContent = p.title || 'منتج'; body.appendChild(h);
 
     var meta = document.createElement('div');
     meta.className = 'meta';
@@ -410,50 +504,49 @@
     if(p.store) bits.push(p.store);
     bits.forEach(function(b, i){
       if(i) meta.appendChild(document.createTextNode(' · '));
-      var s = document.createElement('span');
-      s.style.unicodeBidi = 'isolate';
-      s.textContent = b;
-      meta.appendChild(s);
+      var sp = document.createElement('span'); sp.style.unicodeBidi = 'isolate'; sp.textContent = b; meta.appendChild(sp);
     });
     body.appendChild(meta);
 
     var linkLine = document.createElement('div');
-    linkLine.className = 'meta';
-    linkLine.textContent = p.link || '';
-    linkLine.style.direction = 'ltr';
-    linkLine.style.textAlign = 'right';
+    linkLine.className = 'meta'; linkLine.textContent = p.link || '';
+    linkLine.style.direction = 'ltr'; linkLine.style.textAlign = 'right';
     body.appendChild(linkLine);
 
     var acts = document.createElement('div');
     acts.className = 'acts';
-    acts.appendChild(btn('تعديل', 'mini ghost', function(){ openEditor(index); }));
-    if(pos > 0) acts.appendChild(btn('↑', 'mini ghost', function(){ move(index, -1); }));
-    if(pos < count - 1) acts.appendChild(btn('↓', 'mini ghost', function(){ move(index, 1); }));
-    acts.appendChild(btn('حذف', 'mini danger', function(){ removeAt(index); }));
+    acts.appendChild(btn('تعديل','mini ghost',function(){ openCard(index); }));
+    if(pos > 0) acts.appendChild(btn('↑','mini ghost',function(){ moveCard(index,-1); }));
+    if(pos < count - 1) acts.appendChild(btn('↓','mini ghost',function(){ moveCard(index,1); }));
+    acts.appendChild(btn('حذف','mini danger',function(){ removeCard(index); }));
     body.appendChild(acts);
 
-    row.appendChild(thumb);
-    row.appendChild(body);
+    row.appendChild(thumb); row.appendChild(body);
     return row;
   }
 
   function btn(label, cls, fn){
     var b = document.createElement('button');
-    b.className = cls;
-    b.type = 'button';
-    b.textContent = label;
+    b.className = cls; b.type = 'button'; b.textContent = label;
     b.addEventListener('click', fn);
     return b;
   }
 
-  function updateBar(){
-    $('saveAll').disabled = !state.dirty;
-    if(state.dirty){ setStatus('barMsg','فيه تغييرات مش محفوظة'); }
+  function fillSectionSelect(){
+    var sel = $('fSection');
+    var cur = sel.value;
+    sel.innerHTML = '';
+    state.sections.forEach(function(sec){
+      var o = document.createElement('option');
+      o.value = sec.id;
+      o.textContent = sec.title || sec.id;
+      sel.appendChild(o);
+    });
+    if(cur){ sel.value = cur; }
   }
 
-  /* ---------- editing ---------- */
-
-  function openEditor(index){
+  function openCard(index){
+    if(!state.sections.length){ toast('اعملي قسم الأول من تاب «الأقسام».','bad'); return; }
     state.editIndex = (typeof index === 'number') ? index : -1;
     var p = state.editIndex >= 0 ? state.products[state.editIndex] : {};
     $('editorTitle').textContent = state.editIndex >= 0 ? 'تعديل الكارت' : 'كارت جديد';
@@ -463,24 +556,19 @@
     $('fPrice').value = p.price || '';
     $('fStore').value = p.store || '';
     $('fImage').value = p.image || '';
-    $('fSection').value = p.section || 'fashion';
+    $('fSection').value = p.section || state.sections[0].id;
     $('fBadge').checked = p.badge === 'test';
     setStatus('editorStatus','');
     $('editor').classList.remove('hide');
     $('editor').scrollIntoView({ behavior:'smooth', block:'start' });
-    setTimeout(function(){ $('fLink').focus(); }, 250);
   }
-
-  function closeEditor(){
-    $('editor').classList.add('hide');
-    state.editIndex = -1;
-  }
+  function closeCard(){ $('editor').classList.add('hide'); state.editIndex = -1; }
 
   function saveCard(){
     var link = safeLink($('fLink').value);
     var title = $('fTitle').value.trim();
-    if(!link){ setStatus('editorStatus','اللينك لازم يبدأ بـ http أو https ويكون صح.', 'bad'); $('fLink').focus(); return; }
-    if(!title){ setStatus('editorStatus','اكتبي اسم المنتج.', 'bad'); $('fTitle').focus(); return; }
+    if(!link){ setStatus('editorStatus','اللينك لازم يبدأ بـ http أو https ويكون صح.','bad'); $('fLink').focus(); return; }
+    if(!title){ setStatus('editorStatus','اكتبي اسم المنتج.','bad'); $('fTitle').focus(); return; }
 
     var item = {
       id: (state.editIndex >= 0 && state.products[state.editIndex].id) ? state.products[state.editIndex].id : ('p' + Date.now()),
@@ -498,23 +586,24 @@
     else { state.products.push(item); }
 
     state.dirty = true;
-    closeEditor();
-    render();
-    toast('اتضاف. دوسي «حفظ التغييرات» عشان يطلع على الموقع.', 'ok');
+    closeCard();
+    renderCards();
+    toast('اتضاف. دوسي «حفظ التغييرات» عشان يطلع على الموقع.','ok');
   }
 
-  function removeAt(index){
+  function removeCard(index){
     var p = state.products[index] || {};
     if(!window.confirm('تحذفي «' + (p.title || 'الكارت') + '»؟')) return;
-    state.products.splice(index, 1);
+    state.products.splice(index,1);
     state.dirty = true;
-    render();
+    renderCards();
+    updateBar();
   }
 
-  function move(index, dir){
-    var sec = state.products[index].section || 'fashion';
+  function moveCard(index, dir){
+    var sec = state.products[index].section || '';
     var positions = [];
-    state.products.forEach(function(p, i){ if((p.section || 'fashion') === sec) positions.push(i); });
+    state.products.forEach(function(p,i){ if((p.section||'') === sec) positions.push(i); });
     var at = positions.indexOf(index);
     var target = positions[at + dir];
     if(target == null) return;
@@ -522,15 +611,156 @@
     state.products[target] = state.products[index];
     state.products[index] = tmp;
     state.dirty = true;
-    render();
+    renderCards();
+    updateBar();
   }
 
-  /* ---------- saving ---------- */
+  /* ---------- sections ---------- */
+  function renderSections(){
+    var host = $('secList');
+    host.innerHTML = '';
+    if(!state.sections.length){
+      host.innerHTML = '<div class="empty">مفيش أقسام لسه.</div>';
+      return;
+    }
+    state.sections.forEach(function(sec, i){
+      var row = document.createElement('div');
+      row.className = 'sec-row';
+
+      var sw = document.createElement('div');
+      sw.className = 'swatch';
+      sw.style.background = themeGrad(sec.theme);
+      sw.innerHTML = SVG[sec.icon] || SVG.star;
+
+      var body = document.createElement('div');
+      body.className = 'body';
+      var h = document.createElement('h3'); h.textContent = sec.title || sec.id; body.appendChild(h);
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var n = cardsIn(sec.id).length;
+      meta.textContent = (sec.titleEn || '') + (sec.titleEn ? ' · ' : '') + n + ' كارت';
+      body.appendChild(meta);
+
+      var pill = document.createElement('span');
+      var shows = sec.alwaysShow || n > 0;
+      pill.className = 'pill ' + (shows ? 'live' : 'hidden');
+      pill.textContent = shows ? 'ظاهر على الموقع' : 'مخفي لحد أول كارت';
+      body.appendChild(pill);
+
+      var acts = document.createElement('div');
+      acts.className = 'acts';
+      acts.appendChild(btn('تعديل','mini ghost',function(){ openSection(i); }));
+      if(i > 0) acts.appendChild(btn('↑','mini ghost',function(){ moveSection(i,-1); }));
+      if(i < state.sections.length - 1) acts.appendChild(btn('↓','mini ghost',function(){ moveSection(i,1); }));
+      acts.appendChild(btn('حذف','mini danger',function(){ removeSection(i); }));
+      body.appendChild(acts);
+
+      row.appendChild(sw); row.appendChild(body);
+      host.appendChild(row);
+    });
+  }
+
+  function openSection(index){
+    state.secIndex = (typeof index === 'number') ? index : -1;
+    var sec = state.secIndex >= 0 ? state.sections[state.secIndex] : {};
+    $('secEditorTitle').textContent = state.secIndex >= 0 ? 'تعديل القسم' : 'قسم جديد';
+    $('sTitle').value = sec.title || '';
+    $('sTitleEn').value = sec.titleEn || '';
+    $('sDesc').value = sec.desc || '';
+    $('sAlways').checked = !!sec.alwaysShow;
+    state.theme = sec.theme || 'fashion';
+    state.icon = sec.icon || 'star';
+    buildPickers();
+    setStatus('secStatus','');
+    $('secEditor').classList.remove('hide');
+    $('secEditor').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function closeSection(){ $('secEditor').classList.add('hide'); state.secIndex = -1; }
+
+  function buildPickers(){
+    var tp = $('themePicker');
+    tp.innerHTML = '';
+    THEMES.forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = state.theme === t.id ? 'on' : '';
+      b.style.background = t.grad;
+      b.title = t.label;
+      b.setAttribute('aria-label', t.label);
+      b.addEventListener('click', function(){ state.theme = t.id; buildPickers(); });
+      tp.appendChild(b);
+    });
+    var ip = $('iconPicker');
+    ip.innerHTML = '';
+    Object.keys(SVG).forEach(function(k){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = state.icon === k ? 'on' : '';
+      b.innerHTML = SVG[k];
+      b.title = ICONS[k] || k;
+      b.setAttribute('aria-label', ICONS[k] || k);
+      b.addEventListener('click', function(){ state.icon = k; buildPickers(); });
+      ip.appendChild(b);
+    });
+  }
+
+  function saveSection(){
+    var title = $('sTitle').value.trim();
+    if(!title){ setStatus('secStatus','اكتبي اسم القسم.','bad'); $('sTitle').focus(); return; }
+
+    var prev = state.secIndex >= 0 ? state.sections[state.secIndex] : {};
+    var sec = {
+      id: prev.id || (title.replace(/\s+/g,'-').slice(0,20) + '-' + Date.now().toString(36).slice(-4)),
+      theme: state.theme,
+      icon: state.icon,
+      alwaysShow: $('sAlways').checked,
+      title: title,
+      titleEn: $('sTitleEn').value.trim(),
+      desc: $('sDesc').value.trim()
+    };
+    ['nav','navEn','tile','tileEn','tileSmall','tileSmallEn','descEn','note','noteEn'].forEach(function(k){
+      if(prev[k]) sec[k] = prev[k];
+    });
+
+    if(state.secIndex >= 0){ state.sections[state.secIndex] = sec; }
+    else { state.sections.push(sec); }
+
+    state.dirty = true;
+    closeSection();
+    renderAll();
+    toast('اتحفظ القسم. دوسي «حفظ التغييرات» عشان يطلع على الموقع.','ok');
+  }
+
+  function removeSection(index){
+    var sec = state.sections[index];
+    var n = cardsIn(sec.id).length;
+    if(n > 0){ toast('القسم ده فيه ' + n + ' كارت. انقليهم أو امسحيهم الأول.','bad'); return; }
+    if(!window.confirm('تحذفي قسم «' + (sec.title || sec.id) + '»؟')) return;
+    state.sections.splice(index,1);
+    state.dirty = true;
+    renderAll();
+  }
+
+  function moveSection(index, dir){
+    var target = index + dir;
+    if(target < 0 || target >= state.sections.length) return;
+    var tmp = state.sections[target];
+    state.sections[target] = state.sections[index];
+    state.sections[index] = tmp;
+    state.dirty = true;
+    renderAll();
+  }
+
+  /* ---------- save ---------- */
+  function updateBar(){
+    $('saveAll').disabled = !state.dirty;
+    if(state.dirty){ setStatus('barMsg','فيه تغييرات مش محفوظة'); }
+  }
 
   function saveAll(){
-    var payload = { version:1, updated:new Date().toISOString(), products: state.products };
+    var payload = { version:3, updated:new Date().toISOString(), sections: state.sections, products: state.products };
     var body = {
-      message: 'Update products (' + state.products.length + ' cards)',
+      message: 'Update site (' + state.sections.length + ' sections, ' + state.products.length + ' cards)',
       content: b64encode(JSON.stringify(payload, null, 2)),
       branch: BRANCH
     };
@@ -544,11 +774,9 @@
       headers:{ 'Content-Type':'application/json' },
       body: JSON.stringify(body)
     }).then(function(res){
-      if(res.status === 409){
-        return res.text().then(function(){ return resyncThenSave(); });
-      }
+      if(res.status === 409){ return res.text().then(function(){ return resyncThenSave(); }); }
       if(res.status === 401 || res.status === 403){
-        throw new Error('جيت هاب رفض الحفظ (' + res.status + '). اتأكدي إن التوكن فيه صلاحية Contents: Read and write على الريبو ده.');
+        throw new Error('جيت هاب رفض الحفظ (' + res.status + '). اتأكدي إن التوكن فيه صلاحية Contents: Read and write.');
       }
       if(!res.ok){
         return res.text().then(function(t){ throw new Error('فشل الحفظ (' + res.status + '): ' + t.slice(0,140)); });
@@ -558,11 +786,11 @@
         state.dirty = false;
         updateBar();
         setStatus('barMsg','اتحفظ ✓ — الموقع بياخد دقيقة تقريبًا يظهر عليه التغيير.');
-        toast('اتحفظ على الموقع ✓', 'ok');
+        toast('اتحفظ على الموقع ✓','ok');
       });
     }).catch(function(err){
-      setStatus('barMsg', err.message || 'فشل الحفظ', 'bad');
-      toast(err.message || 'فشل الحفظ', 'bad');
+      setStatus('barMsg', err.message || 'فشل الحفظ','bad');
+      toast(err.message || 'فشل الحفظ','bad');
       updateBar();
     });
   }
@@ -570,18 +798,14 @@
   function resyncThenSave(){
     return api('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE + '?ref=' + BRANCH + '&t=' + Date.now())
       .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(j){
-        if(j && j.sha) state.sha = j.sha;
-        return saveAll();
-      });
+      .then(function(j){ if(j && j.sha) state.sha = j.sha; return saveAll(); });
   }
 
   /* ---------- wiring ---------- */
-
   $('saveToken').addEventListener('click', function(){
     var v = $('tokenInput').value.trim();
-    if(!v){ setStatus('gateStatus','الصقي التوكن الأول.', 'bad'); return; }
-    if(!/^(github_pat_|ghp_)/.test(v)){ setStatus('gateStatus','ده مش شكل توكن جيت هاب. بيتكتب github_pat_... ', 'bad'); return; }
+    if(!v){ setStatus('gateStatus','الصقي التوكن الأول.','bad'); return; }
+    if(!/^(github_pat_|ghp_)/.test(v)){ setStatus('gateStatus','ده مش شكل توكن جيت هاب. بيتكتب github_pat_...','bad'); return; }
     state.token = v;
     try { localStorage.setItem(KEY, v); } catch(e){}
     $('tokenInput').value = '';
@@ -591,26 +815,26 @@
 
   $('testToken').addEventListener('click', function(){
     var v = $('tokenInput').value.trim() || state.token;
-    if(!v){ setStatus('gateStatus','الصقي التوكن الأول.', 'bad'); return; }
+    if(!v){ setStatus('gateStatus','الصقي التوكن الأول.','bad'); return; }
     setStatus('gateStatus','بختبر…');
     fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, {
       headers:{ 'Authorization':'Bearer ' + v, 'Accept':'application/vnd.github+json' }
     }).then(function(res){
-      if(res.ok){ setStatus('gateStatus','التوكن شغال وبيوصل للريبو ✓', 'ok'); }
-      else if(res.status === 401){ setStatus('gateStatus','التوكن مرفوض. اتأكدي إنك نسختيه كامل.', 'bad'); }
-      else { setStatus('gateStatus','جيت هاب رجّع ' + res.status + '. يمكن التوكن مش متاح للريبو ده.', 'bad'); }
-    }).catch(function(){ setStatus('gateStatus','مش عارف أوصل لجيت هاب من هنا.', 'bad'); });
+      if(res.ok){ setStatus('gateStatus','التوكن شغال وبيوصل للريبو ✓','ok'); }
+      else if(res.status === 401){ setStatus('gateStatus','التوكن مرفوض. اتأكدي إنك نسختيه كامل.','bad'); }
+      else { setStatus('gateStatus','جيت هاب رجّع ' + res.status + '.','bad'); }
+    }).catch(function(){ setStatus('gateStatus','مش عارف أوصل لجيت هاب من هنا.','bad'); });
   });
 
   $('forgetToken').addEventListener('click', function(){
     try { localStorage.removeItem(KEY); } catch(e){}
-    state.token = ''; state.products = []; state.sha = null; state.dirty = false;
+    state.token = ''; state.products = []; state.sections = []; state.sha = null; state.dirty = false;
     $('gate').classList.remove('hide');
     $('connected').classList.add('hide');
-    $('listSection').classList.add('hide');
-    $('editor').classList.add('hide');
-    $('list').innerHTML = '';
-    setStatus('gateStatus','اتمسح من الجهاز. لو حبيتي ترجعي، الصقي توكن تاني.', 'ok');
+    $('tabs').classList.add('hide');
+    $('cardsView').classList.add('hide');
+    $('sectionsView').classList.add('hide');
+    setStatus('gateStatus','اتمسح من الجهاز. لو حبيتي ترجعي، الصقي توكن تاني.','ok');
   });
 
   $('reloadBtn').addEventListener('click', function(){
@@ -618,16 +842,21 @@
     load();
   });
 
-  $('addBtn').addEventListener('click', function(){ openEditor(-1); });
+  $('tabCards').addEventListener('click', function(){ setTab('cards'); });
+  $('tabSections').addEventListener('click', function(){ setTab('sections'); });
+
+  $('addBtn').addEventListener('click', function(){ openCard(-1); });
   $('saveCard').addEventListener('click', saveCard);
-  $('cancelCard').addEventListener('click', closeEditor);
+  $('cancelCard').addEventListener('click', closeCard);
+  $('addSectionBtn').addEventListener('click', function(){ openSection(-1); });
+  $('saveSection').addEventListener('click', saveSection);
+  $('cancelSection').addEventListener('click', closeSection);
   $('saveAll').addEventListener('click', saveAll);
 
   window.addEventListener('beforeunload', function(e){
     if(state.dirty){ e.preventDefault(); e.returnValue = ''; }
   });
 
-  /* start */
   try { state.token = localStorage.getItem(KEY) || ''; } catch(e){ state.token = ''; }
   if(state.token){ load(); }
   else { setStatus('barMsg','محتاجة توكن جيت هاب الأول'); }

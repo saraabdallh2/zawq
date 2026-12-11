@@ -31,6 +31,7 @@
     'lang.label.en':{ar:'EN', en:'EN'},
     'lang.label.ar':{ar:'ع', en:'ع'},
     'lang.aria':{ar:'التبديل للإنجليزي', en:'Switch to Arabic'},
+    'adm.aria':{ar:'لوحة التحكم', en:'Admin panel'},
     'sticker':{ar:'مختارات جديدة كل شوية', en:'New picks all the time'},
     'hero.l1':{ar:'حاجات تستاهل', en:'Things worth'},
     'hero.l2':{ar:'<span class="hl">تشوفيها</span> <em>وتجيبيها</em>', en:'<span class="hl">finding</span> <em>and keeping</em>'},
@@ -288,6 +289,18 @@
   .tt:active{transform:scale(.97)}
   .tt:focus-visible{outline:2.5px solid var(--grape); outline-offset:2px}
   .tt svg{width:18px; height:18px; display:block; flex:none}
+  .adm{
+    flex:none; display:inline-flex; align-items:center; justify-content:center;
+    width:44px; height:44px; border-radius:999px; text-decoration:none;
+    background:var(--card); color:var(--ink-soft); border:1.5px solid var(--line);
+    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+    transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .adm:hover{background:var(--hover); color:var(--ink)}
+  .adm:active{transform:scale(.97)}
+  .adm:focus-visible{outline:2.5px solid var(--grape); outline-offset:2px}
+  .adm svg{width:18px; height:18px; display:block}
+  .adm[hidden]{display:none !important}
   .tt .ico-sun{display:none}
   html[data-theme="dark"] .tt .ico-moon{display:none}
   html[data-theme="dark"] .tt .ico-sun{display:block}
@@ -542,6 +555,9 @@
       <a href="#home" style="--dot:#00C88A; --dot-ink:#00815A"><b></b><span data-i18n="nav.home">بيت ومطبخ</span></a>
     </nav>
     <div class="bar-tools">
+      <a class="adm" id="adminBtn" href="admin.html" hidden data-i18n-aria="adm.aria" aria-label="لوحة التحكم" title="لوحة التحكم">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4.2l10-10a2.1 2.1 0 00-3-3l-10 10V20z"/><path d="M14.4 6.6l3 3"/></svg>
+      </a>
       <button class="lang" id="langToggle" type="button" data-lang-toggle onclick="window.__lqI18n&&window.__lqI18n.toggle()" aria-label="التبديل للإنجليزي" title="التبديل للإنجليزي"><span class="lang-txt">EN</span></button>
       <button class="tt" id="themeToggle" type="button" data-theme-toggle onclick="window.__lqTheme&&window.__lqTheme.toggle()" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي">
         <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a8.6 8.6 0 100 17 8.5 8.5 0 0010.7-6.3z"/></svg>
@@ -1035,6 +1051,19 @@ sections.forEach(s => navIO.observe(s));
 /* الوضع النهاري والليلي: التبديل متعرّف في أول الصفحة (window.__lqTheme) — هنا بس تزامن */
 (function(){
   try{ if(window.__lqTheme) window.__lqTheme.sync(window.__lqTheme.current()); }catch(e){}
+})();
+
+/* زر اللوحة: بيظهر بس للمتصفح اللي فيه توكن محفوظ، وأي زائر تاني مش بيشوفه */
+(function(){
+  var t = '';
+  try{ t = localStorage.getItem('zawq-admin-token') || ''; }catch(e){ return; }
+  if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}/.test(t)) return;
+  var btn = document.getElementById('adminBtn');
+  if(!btn) return;
+  btn.hidden = false;
+  fetch('https://api.github.com/repos/saraabdallh2/zawq', {
+    headers:{ 'Authorization':'Bearer ' + t, 'Accept':'application/vnd.github+json' }
+  }).then(function(r){ if(!r.ok){ btn.hidden = true; } }).catch(function(){});
 })();
 
 /* safety net: anything already on screen but never revealed */

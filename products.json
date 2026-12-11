@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "updated": "2026-12-11T18:30:00.000Z",
+  "products": [
+    {
+      "id": "skechers-zinger-street",
+      "section": "girls",
+      "title": "SKECHERS ZINGER STREET",
+      "detail": "39EU · Navy Yellow",
+      "price": "2118",
+      "store": "Amazon.eg",
+      "image": "skechers-zinger-street.jpg",
+      "link": "https://amzn.eu/d/0emmdQ3a",
+      "badge": "test"
+    }
+  ]
+}

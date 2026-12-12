@@ -1293,6 +1293,7 @@
       $('pwOld').value = ''; $('pwA').value = ''; $('pwB').value = '';
       $('pwSave').disabled = false;
       $('pwCard').classList.add('hide');
+      setStatus('pwStatus','');
       toast('الباسورد اتغيّر ✓','ok');
     }).catch(function(){
       $('pwSave').disabled = false;

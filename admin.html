@@ -118,6 +118,10 @@
   .pill.live{background:#EDEFE0; color:#3D4A2A}
 
   .picker{display:flex; gap:8px; flex-wrap:wrap}
+  .pw-hint{font-size:12.5px; line-height:1.75; color:var(--muted); margin:0}
+  .pw-hint b{color:var(--ink); font-weight:700}
+  .gate .row.two{margin-top:2px}
+  .lock-badge{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:#46502F; background:#EDEFE0; border-radius:999px; padding:4px 10px}
   .picker button{width:42px; height:42px; border-radius:12px; padding:0; display:grid; place-items:center; color:#fff; border:2px solid transparent}
   .picker button.on{border-color:var(--ink); box-shadow:0 0 0 2px #FFFDF7 inset}
   .picker.icons button{background:#EFE4CE; color:var(--ink-soft)}
@@ -208,28 +212,81 @@
     </div>
   </section>
 
-  <!-- التوكن -->
+  <!-- الباسورد والتوكن -->
   <section id="gate" class="card gate stack">
+    <div id="gateFirst" class="stack hide">
+      <div>
+        <h2>أول مرة: باسورد للوحة</h2>
+        <p>اللوحة دي بتعدّل الكروت والأقسام على الموقع مباشرة، ومحتاجة توكن من جيت هاب بتاعك. عشان ما تحتاجيش تلصقي التوكن كل مرة، بنخزّنه <b>مشفّر</b> في المتصفح ده، وبتفتحيه بباسورد بتختاريها.</p>
+        <p class="pw-hint"><b>مهم:</b> الباسورد ده بيحمي اللوحة على المتصفح ده بس، ومش بيحمي الموقع نفسه — القفل الحقيقي هو حساب جيت هاب بتاعك. لو نسيته، بنمسح كل حاجة ونرجع نلصق التوكن من جديد.</p>
+      </div>
+      <div class="row two">
+        <label class="field">باسورد جديد (٨ حروف على الأقل)
+          <input id="pwNew" type="password" autocomplete="new-password" dir="ltr">
+        </label>
+        <label class="field">تأكيد الباسورد
+          <input id="pwNew2" type="password" autocomplete="new-password" dir="ltr">
+        </label>
+      </div>
+      <div id="tokWrap" class="stack">
+        <ol class="steps">
+          <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new?name=Zawq+admin&description=Zawq+site+cards&target_name=saraabdallh2&expires_in=90&contents=write" target="_blank" rel="noopener">اللينك ده</a> (كل حاجة متعبّية: الاسم، ٩٠ يوم، وصلاحية الكتابة على المحتوى).</li>
+          <li>أكّدي بباسورد جيت هاب بتاعك.</li>
+          <li>تحت <b>Repository access</b> اختاري <b>Only select repositories</b> وبعدين <b>zawq</b>.</li>
+          <li>دوسي <b>Generate token</b>، وانسخي التوكن اللي هيظهر (بيبدأ بـ github_pat_).</li>
+          <li>الصقيه تحت، وحطي باسورد، وبعدها مش هتحتاجيه تاني على المتصفح ده.</li>
+        </ol>
+        <label class="field">التوكن
+          <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false" dir="ltr">
+        </label>
+        <p class="pw-hint">مش هتشوفيه تاني عند جيت هاب بعد ما تقفلي الصفحة، فانسخيه على طول. لو ضاع، اعملي واحد جديد بنفس الخطوات وامسحي القديم.</p>
+      </div>
+      <p class="pw-hint" id="legacyNote" hidden>فيه توكن قديم محفوظ في المتصفح ده — مش محتاجة تلصقيه تاني، هيتقفل بالباسورد اللي فوق.</p>
+      <div class="btns">
+        <button class="primary" id="saveToken">احفظي وافتحي اللوحة</button>
+        <button class="ghost" id="testToken">اختبري التوكن</button>
+      </div>
+      <div class="status" id="gateStatus"></div>
+    </div>
+
+    <div id="gateUnlock" class="stack hide">
+      <div>
+        <h2>دخلي باسورد اللوحة</h2>
+        <p>الباسورد بيفكّ التوكن المحفوظ في المتصفح ده، وبعد كده تقدرين تعدّلي الكروت والأقسام.</p>
+      </div>
+      <label class="field">الباسورد
+        <input id="pwIn" type="password" autocomplete="current-password" dir="ltr">
+      </label>
+      <div class="btns">
+        <button class="primary" id="unlockBtn">افتحي اللوحة</button>
+        <button class="ghost" id="resetBtn">نسيتي الباسورد؟ ابدأي من جديد</button>
+      </div>
+      <div class="status" id="unlockStatus"></div>
+    </div>
+  </section>
+
+  <!-- تغيير الباسورد -->
+  <section id="pwCard" class="card stack hide">
     <div>
-      <h2>خطوة واحدة قبل ما تبدأي</h2>
-      <p>الصفحة دي بتعدّل الكروت والأقسام على الموقع مباشرة. عشان كده محتاجة توكن من جيت هاب بتاعك، وهو بيفضل في المتصفح ده بس ومبيتبعتش لأي حد غير جيت هاب.</p>
-      <ol class="steps">
-        <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new?name=Zawq+admin&description=Zawq+site+cards&target_name=saraabdallh2&expires_in=90&contents=write" target="_blank" rel="noopener">اللينك ده</a> (كل حاجة متعبّية: الاسم، ٩٠ يوم، وصلاحية الكتابة على المحتوى).</li>
-        <li>أكّدي بباسورد جيت هاب بتاعك.</li>
-        <li>تحت <b>Repository access</b> اختاري <b>Only select repositories</b> وبعدين <b>zawq</b>.</li>
-        <li>دوسي <b>Generate token</b>، وانسخي التوكن اللي هيظهر (بيبدأ بـ github_pat_).</li>
-        <li>الصقيه تحت ودوسي «احفظي التوكن».</li>
-      </ol>
-      <p class="note">مش هتشوفيه تاني بعد ما تقفلي الصفحة دي عند جيت هاب، فانسخيه على طول. لو ضاع، اعملي واحد جديد بنفس الخطوات وامسحي القديم من نفس المكان.</p>
+      <h2 style="font-size:16px">تغيير الباسورد</h2>
+      <p class="pw-hint">التوكن المحفوظ هيتقفل بالباسورد الجديد، ومش محتاجة تلصقي التوكن تاني.</p>
     </div>
-    <label class="field">التوكن
-      <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false" dir="ltr">
+    <label class="field">الباسورد الحالي
+      <input id="pwOld" type="password" autocomplete="current-password" dir="ltr">
     </label>
-    <div class="btns">
-      <button class="primary" id="saveToken">احفظي التوكن</button>
-      <button class="ghost" id="testToken">اختبري الاتصال</button>
+    <div class="row two">
+      <label class="field">الباسورد الجديد
+        <input id="pwA" type="password" autocomplete="new-password" dir="ltr">
+      </label>
+      <label class="field">تأكيد الباسورد الجديد
+        <input id="pwB" type="password" autocomplete="new-password" dir="ltr">
+      </label>
     </div>
-    <div class="status" id="gateStatus"></div>
+    <div class="btns">
+      <button class="primary" id="pwSave">احفظي الباسورد الجديد</button>
+      <button class="ghost" id="pwCancel">إلغاء</button>
+    </div>
+    <div class="status" id="pwStatus"></div>
   </section>
 
   <!-- متوصلة -->
@@ -237,7 +294,9 @@
     <div class="btns" style="align-items:center">
       <span class="status ok" id="connLabel" style="flex:1">متوصلة بجيت هاب ✓</span>
       <button class="mini ghost" id="reloadBtn">رجوع للي في جيت هاب</button>
-      <button class="mini danger" id="forgetToken">امسحي التوكن من الجهاز</button>
+      <button class="mini ghost" id="pwOpen">تغيير الباسورد</button>
+      <button class="mini ghost" id="pwProtect" hidden>قفلي اللوحة بباسورد</button>
+      <button class="mini danger" id="forgetToken">امسحي كل حاجة من الجهاز</button>
     </div>
   </section>
 
@@ -245,6 +304,7 @@
   <div class="tabs hide" id="tabs">
     <button id="tabCards" class="on" type="button">الكروت</button>
     <button id="tabSections" type="button">الأقسام</button>
+    <button id="tabOwner" type="button">عن ذوق</button>
   </div>
 
   <!-- ============ الكروت ============ -->
@@ -340,6 +400,37 @@
     </section>
   </div>
 
+  <div id="ownerView" class="hide">
+    <section class="card stack">
+      <div>
+        <h2 style="font-size:17px">مين ورا ذوق</h2>
+        <p class="pw-hint">الاسم والسطر بيظهروا في كارت في آخر الصفحة الرئيسية. الصورة اختيارية: حطي لينك صورة بتبدأ بـ https:// وبتظهر مكان الحرف، ولو سبتيها فاضية بيفضل الحرف.</p>
+      </div>
+      <label class="field">الاسم
+        <input id="oName" type="text" placeholder="سارة عبدالله">
+      </label>
+      <label class="field">السطر
+        <input id="oLine" type="text" placeholder="سطر واحد قصير عنها">
+      </label>
+      <div class="row two">
+        <label class="field">الاسم بالإنجليزي (اختياري)
+          <input id="oNameEn" type="text" dir="ltr" placeholder="Sara Abdallh">
+        </label>
+        <label class="field">السطر بالإنجليزي (اختياري)
+          <input id="oLineEn" type="text" dir="ltr" placeholder="One short line in English">
+        </label>
+      </div>
+      <label class="field">لينك الصورة (اختياري)
+        <input id="oPhoto" type="text" dir="ltr" placeholder="https://...">
+      </label>
+      <div class="btns">
+        <button class="primary" id="oSave">احفظي بيانات ذوق</button>
+        <button class="ghost" id="oReload">رجوع للي في جيت هاب</button>
+      </div>
+      <div class="status" id="oStatus"></div>
+    </section>
+  </div>
+
   <p class="note" style="margin-top:18px">التغيير بيظهر على الموقع بعد ما جيت هاب ينشر الصفحة، عادة في أقل من دقيقة. لو مش ظاهر، اعملي تحديث للصفحة بعد شوية.</p>
 </main>
 
@@ -393,6 +484,85 @@
   var state = { token:'', sha:null, sections:[], products:[], dirty:false, editIndex:-1, secIndex:-1, tab:'cards', theme:'fashion', icon:'star', readOk:false, barLock:false, lastSaved:'' };
 
   var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- قفل اللوحة: باسورد + التوكن مشفّر في المتصفح ---------- */
+  var VAULT = 'zawq-admin-vault';
+  var ITER  = 250000;
+
+  function b64u(buf){
+    var bytes = new Uint8Array(buf), bin = '', i;
+    for(i = 0; i < bytes.length; i++){ bin += String.fromCharCode(bytes[i]); }
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function unb64u(str){
+    var t = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+    while(t.length % 4){ t += '='; }
+    var bin = atob(t), bytes = new Uint8Array(bin.length), i;
+    for(i = 0; i < bin.length; i++){ bytes[i] = bin.charCodeAt(i); }
+    return bytes;
+  }
+  function cryptoOk(){
+    return !!(window.crypto && window.crypto.subtle && window.crypto.getRandomValues && window.TextEncoder && window.TextDecoder);
+  }
+  function readVault(){
+    try { var raw = localStorage.getItem(VAULT); return raw ? JSON.parse(raw) : null; } catch(e){ return null; }
+  }
+  function saveVault(v){
+    try { localStorage.setItem(VAULT, JSON.stringify(v)); return true; } catch(e){ return false; }
+  }
+  function dropAll(){
+    try { localStorage.removeItem(VAULT); localStorage.removeItem(KEY); } catch(e){}
+  }
+  function deriveKey(pw, salt, iter){
+    return window.crypto.subtle.importKey('raw', new TextEncoder().encode(pw), { name:'PBKDF2' }, false, ['deriveKey'])
+      .then(function(base){
+        return window.crypto.subtle.deriveKey(
+          { name:'PBKDF2', salt: salt, iterations: iter, hash:'SHA-256' },
+          base, { name:'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+        );
+      });
+  }
+  function sealToken(pw, token){
+    var salt = window.crypto.getRandomValues(new Uint8Array(16));
+    var iv   = window.crypto.getRandomValues(new Uint8Array(12));
+    return deriveKey(pw, salt, ITER).then(function(key){
+      return window.crypto.subtle.encrypt({ name:'AES-GCM', iv: iv }, key, new TextEncoder().encode(token));
+    }).then(function(ct){
+      return { v:1, iter:ITER, salt:b64u(salt), iv:b64u(iv), ct:b64u(ct) };
+    });
+  }
+  function openSeal(pw, vault){
+    var salt = unb64u(vault.salt), iv = unb64u(vault.iv), ct = unb64u(vault.ct);
+    return deriveKey(pw, salt, vault.iter || ITER).then(function(key){
+      return window.crypto.subtle.decrypt({ name:'AES-GCM', iv: iv }, key, ct);
+    }).then(function(buf){ return new TextDecoder().decode(buf); });
+  }
+  function pwProblem(pw, pw2){
+    if(!pw) return 'اكتبي باسورد الأول.';
+    if(String(pw).length < 8) return 'الباسورد قصير — ٨ حروف على الأقل.';
+    if(pw !== pw2) return 'الباسوردين مش زي بعض.';
+    return '';
+  }
+  function showFirst(forceToken){
+    $('gate').classList.remove('hide');
+    $('gateFirst').classList.remove('hide');
+    $('gateUnlock').classList.add('hide');
+    if(forceToken){ state.token = ''; try { localStorage.removeItem(KEY); } catch(e){} }
+    var legacy = '';
+    try { legacy = localStorage.getItem(KEY) || ''; } catch(e){}
+    var hasLegacy = !forceToken && /^(github_pat_|ghp_)/.test(legacy);
+    $('tokWrap').classList.toggle('hide', hasLegacy);
+    $('legacyNote').hidden = !hasLegacy;
+    setStatus('unlockStatus', '');
+  }
+  function showUnlock(){
+    $('gate').classList.remove('hide');
+    $('gateFirst').classList.add('hide');
+    $('gateUnlock').classList.remove('hide');
+    $('pwIn').value = '';
+    setStatus('unlockStatus', '');
+    setTimeout(function(){ try { $('pwIn').focus(); } catch(e){} }, 80);
+  }
 
   function toast(msg, kind){
     var t = $('toast');
@@ -491,6 +661,7 @@
         state.barLock = false;
         showConnected();
         renderAll();
+        loadOwnerFile();
       })
       .catch(function(err){
         state.readOk = false;
@@ -500,10 +671,21 @@
         $('tabs').classList.add('hide');
         $('cardsView').classList.add('hide');
         $('sectionsView').classList.add('hide');
+        $('ownerView').classList.add('hide');
         $('dirtyBanner').classList.add('hide');
         $('readFail').classList.remove('hide');
         var kind = (err && err.kind) ? err.kind : 'net';
-        $('gate').classList.toggle('hide', kind !== 'token');
+        if(kind === 'token'){
+          if(readVault()){
+            showUnlock();
+            setStatus('unlockStatus','التوكن المحفوظ رفضه جيت هاب. اعملي توكن جديد، وبعدين دوسي «نسيتي الباسورد؟ ابدأي من جديد» والصقي الجديد.','bad');
+          } else {
+            showFirst(true);
+            setStatus('gateStatus', err.message || 'التوكن مرفوض.','bad');
+          }
+        } else {
+          $('gate').classList.add('hide');
+        }
         var msg;
         if(kind === 'missing'){
           msg = 'ملف البيانات (products.json) مش موجود على الريبو دلوقتي، فمش هنقدر نقراه. الحفظ مقفول لحد ما القراءة تنجح، عشان ما نكتبش فوق الأقسام والكروت اللي عندك.';
@@ -525,14 +707,19 @@
     setTab(state.tab);
     var t = state.token || '';
     $('connLabel').textContent = 'متوصلة بجيت هاب ✓  (' + OWNER + '/' + REPO + ' · …' + t.slice(-4) + ')';
+    var locked = !!readVault();
+    $('pwOpen').hidden = !locked;
+    $('pwProtect').hidden = locked;
   }
 
   function setTab(tab){
     state.tab = tab;
     $('tabCards').className = tab === 'cards' ? 'on' : '';
     $('tabSections').className = tab === 'sections' ? 'on' : '';
+    $('tabOwner').className = tab === 'owner' ? 'on' : '';
     $('cardsView').classList.toggle('hide', tab !== 'cards');
     $('sectionsView').classList.toggle('hide', tab !== 'sections');
+    $('ownerView').classList.toggle('hide', tab !== 'owner');
   }
 
   function renderAll(){ renderCards(); renderSections(); fillSectionSelect(); updateBar(); }
@@ -922,16 +1109,196 @@
       .then(function(j){ if(j && j.sha) state.sha = j.sha; return saveAll(); });
   }
 
+  /* ---------- owner.json: الاسم والسطر اللي في كارت «مين ورا ذوق» ---------- */
+  var OWNER_FILE = 'owner.json';
+  var ownerSha = null, ownerData = null;
+
+  function loadOwnerFile(){
+    return api('/repos/' + OWNER + '/' + REPO + '/contents/' + OWNER_FILE + '?ref=' + BRANCH + '&t=' + Date.now())
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(j){
+        ownerSha = (j && j.sha) ? j.sha : null;
+        var d = {};
+        if(j && j.content){ try { d = JSON.parse(b64decode(j.content) || '{}'); } catch(e){ d = {}; } }
+        ownerData = d || {};
+        fillOwnerForm();
+        setStatus('oStatus','');
+      })
+      .catch(function(){ fillOwnerForm(); });
+  }
+  function fillOwnerForm(){
+    var d = ownerData || {};
+    $('oName').value   = d.name   || '';
+    $('oLine').value   = d.line   || '';
+    $('oNameEn').value = d.nameEn || '';
+    $('oLineEn').value = d.lineEn || '';
+    $('oPhoto').value  = d.photo  || '';
+  }
+  function saveOwner(){
+    var name = $('oName').value.trim();
+    var line = $('oLine').value.trim();
+    var photo = $('oPhoto').value.trim();
+    if(!name){ setStatus('oStatus','الاسم مطلوب.','bad'); return; }
+    if(!line){ setStatus('oStatus','السطر مطلوب — سطر واحد قصير.','bad'); return; }
+    if(photo && !/^https?:\/\//i.test(photo)){ setStatus('oStatus','لينك الصورة لازم يبدأ بـ https:// (أو سيبيه فاضي).','bad'); return; }
+    var payload = {
+      name: name,
+      nameEn: $('oNameEn').value.trim(),
+      line: line,
+      lineEn: $('oLineEn').value.trim(),
+      photo: photo
+    };
+    var body = {
+      message: 'بيانات «مين ورا ذوق»',
+      content: b64encode(JSON.stringify(payload, null, 2)),
+      branch: BRANCH
+    };
+    if(ownerSha) body.sha = ownerSha;
+    setStatus('oStatus','بحفظ…');
+    $('oSave').disabled = true;
+    return api('/repos/' + OWNER + '/' + REPO + '/contents/' + OWNER_FILE, {
+      method:'PUT',
+      headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify(body)
+    }).then(function(res){
+      if(res.status === 409 || res.status === 422){
+        return res.text().then(function(){ return null; }).then(function(){ return resyncOwner(); });
+      }
+      if(!res.ok){
+        return res.text().then(function(t){
+          var e = new Error('جيت هاب رفض الحفظ (' + res.status + '). ' + String(t || '').slice(0,120));
+          e.kind = 'http'; throw e;
+        });
+      }
+      return res.json().then(function(j){
+        ownerSha = (j && j.content && j.content.sha) ? j.content.sha : ownerSha;
+        ownerData = payload;
+        $('oSave').disabled = false;
+        setStatus('oStatus','اتحفظ ✓ الموقع هيظهر عليه التغيير خلال دقيقة تقريبًا.','ok');
+        toast('بيانات ذوق اتحفظت ✓','ok');
+      });
+    }).catch(function(err){
+      $('oSave').disabled = false;
+      setStatus('oStatus', friendlyError(err, 'save'), 'bad');
+    });
+  }
+  function resyncOwner(){
+    return api('/repos/' + OWNER + '/' + REPO + '/contents/' + OWNER_FILE + '?ref=' + BRANCH + '&t=' + Date.now())
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ if(j && j.sha) ownerSha = j.sha; return saveOwner(); });
+  }
+
   /* ---------- wiring ---------- */
   $('saveToken').addEventListener('click', function(){
-    var v = $('tokenInput').value.trim();
-    if(!v){ setStatus('gateStatus','الصقي التوكن الأول.','bad'); return; }
-    if(!/^(github_pat_|ghp_)/.test(v)){ setStatus('gateStatus','ده مش شكل توكن جيت هاب. بيتكتب github_pat_...','bad'); return; }
-    state.token = v;
-    try { localStorage.setItem(KEY, v); } catch(e){}
-    $('tokenInput').value = '';
-    setStatus('gateStatus','');
-    load();
+    var tok = $('tokenInput').value.trim() || state.token;
+    if(!tok){ setStatus('gateStatus','الصقي التوكن الأول.','bad'); return; }
+    if(!/^(github_pat_|ghp_)/.test(tok)){ setStatus('gateStatus','ده مش شكل توكن جيت هاب. بيتكتب github_pat_...','bad'); return; }
+    if(!cryptoOk()){
+      try { localStorage.setItem(KEY, tok); } catch(e){}
+      state.token = tok;
+      $('tokenInput').value = '';
+      setStatus('gateStatus','المتصفح ده مش بيدعم التشفير، فالتوكن اتحفظ من غير باسورد.','bad');
+      load();
+      return;
+    }
+    var bad = pwProblem($('pwNew').value, $('pwNew2').value);
+    if(bad){ setStatus('gateStatus', bad, 'bad'); return; }
+    setStatus('gateStatus','بشفّر التوكن…');
+    $('saveToken').disabled = true;
+    sealToken($('pwNew').value, tok).then(function(v){
+      if(!saveVault(v)) throw new Error('المتصفح مش بيسمح بالتخزين هنا (ممكن تكوني في وضع التصفح المتخفي).');
+      try { localStorage.removeItem(KEY); } catch(e){}
+      state.token = tok;
+      $('pwNew').value = ''; $('pwNew2').value = ''; $('tokenInput').value = '';
+      $('saveToken').disabled = false;
+      setStatus('gateStatus','اتقفل ✓ التوكن بقى مشفّر في المتصفح ده.','ok');
+      load();
+    }).catch(function(err){
+      $('saveToken').disabled = false;
+      setStatus('gateStatus', (err && err.message) ? err.message : 'مش عارفين نشفّر التوكن. جرّبي تاني.', 'bad');
+    });
+  });
+
+  $('unlockBtn').addEventListener('click', function(){
+    var v = readVault();
+    if(!v){ showFirst(); return; }
+    var pw = $('pwIn').value;
+    if(!pw){ setStatus('unlockStatus','اكتبي الباسورد.','bad'); return; }
+    setStatus('unlockStatus','بفتح…');
+    $('unlockBtn').disabled = true;
+    openSeal(pw, v).then(function(tok){
+      $('unlockBtn').disabled = false;
+      if(!/^(github_pat_|ghp_)/.test(tok)) throw new Error('bad payload');
+      state.token = tok;
+      $('pwIn').value = '';
+      setStatus('unlockStatus','');
+      load();
+    }).catch(function(){
+      $('unlockBtn').disabled = false;
+      setStatus('unlockStatus','الباسورد غلط. جرّبي تاني — ولو نسيته دوسي «نسيتي الباسورد؟ ابدأي من جديد».','bad');
+      try { $('pwIn').select(); } catch(e){}
+    });
+  });
+
+  $('pwIn').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); $('unlockBtn').click(); }
+  });
+
+  $('resetBtn').addEventListener('click', function(){
+    if(!window.confirm('ده هيمسح الباسورد والتوكن المحفوظين من المتصفح ده، وهتحتاجي تلصقي توكن جيت هاب من جديد. نكمّل؟')) return;
+    dropAll();
+    state.token = ''; state.readOk = false; state.dirty = false; state.sha = null;
+    $('pwIn').value = '';
+    $('saveAll').disabled = true;
+    $('connected').classList.add('hide');
+    $('tabs').classList.add('hide');
+    $('cardsView').classList.add('hide');
+    $('sectionsView').classList.add('hide');
+    $('ownerView').classList.add('hide');
+    $('pwCard').classList.add('hide');
+    showFirst(true);
+    setStatus('gateStatus','اتمسح. حطي باسورد جديد والتوكن، وبعدها كل حاجة ترجع زي ما كانت.','ok');
+  });
+
+  $('pwOpen').addEventListener('click', function(){
+    $('pwCard').classList.remove('hide');
+    setStatus('pwStatus','');
+    try { $('pwCard').scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){}
+  });
+  $('pwCancel').addEventListener('click', function(){
+    $('pwCard').classList.add('hide');
+    $('pwOld').value = ''; $('pwA').value = ''; $('pwB').value = '';
+    setStatus('pwStatus','');
+  });
+  $('pwSave').addEventListener('click', function(){
+    var v = readVault();
+    if(!v){ setStatus('pwStatus','مفيش باسورد محفوظ في المتصفح ده.','bad'); return; }
+    var oldPw = $('pwOld').value;
+    if(!oldPw){ setStatus('pwStatus','اكتبي الباسورد الحالي الأول.','bad'); return; }
+    var bad = pwProblem($('pwA').value, $('pwB').value);
+    if(bad){ setStatus('pwStatus', bad, 'bad'); return; }
+    setStatus('pwStatus','بغيّر…');
+    $('pwSave').disabled = true;
+    openSeal(oldPw, v).then(function(tok){
+      return sealToken($('pwA').value, tok);
+    }).then(function(nv){
+      if(!saveVault(nv)) throw new Error('storage');
+      $('pwOld').value = ''; $('pwA').value = ''; $('pwB').value = '';
+      $('pwSave').disabled = false;
+      $('pwCard').classList.add('hide');
+      toast('الباسورد اتغيّر ✓','ok');
+    }).catch(function(){
+      $('pwSave').disabled = false;
+      setStatus('pwStatus','الباسورد الحالي غلط، فمقدرناش نغيّر. جرّبي تاني.','bad');
+    });
+  });
+
+  $('pwProtect').addEventListener('click', function(){
+    showFirst();
+    $('tokWrap').classList.add('hide');
+    $('legacyNote').hidden = false;
+    setStatus('gateStatus','حطي باسورد، والتوكن القديم هيتقفل بيه — مش محتاجة تلصقيه.','ok');
+    try { $('gate').scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){}
   });
 
   $('testToken').addEventListener('click', function(){
@@ -948,7 +1315,8 @@
   });
 
   $('forgetToken').addEventListener('click', function(){
-    try { localStorage.removeItem(KEY); } catch(e){}
+    if(!window.confirm('ده هيمسح الباسورد والتوكن من المتصفح ده، وهتحتاجي تلصقي التوكن تاني لو رجعتي. نكمّل؟')) return;
+    dropAll();
     state.token = ''; state.products = []; state.sections = []; state.sha = null; state.dirty = false;
     state.readOk = false; state.barLock = false; state.lastSaved = '';
     $('saveAll').disabled = true;
@@ -960,7 +1328,8 @@
     $('tabs').classList.add('hide');
     $('cardsView').classList.add('hide');
     $('sectionsView').classList.add('hide');
-    setStatus('gateStatus','اتمسح من الجهاز. لو حبيتي ترجعي، الصقي توكن تاني.','ok');
+    showFirst(true);
+    setStatus('gateStatus','اتمسح من الجهاز. لو حبيتي ترجعي، حطي باسورد والصقي توكن.','ok');
   });
 
   $('retryRead').addEventListener('click', function(){ $('readFail').classList.add('hide'); load(); });
@@ -973,6 +1342,9 @@
 
   $('tabCards').addEventListener('click', function(){ setTab('cards'); });
   $('tabSections').addEventListener('click', function(){ setTab('sections'); });
+  $('tabOwner').addEventListener('click', function(){ setTab('owner'); });
+  $('oSave').addEventListener('click', saveOwner);
+  $('oReload').addEventListener('click', function(){ setStatus('oStatus','بقرأ من جيت هاب…'); loadOwnerFile(); });
 
   $('addBtn').addEventListener('click', function(){ openCard(-1); });
   $('saveCard').addEventListener('click', saveCard);
@@ -986,9 +1358,26 @@
     if(state.dirty){ e.preventDefault(); e.returnValue = ''; }
   });
 
-  try { state.token = localStorage.getItem(KEY) || ''; } catch(e){ state.token = ''; }
-  if(state.token){ load(); }
-  else { setStatus('barMsg','محتاجة توكن جيت هاب الأول'); }
+  var bootVault = readVault();
+  if(bootVault){
+    if(cryptoOk()){
+      showUnlock();
+      setStatus('barMsg','اللوحة مقفولة — دخلي الباسورد');
+    } else {
+      showFirst(true);
+      setStatus('gateStatus','المتصفح ده مش بيدعم التشفير، فمش هنقدر نفتح التوكن المشفّر. امسحي كل حاجة والصقي توكن جديد.','bad');
+    }
+  } else {
+    var legacyTok = '';
+    try { legacyTok = localStorage.getItem(KEY) || ''; } catch(e){}
+    if(/^(github_pat_|ghp_)/.test(legacyTok)){
+      state.token = legacyTok;
+      load();
+    } else {
+      showFirst();
+      setStatus('barMsg','محتاجة باسورد وتوكن جيت هاب الأول');
+    }
+  }
 })();
 </script>
 </body>

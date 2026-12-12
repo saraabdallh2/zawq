@@ -488,6 +488,7 @@
   /* ---------- قفل اللوحة: باسورد + التوكن مشفّر في المتصفح ---------- */
   var VAULT = 'zawq-admin-vault';
   var ITER  = 250000;
+  var justSealed = false;
 
   function b64u(buf){
     var bytes = new Uint8Array(buf), bin = '', i;
@@ -675,7 +676,12 @@
         $('dirtyBanner').classList.add('hide');
         $('readFail').classList.remove('hide');
         var kind = (err && err.kind) ? err.kind : 'net';
-        if(kind === 'token'){
+        if(kind === 'token' && justSealed){
+          justSealed = false;
+          dropAll();
+          showFirst();
+          setStatus('gateStatus','جيت هاب رفض التوكن ده. اتأكدي إنك نسختيه كامل وإن عليه صلاحية Contents: Read and write، وجرّبي تاني.','bad');
+        } else if(kind === 'token'){
           if(readVault()){
             showUnlock();
             setStatus('unlockStatus','التوكن المحفوظ رفضه جيت هاب. اعملي توكن جديد، وبعدين دوسي «نسيتي الباسورد؟ ابدأي من جديد» والصقي الجديد.','bad');
@@ -1208,6 +1214,7 @@
     sealToken($('pwNew').value, tok).then(function(v){
       if(!saveVault(v)) throw new Error('المتصفح مش بيسمح بالتخزين هنا (ممكن تكوني في وضع التصفح المتخفي).');
       try { localStorage.removeItem(KEY); } catch(e){}
+      justSealed = true;
       state.token = tok;
       $('pwNew').value = ''; $('pwNew2').value = ''; $('tokenInput').value = '';
       $('saveToken').disabled = false;

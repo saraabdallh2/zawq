@@ -39,7 +39,6 @@
     'lang.label.en':{ar:'EN', en:'EN'},
     'lang.label.ar':{ar:'ع', en:'ع'},
     'lang.aria':{ar:'التبديل للإنجليزي', en:'Switch to Arabic'},
-    'adm.aria':{ar:'لوحة التحكم', en:'Admin panel'},
     'sticker':{ar:'مختارات جديدة كل شوية', en:'New picks all the time'},
     'hero.l1':{ar:'حاجات تستاهل', en:'Things worth'},
     'hero.l2':{ar:'<span class="hl">تشوفيها</span> <em>وتجيبيها</em>', en:'<span class="hl">finding</span> <em>and keeping</em>'},
@@ -553,18 +552,6 @@
   .tt:active{transform:scale(.97)}
   .tt:focus-visible{outline:2.5px solid var(--focus); outline-offset:2px}
   .tt svg{width:18px; height:18px; display:block; flex:none}
-  .adm{
-    flex:none; display:inline-flex; align-items:center; justify-content:center;
-    width:44px; height:44px; border-radius:999px; text-decoration:none;
-    background:var(--card); color:var(--ink-soft); border:1.5px solid var(--line);
-    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
-    transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
-  }
-  .adm:hover{background:var(--hover); color:var(--ink)}
-  .adm:active{transform:scale(.97)}
-  .adm:focus-visible{outline:2.5px solid var(--focus); outline-offset:2px}
-  .adm svg{width:18px; height:18px; display:block}
-  .adm[hidden]{display:none !important}
   .tt .ico-sun{display:none}
   html[data-theme="dark"] .tt .ico-moon{display:none}
   html[data-theme="dark"] .tt .ico-sun{display:block}
@@ -958,9 +945,6 @@ html[data-palette="classic"][data-theme="dark"] .th-fashion{--accent:#C08A5F}
     </a>
     <nav class="nav" id="navHost" data-i18n-aria="nav.aria" aria-label="الأقسام"></nav>
     <div class="bar-tools">
-      <a class="adm" id="adminBtn" href="admin.html" hidden data-i18n-aria="adm.aria" aria-label="لوحة التحكم" title="لوحة التحكم">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4.2l10-10a2.1 2.1 0 00-3-3l-10 10V20z"/><path d="M14.4 6.6l3 3"/></svg>
-      </a>
       <button class="lang" id="langToggle" type="button" data-lang-toggle onclick="window.__lqI18n&&window.__lqI18n.toggle()" aria-label="التبديل للإنجليزي" title="التبديل للإنجليزي"><span class="lang-txt">EN</span></button>
       <div class="pal-wrap" id="palWrap">
         <button class="tt pal-btn" id="palBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="ألوان الموقع" title="ألوان الموقع" onclick="window.__lqPalette&amp;&amp;window.__lqPalette.toggle()">
@@ -1306,7 +1290,7 @@ function productsFromCSV(text){
 
 let SHEET_PRODUCTS = null;
 
-/* ---------- products.json — الكروت اللي بتتحرر من لوحة admin.html ---------- */
+/* ---------- products.json — الكروت اللي بتتحرر من لوحة التحكم ---------- */
 let FILE_PRODUCTS = null;
 
 function resolveSection(raw){
@@ -1669,18 +1653,6 @@ setupNavSpy();
   try{ if(window.__lqTheme) window.__lqTheme.sync(window.__lqTheme.current()); }catch(e){}
 })();
 
-/* زر اللوحة: بيظهر بس للمتصفح اللي فيه توكن محفوظ، وأي زائر تاني مش بيشوفه */
-(function(){
-  var has = false;
-  try{
-    has = !!localStorage.getItem('zawq-admin-vault') ||
-          /^(github_pat_|ghp_)[A-Za-z0-9_]{20,}/.test(localStorage.getItem('zawq-admin-token') || '');
-  }catch(e){ return; }
-  if(!has) return;
-  var btn = document.getElementById('adminBtn');
-  if(btn) btn.hidden = false;
-})();
-
 /* safety net: anything already on screen but never revealed */
 setTimeout(() => {
   document.querySelectorAll('.reveal:not(.in)').forEach(el => {
@@ -1691,4 +1663,4 @@ setTimeout(() => {
 <!-- عدّاد زوار: صورة ١×١ شفافة، من غير جافاسكريبت ولا كوكيز. الأرقام بتتشاف على stats4u.net -->
 <img src="https://www.stats4u.net/c/2793602277-980.png" alt="" width="1" height="1" aria-hidden="true" decoding="async" style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none">
 </body>
-    </html>
+      </html>

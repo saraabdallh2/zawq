@@ -1011,7 +1011,7 @@ html[data-palette="classic"][data-theme="dark"] .th-fashion{--accent:#C08A5F}
           <h2 class="owner-kicker" id="ownerKicker" data-i18n="owner.kicker">مين ورا ذوق</h2>
           <p class="owner-name" id="ownerName">سارة عبدالله</p>
           <p class="owner-line" id="ownerLine">أنا بقرأ وبقارن وبفتّش كتير قبل ما أشتري، وفي آخر بختار حاجة واحدة.</p>
-          <span class="owner-sign"><i></i><span data-i18n="owner.sign">ذوق · مختارات جديدة كل شوية</span></span>
+          <span class="owner-sign"><i></i><span id="ownerSign" data-i18n="owner.sign">ذوق · مختارات جديدة كل شوية</span></span>
         </div>
       </div>
     </div>
@@ -1579,17 +1579,20 @@ function paintOwner(){
   const en = isEn();
   const nameEl = document.getElementById('ownerName');
   const lineEl = document.getElementById('ownerLine');
+  const signEl = document.getElementById('ownerSign');
   const mono   = document.getElementById('ownerMono');
   const img    = document.getElementById('ownerImg');
   const pick = (a, b) => { const v = en ? (b || a) : (a || b); return String(v == null ? '' : v).trim(); };
   const name = pick(d.name, d.nameEn);
   const line = pick(d.line, d.lineEn);
+  const sign = pick(d.sign, d.signEn);
   if(nameEl && name) nameEl.textContent = name;
   if(lineEl && line) lineEl.textContent = line;
+  if(signEl && sign) signEl.textContent = (en ? 'Zawq · ' : 'ذوق · ') + sign;
   if(mono) mono.textContent = (name || 'ذ').trim().charAt(0);
   const photo = String(d.photo || '').trim();
   if(img){
-    if(/^https?:\/\//i.test(photo)){
+    if(/^(https?:\/\/|data:image\/)/i.test(photo)){
       img.onerror = function(){ img.hidden = true; if(mono) mono.hidden = false; };
       img.src = photo;
       img.hidden = false;
@@ -1663,4 +1666,4 @@ setTimeout(() => {
 <!-- عدّاد زوار: صورة ١×١ شفافة، من غير جافاسكريبت ولا كوكيز. الأرقام بتتشاف على stats4u.net -->
 <img src="https://www.stats4u.net/c/2793602277-980.png" alt="" width="1" height="1" aria-hidden="true" decoding="async" style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none">
 </body>
-      </html>
+                                            </html>

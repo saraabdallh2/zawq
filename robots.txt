@@ -1,2 +1,3 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /a8fa773e1910363a1ba1cd2877fbddb2.html

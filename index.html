@@ -82,7 +82,9 @@
     'foot.p':{ar:'الصفحة تحت التجهيز. لما اللينكات تتضاف، ممكن بعضها يكون لينك أفلييت: السعر بيفضل زي ما هو عليكي، وإحنا بناخد عمولة لو اشتريتي من اللينك.',
               en:'This page is being prepared. Once the links are added, some of them may be affiliate links: the price stays the same for you, and we earn a commission if you buy through the link.'},
     'foot.small':{ar:'ديسمبر ٢٠٢٦ · كل الكروت الحالية للتصميم فقط، ومفيش أي منتج أو سعر أو خصم حقيقي فيها.',
-                  en:'December 2026 · Every card here is for design only. No real product, price or discount is in it.'}
+                  en:'December 2026 · Every card here is for design only. No real product, price or discount is in it.'},
+    'owner.kicker':{ar:'مين ورا ذوق', en:"Who's behind Zawq"},
+    'owner.sign':{ar:'ذوق · مختارات جديدة كل شوية', en:'Zawq · new picks all the time'}
   };
   function read(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
   function write(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
@@ -894,6 +896,54 @@ html[data-palette="classic"][data-theme="dark"] .th-fashion{--accent:#C08A5F}
     .pal-pop{position:fixed; inset-inline:12px; top:auto; bottom:14px; width:auto; padding:9px}
     .pal-opt{padding:12px 12px; font-size:14.5px}
   }
+  /* ---------- owner card: مين ورا ذوق ---------- */
+  .owner{padding:34px 0 0; scroll-margin-top:70px}
+  @media (min-width:760px){ .owner{padding:48px 0 0} }
+  .owner-card{
+    display:grid; grid-template-columns:auto auto; justify-content:center; gap:18px; align-items:center;
+    background:var(--card); border:1.5px solid var(--line); border-radius:30px;
+    padding:22px 18px; box-shadow:0 2px 4px rgba(25,18,37,.05), 0 26px 46px -30px rgba(25,18,37,.42);
+  }
+  @media (min-width:760px){ .owner-card{padding:30px 32px; gap:28px; border-radius:34px} }
+  .owner-photo{
+    position:relative; width:96px; height:96px; border-radius:26px; overflow:hidden;
+    display:grid; place-items:center; background:var(--mark-grad); color:#FFFDF7;
+    box-shadow:0 14px 26px -16px var(--mark-shadow);
+  }
+  @media (min-width:760px){ .owner-photo{width:132px; height:132px; border-radius:34px} }
+  .owner-photo img{width:100%; height:100%; object-fit:cover; display:block}
+  .owner-photo .mono{font-family:var(--font-head); font-weight:800; font-size:40px; line-height:1; opacity:.96}
+  @media (min-width:760px){ .owner-photo .mono{font-size:54px} }
+  .owner-photo::after{content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26); pointer-events:none}
+  .owner-txt{min-width:0; max-width:46ch}
+  .owner-kicker{
+    display:inline-flex; align-items:center; gap:8px; margin:0 0 7px;
+    font:800 11.5px/1 var(--font-body); letter-spacing:.14em; color:var(--muted);
+  }
+  .owner-kicker::before{content:''; width:18px; height:2px; border-radius:2px; background:var(--sticker-line)}
+  .owner-name{
+    margin:0 0 8px; font-family:var(--font-head); font-weight:800;
+    font-size:clamp(22px,5.4vw,30px); line-height:1.25; color:var(--ink);
+  }
+  .owner-line{margin:0; color:var(--ink-soft); font-size:14.5px; line-height:1.85; max-width:46ch}
+  @media (min-width:760px){ .owner-line{font-size:15.5px} }
+  .owner-sign{
+    display:inline-flex; align-items:center; gap:6px; margin-top:13px;
+    font:700 11px/1 var(--font-body); letter-spacing:.05em; color:var(--muted);
+  }
+  .owner-sign i{width:5px; height:5px; border-radius:50%; background:var(--sticker-line); display:block}
+  .owner-card{position:relative; max-width:880px; margin-inline:auto}
+  @media (max-width:560px){
+    .owner-card{grid-template-columns:auto minmax(0,1fr); justify-content:stretch; gap:14px}
+  }
+  @media (max-width:420px){
+    .owner-card{padding:18px 15px; gap:12px; border-radius:26px}
+    .owner-photo{width:76px; height:76px; border-radius:22px}
+    .owner-photo .mono{font-size:32px}
+    .owner-name{font-size:20px; margin-bottom:6px}
+    .owner-line{font-size:13.5px; line-height:1.75}
+    .owner-kicker{font-size:10.5px; letter-spacing:.1em}
+  }
 </style>
 </head>
 <body>
@@ -965,6 +1015,23 @@ html[data-palette="classic"][data-theme="dark"] .th-fashion{--accent:#C08A5F}
   </section>
 
   <div id="sectionsHost"></div>
+
+  <section class="owner" id="owner" aria-labelledby="ownerKicker">
+    <div class="wrap">
+      <div class="owner-card reveal">
+        <div class="owner-photo" id="ownerPhoto">
+          <img id="ownerImg" alt="" hidden>
+          <span class="mono" id="ownerMono" aria-hidden="true">س</span>
+        </div>
+        <div class="owner-txt">
+          <h2 class="owner-kicker" id="ownerKicker" data-i18n="owner.kicker">مين ورا ذوق</h2>
+          <p class="owner-name" id="ownerName">سارة عبدالله</p>
+          <p class="owner-line" id="ownerLine">أنا بقرأ وبقارن وبفتّش كتير قبل ما أشتري، وفي آخر بختار حاجة واحدة.</p>
+          <span class="owner-sign"><i></i><span data-i18n="owner.sign">ذوق · مختارات جديدة كل شوية</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
 
 </main>
 
@@ -1520,13 +1587,52 @@ function renderGrids(instant){
     if(instant){ grid.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); }
   });
 }
+/* ---------- مين ورا ذوق: الاسم والسطر من owner.json ---------- */
+let OWNER_DATA = null;
+
+function paintOwner(){
+  const d = OWNER_DATA || {};
+  const en = isEn();
+  const nameEl = document.getElementById('ownerName');
+  const lineEl = document.getElementById('ownerLine');
+  const mono   = document.getElementById('ownerMono');
+  const img    = document.getElementById('ownerImg');
+  const pick = (a, b) => { const v = en ? (b || a) : (a || b); return String(v == null ? '' : v).trim(); };
+  const name = pick(d.name, d.nameEn);
+  const line = pick(d.line, d.lineEn);
+  if(nameEl && name) nameEl.textContent = name;
+  if(lineEl && line) lineEl.textContent = line;
+  if(mono) mono.textContent = (name || 'ذ').trim().charAt(0);
+  const photo = String(d.photo || '').trim();
+  if(img){
+    if(/^https?:\/\//i.test(photo)){
+      img.onerror = function(){ img.hidden = true; if(mono) mono.hidden = false; };
+      img.src = photo;
+      img.hidden = false;
+      if(mono) mono.hidden = true;
+    } else {
+      img.hidden = true;
+      if(mono) mono.hidden = false;
+    }
+  }
+}
+
+function loadOwner(){
+  if(typeof fetch !== 'function') return;
+  fetch('owner.json', { cache: 'no-store' })
+    .then(res => { if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then(data => { OWNER_DATA = data || null; paintOwner(); })
+    .catch(() => { /* ملف المالك مش موجود — الاسم والسطر المكتوبين في الصفحة بيفضلوا */ });
+}
+
 SECTIONS = DEFAULT_SECTIONS.map(normalizeSection);
 renderSections(false);
 renderGrids(false);
 loadProducts();
 loadSheet();
+loadOwner();
 if(window.__lqI18n && window.__lqI18n.onchange){
-  window.__lqI18n.onchange(() => { renderSections(true); renderGrids(true); setupNavSpy(); });
+  window.__lqI18n.onchange(() => { renderSections(true); renderGrids(true); setupNavSpy(); paintOwner(); });
 }
 
 if(!('IntersectionObserver' in window)){
@@ -1565,15 +1671,14 @@ setupNavSpy();
 
 /* زر اللوحة: بيظهر بس للمتصفح اللي فيه توكن محفوظ، وأي زائر تاني مش بيشوفه */
 (function(){
-  var t = '';
-  try{ t = localStorage.getItem('zawq-admin-token') || ''; }catch(e){ return; }
-  if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}/.test(t)) return;
+  var has = false;
+  try{
+    has = !!localStorage.getItem('zawq-admin-vault') ||
+          /^(github_pat_|ghp_)[A-Za-z0-9_]{20,}/.test(localStorage.getItem('zawq-admin-token') || '');
+  }catch(e){ return; }
+  if(!has) return;
   var btn = document.getElementById('adminBtn');
-  if(!btn) return;
-  btn.hidden = false;
-  fetch('https://api.github.com/repos/saraabdallh2/zawq', {
-    headers:{ 'Authorization':'Bearer ' + t, 'Accept':'application/vnd.github+json' }
-  }).then(function(r){ if(!r.ok){ btn.hidden = true; } }).catch(function(){});
+  if(btn) btn.hidden = false;
 })();
 
 /* safety net: anything already on screen but never revealed */
@@ -1586,4 +1691,4 @@ setTimeout(() => {
 <!-- عدّاد زوار: صورة ١×١ شفافة، من غير جافاسكريبت ولا كوكيز. الأرقام بتتشاف على stats4u.net -->
 <img src="https://www.stats4u.net/c/2793602277-980.png" alt="" width="1" height="1" aria-hidden="true" decoding="async" style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none">
 </body>
-</html>
+    </html>

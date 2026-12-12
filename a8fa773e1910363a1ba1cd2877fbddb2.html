@@ -128,6 +128,34 @@
   .picker.icons button{background:#EFE4CE; color:var(--ink-soft)}
   .picker.icons button.on{background:#E7DBC7; color:var(--ink); border-color:#B08A2E; box-shadow:none}
 
+  /* ---------- كارت «مين ورا ذوق»: معاينة ---------- */
+  .oc-card{
+    display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; align-items:center;
+    background:var(--card); border:1.5px solid var(--line); border-radius:22px; padding:14px;
+    box-shadow:0 2px 4px rgba(59,50,38,.05), 0 18px 34px -26px rgba(59,50,38,.5);
+  }
+  .oc-photo{
+    width:84px; height:84px; border-radius:24px; overflow:hidden; position:relative; flex:none;
+    display:grid; place-items:center; color:#FFFDF7;
+    background:linear-gradient(150deg,#6E7B4A,#46502F);
+    box-shadow:0 12px 22px -16px rgba(59,50,38,.6);
+  }
+  .oc-photo img{width:100%; height:100%; object-fit:cover; display:block}
+  .oc-photo .mono{font-family:'Tajawal'; font-weight:800; font-size:34px; line-height:1; opacity:.96}
+  .oc-txt{min-width:0}
+  .oc-kicker{font-size:10.5px; font-weight:700; letter-spacing:.1em; color:var(--muted); margin:0 0 4px}
+  .oc-name{font-family:'Tajawal'; font-weight:800; font-size:19px; line-height:1.2; margin:0 0 5px; word-break:break-word}
+  .oc-line{margin:0; font-size:13px; line-height:1.8; color:var(--ink-soft); word-break:break-word}
+  .oc-sign{display:inline-flex; align-items:center; gap:7px; margin-top:8px; font-size:11.5px; font-weight:600; color:var(--ink-soft)}
+  .oc-range{ -webkit-appearance:none; appearance:none; width:100%; height:8px; padding:0;
+    border-radius:99px; background:linear-gradient(90deg,#c9bd97,#e7dcc0); outline:none; }
+  .oc-range::-webkit-slider-thumb{ -webkit-appearance:none; width:26px; height:26px; border-radius:50%;
+    background:#5d6b3a; border:3px solid #fffaf0; box-shadow:0 2px 6px rgba(60,50,20,.28); cursor:pointer; }
+  .oc-range::-moz-range-thumb{ width:22px; height:22px; border-radius:50%; background:#5d6b3a;
+    border:3px solid #fffaf0; box-shadow:0 2px 6px rgba(60,50,20,.28); cursor:pointer; }
+  .oc-sign i{width:5px; height:5px; border-radius:50%; background:#B08A2E; display:block; flex:none}
+  @media (max-width:420px){ .oc-photo{width:72px; height:72px; border-radius:20px} .oc-name{font-size:17px} .oc-line{font-size:12.5px} }
+
   .savebar{
     position:fixed; inset-inline:0; bottom:0; z-index:30;
     background:rgba(247,241,230,.96); backdrop-filter:blur(10px);
@@ -404,28 +432,71 @@
   <div id="ownerView" class="hide">
     <section class="card stack">
       <div>
-        <h2 style="font-size:17px">مين ورا ذوق</h2>
-        <p class="pw-hint">الاسم والسطر بيظهروا في كارت في آخر الصفحة الرئيسية. الصورة اختيارية: حطي لينك صورة بتبدأ بـ https:// وبتظهر مكان الحرف، ولو سبتيها فاضية بيفضل الحرف.</p>
+        <h2 style="font-size:17px">كارت «مين ورا ذوق»</h2>
+        <p class="pw-hint">ده الكارت اللي في آخر الصفحة الرئيسية. غيّري اللي تحبي، شوفي المعاينة تحت، وبعدين احفظي.</p>
       </div>
-      <label class="field">الاسم
-        <input id="oName" type="text" placeholder="سارة عبدالله">
-      </label>
-      <label class="field">السطر
+
+      <div>
+        <div class="note" style="margin-bottom:8px">المعاينة</div>
+        <div class="btns" style="margin-bottom:8px">
+          <button class="ghost oc-lang" id="oPrevAr" data-lang="ar" style="padding:5px 14px;font-size:12.5px">المعاينة بالعربي</button>
+          <button class="ghost oc-lang" id="oPrevEn" data-lang="en" style="padding:5px 14px;font-size:12.5px">Preview in English</button>
+        </div>
+        <div class="oc-card" id="ocCard">
+          <div class="oc-photo">
+            <img id="ocImg" alt="" hidden>
+            <span class="mono" id="ocMono" aria-hidden="true">س</span>
+          </div>
+          <div class="oc-txt">
+            <p class="oc-kicker" id="ocKicker">مين ورا ذوق</p>
+            <p class="oc-name" id="ocName">سارة عبدالله</p>
+            <p class="oc-line" id="ocLine">أنا بقرأ وبقارن وبفتّش كتير قبل ما أشتري، وفي آخر بختار حاجة واحدة.</p>
+            <span class="oc-sign"><i></i><span id="ocSign">ذوق · مختارات جديدة كل شوية</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="note" style="margin-bottom:6px">الصورة</div>
+        <input id="oPhotoFile" type="file" accept="image/*" class="hide">
+        <div class="btns">
+          <button class="primary" id="oPickPhoto">اختاري صورة من الموبايل</button>
+          <button class="ghost" id="oClearPhoto">امسحي الصورة</button>
+        </div>
+        <p class="pw-hint" id="oPhotoMsg" style="margin-top:8px"></p>
+        <div id="oPhotoAdjust" class="hide" style="margin-top:10px">
+          <label class="field">ظبطي القصّة فوق وتحت (لو الراس اتقصّت)
+            <input id="oPhotoShift" type="range" min="0" max="100" value="20" step="1" class="oc-range">
+          </label>
+        </div>
+      </div>
+
+      <div class="row two">
+        <label class="field">الاسم بالعربي
+          <input id="oName" type="text" placeholder="سارة عبدالله">
+        </label>
+        <label class="field">الاسم بالإنجليزي
+          <input id="oNameEn" type="text" dir="ltr" placeholder="Sara Abdallah">
+        </label>
+      </div>
+      <label class="field">الكابشن بالعربي
         <input id="oLine" type="text" placeholder="سطر واحد قصير عنها">
       </label>
+      <label class="field">الكابشن بالإنجليزي
+        <input id="oLineEn" type="text" dir="ltr" placeholder="One short line in English">
+      </label>
       <div class="row two">
-        <label class="field">الاسم بالإنجليزي (اختياري)
-          <input id="oNameEn" type="text" dir="ltr" placeholder="Sara Abdallh">
+        <label class="field">السطر الصغير بالعربي
+          <input id="oSign" type="text" placeholder="مختارات جديدة كل شوية">
         </label>
-        <label class="field">السطر بالإنجليزي (اختياري)
-          <input id="oLineEn" type="text" dir="ltr" placeholder="One short line in English">
+        <label class="field">السطر الصغير بالإنجليزي
+          <input id="oSignEn" type="text" dir="ltr" placeholder="New picks all the time">
         </label>
       </div>
-      <label class="field">لينك الصورة (اختياري)
-        <input id="oPhoto" type="text" dir="ltr" placeholder="https://...">
-      </label>
+      <p class="note">السطر الصغير بيظهر بعد «ذوق ·» في آخر الكارت. سيبيه فاضي لو عايزة النص الأصلي.</p>
+
       <div class="btns">
-        <button class="primary" id="oSave">احفظي بيانات ذوق</button>
+        <button class="primary" id="oSave">احفظي الكارت</button>
         <button class="ghost" id="oReload">رجوع للي في جيت هاب</button>
       </div>
       <div class="status" id="oStatus"></div>
@@ -1116,9 +1187,14 @@
       .then(function(j){ if(j && j.sha) state.sha = j.sha; return saveAll(); });
   }
 
-  /* ---------- owner.json: الاسم والسطر اللي في كارت «مين ورا ذوق» ---------- */
+  /* ---------- كارت «مين ورا ذوق»: صورة + اسم + كابشن + معاينة ---------- */
   var OWNER_FILE = 'owner.json';
   var ownerSha = null, ownerData = null;
+  var ownerPhoto = '';
+  var PHOTO_SIDE = 512;
+  var PHOTO_MAX = 20 * 1024 * 1024;
+  var PHOTO_HINT = 'الصورة بتتقصّ مربعة من النص وبتتصغّر ٥١٢×٥١٢ في المتصفح قبل الحفظ. لو سبتيها فاضية، الكارت بيورّي الحرف.';
+  var lastPhotoImg = null, lastPhotoShift = 20;
 
   function loadOwnerFile(){
     return api('/repos/' + OWNER + '/' + REPO + '/contents/' + OWNER_FILE + '?ref=' + BRANCH + '&t=' + Date.now())
@@ -1139,24 +1215,142 @@
     $('oLine').value   = d.line   || '';
     $('oNameEn').value = d.nameEn || '';
     $('oLineEn').value = d.lineEn || '';
-    $('oPhoto').value  = d.photo  || '';
+    $('oSign').value   = d.sign   || '';
+    $('oSignEn').value = d.signEn || '';
+    ownerPhoto = d.photo || '';
+    setPhotoMsg('');
+    paintOwnerPreview();
+  }
+  function setPhotoMsg(msg, kind){
+    var el = $('oPhotoMsg');
+    if(!el) return;
+    el.textContent = msg || PHOTO_HINT;
+    el.style.color = (kind === 'bad') ? '#8A3B2A' : (kind === 'ok' ? '#46502F' : '');
+    el.style.fontWeight = (kind ? '700' : '');
+  }
+  var previewLang = 'ar';
+  function paintOwnerPreview(){
+    var ar = previewLang !== 'en';
+    var name = ar
+      ? (($('oName').value || '').trim() || ($('oNameEn').value || '').trim() || 'ذوق')
+      : (($('oNameEn').value || '').trim() || ($('oName').value || '').trim() || 'Zawq');
+    var line = ar
+      ? (($('oLine').value || '').trim() || ($('oLineEn').value || '').trim())
+      : (($('oLineEn').value || '').trim() || ($('oLine').value || '').trim());
+    var sign = ar
+      ? (($('oSign').value || '').trim() || ($('oSignEn').value || '').trim() || 'مختارات جديدة كل شوية')
+      : (($('oSignEn').value || '').trim() || ($('oSign').value || '').trim() || 'New picks all the time');
+    $('ocKicker').textContent = ar ? 'مين ورا ذوق' : "Who's behind Zawq";
+    $('ocCard').setAttribute('dir', ar ? 'rtl' : 'ltr');
+    $('ocName').textContent = name;
+    $('ocLine').textContent = line || '—';
+    $('ocSign').textContent = (ar ? 'ذوق · ' : 'Zawq · ') + sign;
+    $('ocMono').textContent = name.trim().charAt(0) || (ar ? 'ذ' : 'Z');
+    var img = $('ocImg'), mono = $('ocMono');
+    if(ownerPhoto){
+      img.onerror = function(){ img.hidden = true; mono.hidden = false; };
+      img.src = ownerPhoto;
+      img.hidden = false;
+      mono.hidden = true;
+    } else {
+      img.hidden = true;
+      mono.hidden = false;
+    }
+  }
+  function unsharpCanvas(ctx, w, h, radius, amount, threshold){
+    var cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    var b = cv.getContext('2d');
+    if(!b || !('filter' in b)) return;
+    b.filter = 'blur(' + radius + 'px)';
+    b.drawImage(ctx.canvas, 0, 0);
+    var src = ctx.getImageData(0, 0, w, h);
+    var blur = b.getImageData(0, 0, w, h);
+    var d = src.data, bl = blur.data, i, c, diff;
+    for(i = 0; i < d.length; i += 4){
+      for(c = 0; c < 3; c++){
+        diff = d[i + c] - bl[i + c];
+        if(Math.abs(diff) > threshold){
+          d[i + c] = Math.max(0, Math.min(255, d[i + c] + diff * amount));
+        }
+      }
+    }
+    ctx.putImageData(src, 0, 0);
+  }
+  function cropSquare(img, shiftPct){
+    var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    var side = Math.min(w, h);
+    if(!side) throw new Error('empty image');
+    var frac = (typeof shiftPct === 'number') ? Math.max(0, Math.min(100, shiftPct)) / 100 : 0.5;
+    var sx = (w - side) / 2, sy = (h - side) * frac;
+    var cv = document.createElement('canvas');
+    cv.width = PHOTO_SIDE; cv.height = PHOTO_SIDE;
+    var ctx = cv.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    try { ctx.imageSmoothingQuality = 'high'; } catch(e){}
+    ctx.drawImage(img, sx, sy, side, side, 0, 0, PHOTO_SIDE, PHOTO_SIDE);
+    try { unsharpCanvas(ctx, PHOTO_SIDE, PHOTO_SIDE, 1.1, 0.75, 2); } catch(e){}
+    var data = cv.toDataURL('image/jpeg', 0.92);
+    if(data.length > 160000){ data = cv.toDataURL('image/jpeg', 0.85); }
+    return data;
+  }
+  function handlePhotoFile(file){
+    if(!file) return;
+    if(!/^image\//i.test(file.type || '')){
+      setPhotoMsg('الملف ده مش صورة. اختاري صورة من الموبايل (JPG أو PNG).', 'bad');
+      return;
+    }
+    if(file.size > PHOTO_MAX){
+      setPhotoMsg('الصورة كبيرة أوي (' + Math.round(file.size / 1048576) + ' ميجا). جرّبي صورة أصغر من 20 ميجا.', 'bad');
+      return;
+    }
+    setPhotoMsg('بجهّز الصورة…');
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try {
+        lastPhotoImg = img;
+        var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        lastPhotoShift = (ih > iw * 1.15) ? 20 : 50;
+        $('oPhotoShift').value = lastPhotoShift;
+        $('oPhotoAdjust').classList.remove('hide');
+        var data = cropSquare(img, lastPhotoShift);
+        ownerPhoto = data;
+        paintOwnerPreview();
+        setPhotoMsg('الصورة اتجهزت (' + PHOTO_SIDE + '×' + PHOTO_SIDE + '، ' + Math.round(data.length / 1024) + ' كيلو). دوسي «احفظي الكارت» عشان تظهر على الموقع.', 'ok');
+      } catch(e){
+        setPhotoMsg('المتصفح مش قادر يجهّز الصورة دي. جرّبي صورة تانية (JPG من الكاميرا أو سكرين شوت).', 'bad');
+      }
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      setPhotoMsg('المتصفح مش قادر يقرا الصورة دي. لو جاية من الآيفون (HEIC) حوّليها JPG أو خدي سكرين شوت وجرّبيها.', 'bad');
+    };
+    img.src = url;
+  }
+  function ownerPayload(){
+    return {
+      name: $('oName').value.trim(),
+      nameEn: $('oNameEn').value.trim(),
+      line: $('oLine').value.trim(),
+      lineEn: $('oLineEn').value.trim(),
+      sign: $('oSign').value.trim(),
+      signEn: $('oSignEn').value.trim(),
+      photo: ownerPhoto
+    };
   }
   function saveOwner(){
     var name = $('oName').value.trim();
     var line = $('oLine').value.trim();
-    var photo = $('oPhoto').value.trim();
     if(!name){ setStatus('oStatus','الاسم مطلوب.','bad'); return; }
-    if(!line){ setStatus('oStatus','السطر مطلوب — سطر واحد قصير.','bad'); return; }
-    if(photo && !/^https?:\/\//i.test(photo)){ setStatus('oStatus','لينك الصورة لازم يبدأ بـ https:// (أو سيبيه فاضي).','bad'); return; }
-    var payload = {
-      name: name,
-      nameEn: $('oNameEn').value.trim(),
-      line: line,
-      lineEn: $('oLineEn').value.trim(),
-      photo: photo
-    };
+    if(!line){ setStatus('oStatus','الكابشن مطلوب — سطر واحد قصير.','bad'); return; }
+    if(ownerPhoto && !/^(https?:\/\/|data:image\/)/i.test(ownerPhoto)){
+      setStatus('oStatus','الصورة مش سليمة. ارفعيها تاني من الزرار اللي فوق.','bad'); return;
+    }
+    var payload = ownerPayload();
     var body = {
-      message: 'بيانات «مين ورا ذوق»',
+      message: 'كارت «مين ورا ذوق» من اللوحة',
       content: b64encode(JSON.stringify(payload, null, 2)),
       branch: BRANCH
     };
@@ -1181,8 +1375,8 @@
         ownerSha = (j && j.content && j.content.sha) ? j.content.sha : ownerSha;
         ownerData = payload;
         $('oSave').disabled = false;
-        setStatus('oStatus','اتحفظ ✓ الموقع هيظهر عليه التغيير خلال دقيقة تقريبًا.','ok');
-        toast('بيانات ذوق اتحفظت ✓','ok');
+        setStatus('oStatus','اتحفظ ✓ الكارت اتحدّث على الريبو، والموقع بيظهر عليه التغيير خلال دقيقة تقريبًا.','ok');
+        toast('كارت ذوق اتحفظ ✓','ok');
       });
     }).catch(function(err){
       $('oSave').disabled = false;
@@ -1354,6 +1548,47 @@
   $('tabOwner').addEventListener('click', function(){ setTab('owner'); });
   $('oSave').addEventListener('click', saveOwner);
   $('oReload').addEventListener('click', function(){ setStatus('oStatus','بقرأ من جيت هاب…'); loadOwnerFile(); });
+  $('oPickPhoto').addEventListener('click', function(){ $('oPhotoFile').click(); });
+  $('oPhotoFile').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    handlePhotoFile(f);
+    try { e.target.value = ''; } catch(err){}
+  });
+  $('oPhotoShift').addEventListener('input', function(){
+    if(!lastPhotoImg) return;
+    lastPhotoShift = Number($('oPhotoShift').value) || 50;
+    try {
+      ownerPhoto = cropSquare(lastPhotoImg, lastPhotoShift);
+      paintOwnerPreview();
+      setPhotoMsg('القصّة اتظبطت (' + PHOTO_SIDE + '×' + PHOTO_SIDE + '، ' + Math.round(ownerPhoto.length / 1024) + ' كيلو). دوسي «احفظي الكارت» عشان تظهر على الموقع.', 'ok');
+    } catch(e){}
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.oc-lang'), function(btn){
+    btn.addEventListener('click', function(){
+      previewLang = btn.getAttribute('data-lang') || 'ar';
+      Array.prototype.forEach.call(document.querySelectorAll('.oc-lang'), function(b){
+        var on = b === btn;
+        b.style.background = on ? '#5d6b3a' : '';
+        b.style.color = on ? '#fffdf7' : '';
+        b.style.borderColor = on ? '#5d6b3a' : '';
+      });
+      paintOwnerPreview();
+    });
+    if((btn.getAttribute('data-lang') || 'ar') === previewLang){
+      btn.style.background = '#5d6b3a'; btn.style.color = '#fffdf7'; btn.style.borderColor = '#5d6b3a';
+    }
+  });
+  $('oClearPhoto').addEventListener('click', function(){
+    ownerPhoto = '';
+    lastPhotoImg = null;
+    $('oPhotoAdjust').classList.add('hide');
+    paintOwnerPreview();
+    setPhotoMsg('الصورة اتشالت من الكارت، الحرف هو اللي هيظهر. دوسي «احفظي الكارت» عشان يتغيّر على الموقع.', 'ok');
+  });
+  ['oName','oNameEn','oLine','oLineEn','oSign','oSignEn'].forEach(function(id){
+    var el = $(id);
+    if(el) el.addEventListener('input', paintOwnerPreview);
+  });
 
   $('addBtn').addEventListener('click', function(){ openCard(-1); });
   $('saveCard').addEventListener('click', saveCard);

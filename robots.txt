@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /a8fa773e1910363a1ba1cd2877fbddb2.html
+
+Sitemap: https://saraabdallh2.github.io/zawq/sitemap.xml
